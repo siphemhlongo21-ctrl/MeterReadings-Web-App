@@ -1,0 +1,990 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="rms_analyticsModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'rms_analytics.dbo.Data_File' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="Data_File">
+          <Property Name="CUST_ACCT_NO" Type="nvarchar" MaxLength="100" />
+          <Property Name="CUSTOMER_NUMBER" Type="nvarchar" MaxLength="100" />
+          <Property Name="ID_NUMBER" Type="nvarchar" MaxLength="100" />
+        </EntityType>-->
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'rms_analytics.dbo.DataFile' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="DataFile">
+          <Property Name="CUST_ACCT_NO" Type="nvarchar" MaxLength="100" />
+          <Property Name="CUSTOMER_NUMBER" Type="nvarchar" MaxLength="100" />
+          <Property Name="ID_NUMBER" Type="nvarchar" MaxLength="100" />
+        </EntityType>-->
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'rms_analytics.dbo.DIM_CUSTOMER_MASTER' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="DIM_CUSTOMER_MASTER">
+          <Key>
+            <PropertyRef Name="CUSTOMER_NUMBER" />
+            <PropertyRef Name="CUSTOMER_TYPE" />
+          </Key>
+          <Property Name="CUSTOMER_NUMBER" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CUSTOMER_TYPE" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IDENTITY_NO" Type="nvarchar" MaxLength="50" />
+          <Property Name="CUST_ACC_NUMBER" Type="nvarchar" MaxLength="11" />
+          <Property Name="CUST_ACC_NAME" Type="nvarchar" MaxLength="100" />
+          <Property Name="CUST_ACC_TYPE" Type="nvarchar" MaxLength="50" />
+          <Property Name="CUST_ACC_TYPE_DESC" Type="nvarchar" MaxLength="100" />
+          <Property Name="CUST_ACC_SUB_TYPE" Type="nvarchar" MaxLength="50" />
+          <Property Name="CUST_ACC_SUB_TYPE_DESC" Type="nvarchar" MaxLength="100" />
+          <Property Name="CUST_ACC_CATEGORY" Type="nvarchar" MaxLength="50" />
+          <Property Name="CUST_ACC_STATUS" Type="nvarchar" MaxLength="20" />
+          <Property Name="CUSTOMER_YN" Type="nvarchar" MaxLength="10" />
+          <Property Name="CREATED_DATE" Type="datetime" />
+          <Property Name="ACCOUNT_DEBT_STATUS" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'rms_analytics.dbo.TBL_MGT_ELEC_LAST_READINGS' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="TBL_MGT_ELEC_LAST_READINGS">
+          <Key>
+            <PropertyRef Name="CURRENT_READING" />
+            <PropertyRef Name="DAILY_AVG_CONSUMPTION" />
+            <PropertyRef Name="CONSUMPTION" />
+            <PropertyRef Name="PREVIOUS_READING" />
+            <PropertyRef Name="ETL_DATE" />
+          </Key>
+          <Property Name="POD_ROW_NO" Type="bigint" />
+          <Property Name="SERVICE_UNIT_CODE" Type="nvarchar" MaxLength="10" />
+          <Property Name="CUST_ACCT_NO" Type="nvarchar" MaxLength="11" />
+          <Property Name="CUST_ACC_NAME" Type="nvarchar" MaxLength="100" />
+          <Property Name="CUST_ACC_TYPE" Type="nvarchar" MaxLength="5" />
+          <Property Name="CUST_ACC_SUB_TYPE" Type="nvarchar" MaxLength="5" />
+          <Property Name="CUST_ACC_STATUS_DESC" Type="nvarchar" MaxLength="5" />
+          <Property Name="POD_NO" Type="nvarchar" MaxLength="25" />
+          <Property Name="METER_NO" Type="nvarchar" MaxLength="20" />
+          <Property Name="DEVICE_CLASS_CODE" Type="nvarchar" MaxLength="10" />
+          <Property Name="READ_TYPE" Type="nvarchar" MaxLength="10" />
+          <Property Name="READING_CODE" Type="nvarchar" MaxLength="10" />
+          <Property Name="READ_DATE" Type="date" />
+          <Property Name="SEQUENCE_NO" Type="int" />
+          <Property Name="CURRENT_READING" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="DAILY_AVG_CONSUMPTION" Type="numeric" Precision="15" Scale="3" Nullable="false" />
+          <Property Name="CONSUMPTION" Type="int" Nullable="false" />
+          <Property Name="BILL_DAY_CODE" Type="int" />
+          <Property Name="READ_DAY_CODE" Type="int" />
+          <Property Name="CHRG_GENERATION" Type="nvarchar" MaxLength="10" />
+          <Property Name="VALIDITY_CD" Type="nvarchar" MaxLength="10" />
+          <Property Name="ADJUSTMENT_CODE" Type="int" />
+          <Property Name="RUN_DAILY_AVG_CONSUMP" Type="numeric" Precision="15" Scale="3" />
+          <Property Name="CURRENT_CONSUMPTION" Type="numeric" Precision="17" Scale="5" />
+          <Property Name="AVG_INDICATOR" Type="nvarchar" MaxLength="10" />
+          <Property Name="TYPE_FLAG" Type="nvarchar" MaxLength="10" />
+          <Property Name="PRECEDENCE" Type="int" />
+          <Property Name="EST_YESNO" Type="nvarchar" MaxLength="10" />
+          <Property Name="PREVIOUS_READING" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="PREVIOUS_READ_DATE" Type="date" />
+          <Property Name="REGISTER_CATEGORY" Type="nvarchar" MaxLength="10" />
+          <Property Name="ETL_DATE" Type="datetime" Nullable="false" />
+          <Property Name="Suburb" Type="nvarchar" MaxLength="50" />
+          <Property Name="Tariff" Type="nvarchar" MaxLength="50" />
+          <Property Name="REGISTER_NO" Type="nvarchar" MaxLength="20" />
+          <Property Name="REGION" Type="nvarchar" MaxLength="100" />
+          <Property Name="DEPOT" Type="nvarchar" MaxLength="100" />
+          <Property Name="BILLABLE_CD" Type="nvarchar" MaxLength="10" />
+          <Property Name="suburb_desc" Type="nvarchar" MaxLength="100" />
+          <Property Name="depot_desc" Type="nvarchar" MaxLength="100" />
+          <Property Name="region_desc" Type="nvarchar" MaxLength="100" />
+          <Property Name="SERVICE_ADDRESS" Type="varchar" MaxLength="300" />
+          <Property Name="ADD1" Type="varchar" MaxLength="250" />
+          <Property Name="UNITS" Type="varchar" MaxLength="100" />
+          <Property Name="UNIT_ALPHA" Type="varchar" MaxLength="20" />
+          <Property Name="BLOCK_NAME" Type="varchar" MaxLength="50" />
+          <Property Name="TERMINATED_READING" Type="nvarchar" MaxLength="5" />
+          <Property Name="PIN" Type="nvarchar" MaxLength="50" />
+          <Property Name="ADDRESSID" Type="nvarchar" MaxLength="50" />
+          <Property Name="UIN" Type="varchar" MaxLength="50" />
+          <Property Name="REPORT_ADDRESS" Type="varchar" MaxLength="150" />
+          <Property Name="STREET_TYPE" Type="varchar" MaxLength="50" />
+          <Property Name="READ_CYCLE_CODE" Type="nvarchar" MaxLength="50" />
+          <Property Name="DAYS" Type="int" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'rms_analytics.dbo.TBL_MGT_WATER_LAST_READINGS' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="TBL_MGT_WATER_LAST_READINGS">
+          <Property Name="POD_ROW_NO" Type="bigint" />
+          <Property Name="SERVICE_UNIT_CODE" Type="nvarchar" MaxLength="10" />
+          <Property Name="CUST_ACCT_NO" Type="nvarchar" MaxLength="11" />
+          <Property Name="CUST_ACC_NAME" Type="nvarchar" MaxLength="100" />
+          <Property Name="CUST_ACC_TYPE" Type="nvarchar" MaxLength="6" />
+          <Property Name="CUST_ACC_SUB_TYPE" Type="nvarchar" MaxLength="5" />
+          <Property Name="CUST_ACC_STATUS_DESC" Type="nvarchar" MaxLength="5" />
+          <Property Name="POD_NO" Type="nvarchar" MaxLength="25" />
+          <Property Name="METER_NO" Type="nvarchar" MaxLength="20" />
+          <Property Name="DEVICE_CLASS_CODE" Type="nvarchar" MaxLength="10" />
+          <Property Name="READ_TYPE" Type="nvarchar" MaxLength="10" />
+          <Property Name="READING_CODE" Type="nvarchar" MaxLength="10" />
+          <Property Name="READ_DATE" Type="date" />
+          <Property Name="SEQUENCE_NO" Type="int" />
+          <Property Name="CURRENT_READING" Type="numeric" Precision="17" Scale="5" />
+          <Property Name="DAILY_AVG_CONSUMPTION" Type="numeric" Precision="15" Scale="3" />
+          <Property Name="CONSUMPTION" Type="numeric" Precision="17" Scale="5" />
+          <Property Name="BILL_DAY_CODE" Type="int" />
+          <Property Name="READ_DAY_CODE" Type="int" />
+          <Property Name="CHRG_GENERATION" Type="nvarchar" MaxLength="10" />
+          <Property Name="VALIDITY_CD" Type="nvarchar" MaxLength="10" />
+          <Property Name="ADJUSTMENT_CODE" Type="nvarchar" MaxLength="20" />
+          <Property Name="RUN_DAILY_AVG_CONSUMP" Type="numeric" Precision="15" Scale="3" />
+          <Property Name="CURRENT_CONSUMPTION" Type="numeric" Precision="17" Scale="5" />
+          <Property Name="AVG_INDICATOR" Type="nvarchar" MaxLength="10" />
+          <Property Name="TYPE_FLAG" Type="nvarchar" MaxLength="10" />
+          <Property Name="PRECEDENCE" Type="int" />
+          <Property Name="EST_YESNO" Type="nvarchar" MaxLength="10" />
+          <Property Name="PREVIOUS_READING" Type="numeric" Precision="17" Scale="5" />
+          <Property Name="PREVIOUS_READ_DATE" Type="date" />
+          <Property Name="REGISTER_CATEGORY" Type="nvarchar" MaxLength="10" />
+          <Property Name="ETL_DATE" Type="datetime" />
+          <Property Name="BILLABLE" Type="nvarchar" MaxLength="10" />
+          <Property Name="CREATEDDATE" Type="date" />
+          <Property Name="PRODUCT_CODE" Type="nvarchar" MaxLength="10" />
+          <Property Name="CREATEDBY" Type="nvarchar" MaxLength="30" />
+          <Property Name="MODIFIEDBY" Type="nvarchar" MaxLength="30" />
+          <Property Name="MODIFIEDDATE" Type="date" />
+          <Property Name="TERMINATED_READING_YN" Type="nvarchar" MaxLength="5" />
+          <Property Name="ROUTE_TYPE" Type="nvarchar" MaxLength="10" />
+          <Property Name="MANAGED_BY_CODE" Type="nvarchar" MaxLength="15" />
+          <Property Name="MANAGED_BY_FIRSTNAME" Type="nvarchar" MaxLength="100" />
+          <Property Name="MANAGED_BY_SURNAME" Type="nvarchar" MaxLength="100" />
+          <Property Name="MANAGED_BY_NAME" Type="nvarchar" MaxLength="250" />
+          <Property Name="ROUTE_AGENNO" Type="nvarchar" MaxLength="20" />
+          <Property Name="ROUTE_CODE" Type="nvarchar" MaxLength="10" />
+          <Property Name="ROUTE_DESC" Type="nvarchar" MaxLength="100" />
+          <Property Name="READ_CYCLE_CODE" Type="nvarchar" MaxLength="5" />
+          <Property Name="SERVICE_ADDRESS" Type="varchar" MaxLength="250" />
+          <Property Name="ADD1" Type="varchar" MaxLength="200" />
+          <Property Name="UNITS" Type="varchar" MaxLength="100" />
+          <Property Name="UNIT_ALPHA" Type="varchar" MaxLength="50" />
+          <Property Name="BLOCK_NAME" Type="varchar" MaxLength="50" />
+          <Property Name="TERMINATED_READING" Type="nvarchar" MaxLength="5" />
+          <Property Name="PIN" Type="nvarchar" MaxLength="9" />
+          <Property Name="ADDRESSID" Type="nvarchar" MaxLength="9" />
+          <Property Name="UIN" Type="varchar" MaxLength="50" />
+          <Property Name="STREET_TYPE" Type="varchar" MaxLength="50" />
+          <Property Name="REPORT_ADDRESS" Type="varchar" MaxLength="100" />
+          <Property Name="AUDIT_STATUS" Type="nvarchar" MaxLength="10" />
+          <Property Name="DAYS" Type="int" />
+          <Property Name="BUCKET" Type="varchar" MaxLength="14" />
+          <Property Name="sort" Type="int" />
+        </EntityType>-->
+        <EntityType Name="TBL_POD_MASTER_SUMMARY_DETAILS_2018">
+          <Key>
+            <PropertyRef Name="POD_CODE" />
+          </Key>
+          <Property Name="POD_CODE" Type="nvarchar" MaxLength="25" Nullable="false" />
+          <Property Name="PRODUCT_CODE" Type="nvarchar" MaxLength="10" />
+          <Property Name="SERVICE_UNIT_CODE" Type="nvarchar" MaxLength="10" />
+          <Property Name="CUST_ACC_NUMBER" Type="nvarchar" MaxLength="20" />
+          <Property Name="DAVG_JAN" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_FEB" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_MAR" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_APR" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_MAY" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_JUN" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_JUL" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_AUG" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_SEP" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_OCT" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_NOV" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_DEC" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_JAN" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_FEB" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_MAR" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_APR" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_MAY" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_JUN" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_JUL" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_AUG" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_SEP" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_OCT" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_NOV" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_DEC" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_JAN" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_FEB" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_MAR" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_APR" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_MAY" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_JUN" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_JUL" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_AUG" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_SEP" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_OCT" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_NOV" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_DEC" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CTYPE_JAN" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_FEB" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_MAR" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_APR" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_MAY" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_JUN" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_JUL" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_AUG" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_SEP" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_OCT" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_NOV" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_DEC" Type="varchar" MaxLength="1" />
+          <Property Name="PERIOD" Type="int" />
+          <Property Name="PROD_VARIANT3_DESC" Type="nvarchar" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="TBL_POD_MASTER_SUMMARY_DETAILS_2019">
+          <Key>
+            <PropertyRef Name="POD_CODE" />
+          </Key>
+          <Property Name="POD_CODE" Type="nvarchar" MaxLength="25" Nullable="false" />
+          <Property Name="PRODUCT_CODE" Type="nvarchar" MaxLength="10" />
+          <Property Name="SERVICE_UNIT_CODE" Type="nvarchar" MaxLength="10" />
+          <Property Name="CUST_ACC_NUMBER" Type="nvarchar" MaxLength="20" />
+          <Property Name="DAVG_JAN" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_FEB" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_MAR" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_APR" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_MAY" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_JUN" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_JUL" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_AUG" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_SEP" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_OCT" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_NOV" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DAVG_DEC" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_JAN" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_FEB" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_MAR" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_APR" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_MAY" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_JUN" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_JUL" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_AUG" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_SEP" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_OCT" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_NOV" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="RAVG_DEC" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_JAN" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_FEB" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_MAR" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_APR" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_MAY" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_JUN" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_JUL" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_AUG" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_SEP" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_OCT" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_NOV" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CCONS_DEC" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CTYPE_JAN" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_FEB" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_MAR" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_APR" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_MAY" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_JUN" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_JUL" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_AUG" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_SEP" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_OCT" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_NOV" Type="varchar" MaxLength="1" />
+          <Property Name="CTYPE_DEC" Type="varchar" MaxLength="1" />
+          <Property Name="PERIOD" Type="int" />
+          <Property Name="PROD_VARIANT3_DESC" Type="nvarchar" MaxLength="30" />
+        </EntityType>
+        <Function Name="CapitalizeFirstLetter" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="varchar">
+          <Parameter Name="string" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="Selct" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IDENTITY_NO" Type="varchar" Mode="In" />
+          <Parameter Name="SERVICE_UNIT_CODE" Type="varchar" Mode="In" />
+          <Parameter Name="CUST_ACC_NUMBER" Type="varchar(max)" Mode="InOut" />
+          <Parameter Name="CUST_ACC_NAME" Type="varchar(max)" Mode="InOut" />
+          <Parameter Name="METER_NO" Type="varchar(max)" Mode="InOut" />
+          <Parameter Name="PREVIOUS_READING" Type="varchar(max)" Mode="InOut" />
+          <Parameter Name="PREVIOUS_READ_DATE" Type="varchar(max)" Mode="InOut" />
+          <Parameter Name="SERVICE_ADDRESS" Type="varchar(max)" Mode="InOut" />
+          <Parameter Name="POD_NO" Type="varchar(max)" Mode="InOut" />
+          <Parameter Name="CUST_ACC_STATUS_DESC" Type="varchar(max)" Mode="InOut" />
+        </Function>
+        <Function Name="SP_Current_Daily_Average" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IDENTITY_NO" Type="varchar" Mode="In" />
+          <Parameter Name="SERVICE_UNIT_CODE" Type="varchar" Mode="In" />
+          <Parameter Name="Present_Reading" Type="decimal" Mode="In" />
+          <Parameter Name="Current_Daily_Average" Type="decimal" Mode="InOut" />
+        </Function>
+        <Function Name="SP_Select_Customer" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IDENTITY_NO" Type="varchar" Mode="In" />
+          <Parameter Name="SERVICE_UNIT_CODE" Type="varchar" Mode="In" />
+          <Parameter Name="IDENTITY_NO_OutPut" Type="varchar(max)" Mode="InOut" />
+          <Parameter Name="SERVICE_UNIT_CODE_OutPut" Type="varchar(max)" Mode="InOut" />
+          <Parameter Name="CUST_ACC_NUMBER" Type="varchar(max)" Mode="InOut" />
+          <Parameter Name="CUST_ACC_NAME" Type="varchar(max)" Mode="InOut" />
+          <Parameter Name="METER_NO" Type="varchar(max)" Mode="InOut" />
+          <Parameter Name="PREVIOUS_READING" Type="varchar(max)" Mode="InOut" />
+          <Parameter Name="PREVIOUS_READ_DATE" Type="varchar(max)" Mode="InOut" />
+          <Parameter Name="SERVICE_ADDRESS" Type="varchar(max)" Mode="InOut" />
+          <Parameter Name="POD_NO" Type="varchar(max)" Mode="InOut" />
+          <Parameter Name="CUST_ACC_STATUS_DESC" Type="varchar(max)" Mode="InOut" />
+        </Function>
+        <Function Name="SP_SelectCustomer" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IDENTITY_NO" Type="varchar" Mode="In" />
+          <Parameter Name="SERVICE_UNIT_CODE" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="SP_SelectCustomerBothElecAndWater" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IDENTITY_NO" Type="varchar" Mode="In" />
+        </Function>
+        <EntityContainer Name="rms_analyticsModelStoreContainer">
+          <EntitySet Name="TBL_POD_MASTER_SUMMARY_DETAILS_2018" EntityType="Self.TBL_POD_MASTER_SUMMARY_DETAILS_2018" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_POD_MASTER_SUMMARY_DETAILS_2019" EntityType="Self.TBL_POD_MASTER_SUMMARY_DETAILS_2019" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DIM_CUSTOMER_MASTER" EntityType="Self.DIM_CUSTOMER_MASTER" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [DIM_CUSTOMER_MASTER].[CUSTOMER_NUMBER] AS [CUSTOMER_NUMBER], 
+    [DIM_CUSTOMER_MASTER].[CUSTOMER_TYPE] AS [CUSTOMER_TYPE], 
+    [DIM_CUSTOMER_MASTER].[IDENTITY_NO] AS [IDENTITY_NO], 
+    [DIM_CUSTOMER_MASTER].[CUST_ACC_NUMBER] AS [CUST_ACC_NUMBER], 
+    [DIM_CUSTOMER_MASTER].[CUST_ACC_NAME] AS [CUST_ACC_NAME], 
+    [DIM_CUSTOMER_MASTER].[CUST_ACC_TYPE] AS [CUST_ACC_TYPE], 
+    [DIM_CUSTOMER_MASTER].[CUST_ACC_TYPE_DESC] AS [CUST_ACC_TYPE_DESC], 
+    [DIM_CUSTOMER_MASTER].[CUST_ACC_SUB_TYPE] AS [CUST_ACC_SUB_TYPE], 
+    [DIM_CUSTOMER_MASTER].[CUST_ACC_SUB_TYPE_DESC] AS [CUST_ACC_SUB_TYPE_DESC], 
+    [DIM_CUSTOMER_MASTER].[CUST_ACC_CATEGORY] AS [CUST_ACC_CATEGORY], 
+    [DIM_CUSTOMER_MASTER].[CUST_ACC_STATUS] AS [CUST_ACC_STATUS], 
+    [DIM_CUSTOMER_MASTER].[CUSTOMER_YN] AS [CUSTOMER_YN], 
+    [DIM_CUSTOMER_MASTER].[CREATED_DATE] AS [CREATED_DATE], 
+    [DIM_CUSTOMER_MASTER].[ACCOUNT_DEBT_STATUS] AS [ACCOUNT_DEBT_STATUS]
+    FROM [dbo].[DIM_CUSTOMER_MASTER] AS [DIM_CUSTOMER_MASTER]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="TBL_MGT_ELEC_LAST_READINGS" EntityType="Self.TBL_MGT_ELEC_LAST_READINGS" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [TBL_MGT_ELEC_LAST_READINGS].[POD_ROW_NO] AS [POD_ROW_NO], 
+    [TBL_MGT_ELEC_LAST_READINGS].[SERVICE_UNIT_CODE] AS [SERVICE_UNIT_CODE], 
+    [TBL_MGT_ELEC_LAST_READINGS].[CUST_ACCT_NO] AS [CUST_ACCT_NO], 
+    [TBL_MGT_ELEC_LAST_READINGS].[CUST_ACC_NAME] AS [CUST_ACC_NAME], 
+    [TBL_MGT_ELEC_LAST_READINGS].[CUST_ACC_TYPE] AS [CUST_ACC_TYPE], 
+    [TBL_MGT_ELEC_LAST_READINGS].[CUST_ACC_SUB_TYPE] AS [CUST_ACC_SUB_TYPE], 
+    [TBL_MGT_ELEC_LAST_READINGS].[CUST_ACC_STATUS_DESC] AS [CUST_ACC_STATUS_DESC], 
+    [TBL_MGT_ELEC_LAST_READINGS].[POD_NO] AS [POD_NO], 
+    [TBL_MGT_ELEC_LAST_READINGS].[METER_NO] AS [METER_NO], 
+    [TBL_MGT_ELEC_LAST_READINGS].[DEVICE_CLASS_CODE] AS [DEVICE_CLASS_CODE], 
+    [TBL_MGT_ELEC_LAST_READINGS].[READ_TYPE] AS [READ_TYPE], 
+    [TBL_MGT_ELEC_LAST_READINGS].[READING_CODE] AS [READING_CODE], 
+    [TBL_MGT_ELEC_LAST_READINGS].[READ_DATE] AS [READ_DATE], 
+    [TBL_MGT_ELEC_LAST_READINGS].[SEQUENCE_NO] AS [SEQUENCE_NO], 
+    [TBL_MGT_ELEC_LAST_READINGS].[CURRENT_READING] AS [CURRENT_READING], 
+    [TBL_MGT_ELEC_LAST_READINGS].[DAILY_AVG_CONSUMPTION] AS [DAILY_AVG_CONSUMPTION], 
+    [TBL_MGT_ELEC_LAST_READINGS].[CONSUMPTION] AS [CONSUMPTION], 
+    [TBL_MGT_ELEC_LAST_READINGS].[BILL_DAY_CODE] AS [BILL_DAY_CODE], 
+    [TBL_MGT_ELEC_LAST_READINGS].[READ_DAY_CODE] AS [READ_DAY_CODE], 
+    [TBL_MGT_ELEC_LAST_READINGS].[CHRG_GENERATION] AS [CHRG_GENERATION], 
+    [TBL_MGT_ELEC_LAST_READINGS].[VALIDITY_CD] AS [VALIDITY_CD], 
+    [TBL_MGT_ELEC_LAST_READINGS].[ADJUSTMENT_CODE] AS [ADJUSTMENT_CODE], 
+    [TBL_MGT_ELEC_LAST_READINGS].[RUN_DAILY_AVG_CONSUMP] AS [RUN_DAILY_AVG_CONSUMP], 
+    [TBL_MGT_ELEC_LAST_READINGS].[CURRENT_CONSUMPTION] AS [CURRENT_CONSUMPTION], 
+    [TBL_MGT_ELEC_LAST_READINGS].[AVG_INDICATOR] AS [AVG_INDICATOR], 
+    [TBL_MGT_ELEC_LAST_READINGS].[TYPE_FLAG] AS [TYPE_FLAG], 
+    [TBL_MGT_ELEC_LAST_READINGS].[PRECEDENCE] AS [PRECEDENCE], 
+    [TBL_MGT_ELEC_LAST_READINGS].[EST_YESNO] AS [EST_YESNO], 
+    [TBL_MGT_ELEC_LAST_READINGS].[PREVIOUS_READING] AS [PREVIOUS_READING], 
+    [TBL_MGT_ELEC_LAST_READINGS].[PREVIOUS_READ_DATE] AS [PREVIOUS_READ_DATE], 
+    [TBL_MGT_ELEC_LAST_READINGS].[REGISTER_CATEGORY] AS [REGISTER_CATEGORY], 
+    [TBL_MGT_ELEC_LAST_READINGS].[ETL_DATE] AS [ETL_DATE], 
+    [TBL_MGT_ELEC_LAST_READINGS].[Suburb] AS [Suburb], 
+    [TBL_MGT_ELEC_LAST_READINGS].[Tariff] AS [Tariff], 
+    [TBL_MGT_ELEC_LAST_READINGS].[REGISTER_NO] AS [REGISTER_NO], 
+    [TBL_MGT_ELEC_LAST_READINGS].[REGION] AS [REGION], 
+    [TBL_MGT_ELEC_LAST_READINGS].[DEPOT] AS [DEPOT], 
+    [TBL_MGT_ELEC_LAST_READINGS].[BILLABLE_CD] AS [BILLABLE_CD], 
+    [TBL_MGT_ELEC_LAST_READINGS].[suburb_desc] AS [suburb_desc], 
+    [TBL_MGT_ELEC_LAST_READINGS].[depot_desc] AS [depot_desc], 
+    [TBL_MGT_ELEC_LAST_READINGS].[region_desc] AS [region_desc], 
+    [TBL_MGT_ELEC_LAST_READINGS].[SERVICE_ADDRESS] AS [SERVICE_ADDRESS], 
+    [TBL_MGT_ELEC_LAST_READINGS].[ADD1] AS [ADD1], 
+    [TBL_MGT_ELEC_LAST_READINGS].[UNITS] AS [UNITS], 
+    [TBL_MGT_ELEC_LAST_READINGS].[UNIT_ALPHA] AS [UNIT_ALPHA], 
+    [TBL_MGT_ELEC_LAST_READINGS].[BLOCK_NAME] AS [BLOCK_NAME], 
+    [TBL_MGT_ELEC_LAST_READINGS].[TERMINATED_READING] AS [TERMINATED_READING], 
+    [TBL_MGT_ELEC_LAST_READINGS].[PIN] AS [PIN], 
+    [TBL_MGT_ELEC_LAST_READINGS].[ADDRESSID] AS [ADDRESSID], 
+    [TBL_MGT_ELEC_LAST_READINGS].[UIN] AS [UIN], 
+    [TBL_MGT_ELEC_LAST_READINGS].[REPORT_ADDRESS] AS [REPORT_ADDRESS], 
+    [TBL_MGT_ELEC_LAST_READINGS].[STREET_TYPE] AS [STREET_TYPE], 
+    [TBL_MGT_ELEC_LAST_READINGS].[READ_CYCLE_CODE] AS [READ_CYCLE_CODE], 
+    [TBL_MGT_ELEC_LAST_READINGS].[DAYS] AS [DAYS]
+    FROM [dbo].[TBL_MGT_ELEC_LAST_READINGS] AS [TBL_MGT_ELEC_LAST_READINGS]</DefiningQuery>
+          </EntitySet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="rms_analyticsModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="TBL_POD_MASTER_SUMMARY_DETAILS_2018">
+          <Key>
+            <PropertyRef Name="POD_CODE" />
+          </Key>
+          <Property Name="POD_CODE" Type="String" MaxLength="25" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PRODUCT_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="SERVICE_UNIT_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="CUST_ACC_NUMBER" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="DAVG_JAN" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_FEB" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_MAR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_APR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_MAY" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_JUN" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_JUL" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_AUG" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_SEP" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_OCT" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_NOV" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_DEC" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_JAN" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_FEB" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_MAR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_APR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_MAY" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_JUN" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_JUL" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_AUG" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_SEP" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_OCT" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_NOV" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_DEC" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_JAN" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_FEB" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_MAR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_APR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_MAY" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_JUN" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_JUL" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_AUG" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_SEP" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_OCT" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_NOV" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_DEC" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CTYPE_JAN" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_FEB" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_MAR" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_APR" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_MAY" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_JUN" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_JUL" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_AUG" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_SEP" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_OCT" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_NOV" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_DEC" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="PERIOD" Type="Int32" />
+          <Property Name="PROD_VARIANT3_DESC" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TBL_POD_MASTER_SUMMARY_DETAILS_2019">
+          <Key>
+            <PropertyRef Name="POD_CODE" />
+          </Key>
+          <Property Name="POD_CODE" Type="String" MaxLength="25" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PRODUCT_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="SERVICE_UNIT_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="CUST_ACC_NUMBER" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="DAVG_JAN" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_FEB" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_MAR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_APR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_MAY" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_JUN" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_JUL" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_AUG" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_SEP" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_OCT" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_NOV" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DAVG_DEC" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_JAN" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_FEB" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_MAR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_APR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_MAY" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_JUN" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_JUL" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_AUG" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_SEP" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_OCT" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_NOV" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RAVG_DEC" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_JAN" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_FEB" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_MAR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_APR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_MAY" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_JUN" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_JUL" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_AUG" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_SEP" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_OCT" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_NOV" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CCONS_DEC" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CTYPE_JAN" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_FEB" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_MAR" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_APR" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_MAY" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_JUN" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_JUL" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_AUG" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_SEP" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_OCT" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_NOV" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CTYPE_DEC" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="PERIOD" Type="Int32" />
+          <Property Name="PROD_VARIANT3_DESC" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="DIM_CUSTOMER_MASTER">
+          <Key>
+            <PropertyRef Name="CUSTOMER_NUMBER" />
+            <PropertyRef Name="CUSTOMER_TYPE" />
+          </Key>
+          <Property Name="CUSTOMER_NUMBER" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CUSTOMER_TYPE" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IDENTITY_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CUST_ACC_NUMBER" Type="String" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="CUST_ACC_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CUST_ACC_TYPE" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CUST_ACC_TYPE_DESC" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CUST_ACC_SUB_TYPE" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CUST_ACC_SUB_TYPE_DESC" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CUST_ACC_CATEGORY" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CUST_ACC_STATUS" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="CUSTOMER_YN" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="CREATED_DATE" Type="DateTime" Precision="3" />
+          <Property Name="ACCOUNT_DEBT_STATUS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="TBL_MGT_ELEC_LAST_READINGS">
+          <Key>
+            <PropertyRef Name="CURRENT_READING" />
+            <PropertyRef Name="DAILY_AVG_CONSUMPTION" />
+            <PropertyRef Name="CONSUMPTION" />
+            <PropertyRef Name="PREVIOUS_READING" />
+            <PropertyRef Name="ETL_DATE" />
+          </Key>
+          <Property Name="POD_ROW_NO" Type="Int64" />
+          <Property Name="SERVICE_UNIT_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="CUST_ACCT_NO" Type="String" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="CUST_ACC_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CUST_ACC_TYPE" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
+          <Property Name="CUST_ACC_SUB_TYPE" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
+          <Property Name="CUST_ACC_STATUS_DESC" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
+          <Property Name="POD_NO" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="METER_NO" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="DEVICE_CLASS_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="READ_TYPE" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="READING_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="READ_DATE" Type="DateTime" Precision="0" />
+          <Property Name="SEQUENCE_NO" Type="Int32" />
+          <Property Name="CURRENT_READING" Type="Decimal" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="DAILY_AVG_CONSUMPTION" Type="Decimal" Precision="15" Scale="3" Nullable="false" />
+          <Property Name="CONSUMPTION" Type="Int32" Nullable="false" />
+          <Property Name="BILL_DAY_CODE" Type="Int32" />
+          <Property Name="READ_DAY_CODE" Type="Int32" />
+          <Property Name="CHRG_GENERATION" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="VALIDITY_CD" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="ADJUSTMENT_CODE" Type="Int32" />
+          <Property Name="RUN_DAILY_AVG_CONSUMP" Type="Decimal" Precision="15" Scale="3" />
+          <Property Name="CURRENT_CONSUMPTION" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="AVG_INDICATOR" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="TYPE_FLAG" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="PRECEDENCE" Type="Int32" />
+          <Property Name="EST_YESNO" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="PREVIOUS_READING" Type="Decimal" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="PREVIOUS_READ_DATE" Type="DateTime" Precision="0" />
+          <Property Name="REGISTER_CATEGORY" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="ETL_DATE" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Suburb" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Tariff" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="REGISTER_NO" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="REGION" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="DEPOT" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="BILLABLE_CD" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="suburb_desc" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="depot_desc" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="region_desc" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SERVICE_ADDRESS" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+          <Property Name="ADD1" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="UNITS" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="UNIT_ALPHA" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="BLOCK_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TERMINATED_READING" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
+          <Property Name="PIN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ADDRESSID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UIN" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="REPORT_ADDRESS" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="STREET_TYPE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="READ_CYCLE_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DAYS" Type="Int32" />
+        </EntityType>
+        <EntityContainer Name="rms_analyticsEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="TBL_POD_MASTER_SUMMARY_DETAILS_2018" EntityType="Self.TBL_POD_MASTER_SUMMARY_DETAILS_2018" />
+          <EntitySet Name="TBL_POD_MASTER_SUMMARY_DETAILS_2019" EntityType="Self.TBL_POD_MASTER_SUMMARY_DETAILS_2019" />
+          <EntitySet Name="DIM_CUSTOMER_MASTER" EntityType="Self.DIM_CUSTOMER_MASTER" />
+          <EntitySet Name="TBL_MGT_ELEC_LAST_READINGS" EntityType="Self.TBL_MGT_ELEC_LAST_READINGS" />
+          <FunctionImport Name="Selct" ReturnType="Collection(rms_analyticsModel.Selct_Result)">
+            <Parameter Name="IDENTITY_NO" Mode="In" Type="String" />
+            <Parameter Name="SERVICE_UNIT_CODE" Mode="In" Type="String" />
+            <Parameter Name="CUST_ACC_NUMBER" Mode="InOut" Type="String" />
+            <Parameter Name="CUST_ACC_NAME" Mode="InOut" Type="String" />
+            <Parameter Name="METER_NO" Mode="InOut" Type="String" />
+            <Parameter Name="PREVIOUS_READING" Mode="InOut" Type="String" />
+            <Parameter Name="PREVIOUS_READ_DATE" Mode="InOut" Type="String" />
+            <Parameter Name="SERVICE_ADDRESS" Mode="InOut" Type="String" />
+            <Parameter Name="POD_NO" Mode="InOut" Type="String" />
+            <Parameter Name="CUST_ACC_STATUS_DESC" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SP_Current_Daily_Average">
+            <Parameter Name="IDENTITY_NO" Mode="In" Type="String" />
+            <Parameter Name="SERVICE_UNIT_CODE" Mode="In" Type="String" />
+            <Parameter Name="Present_Reading" Mode="In" Type="Decimal" />
+            <Parameter Name="Current_Daily_Average" Mode="InOut" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="SP_Select_Customer">
+            <Parameter Name="IDENTITY_NO" Mode="In" Type="String" />
+            <Parameter Name="SERVICE_UNIT_CODE" Mode="In" Type="String" />
+            <Parameter Name="IDENTITY_NO_OutPut" Mode="InOut" Type="String" />
+            <Parameter Name="SERVICE_UNIT_CODE_OutPut" Mode="InOut" Type="String" />
+            <Parameter Name="CUST_ACC_NUMBER" Mode="InOut" Type="String" />
+            <Parameter Name="CUST_ACC_NAME" Mode="InOut" Type="String" />
+            <Parameter Name="METER_NO" Mode="InOut" Type="String" />
+            <Parameter Name="PREVIOUS_READING" Mode="InOut" Type="String" />
+            <Parameter Name="PREVIOUS_READ_DATE" Mode="InOut" Type="String" />
+            <Parameter Name="SERVICE_ADDRESS" Mode="InOut" Type="String" />
+            <Parameter Name="POD_NO" Mode="InOut" Type="String" />
+            <Parameter Name="CUST_ACC_STATUS_DESC" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SP_SelectCustomer" ReturnType="Collection(rms_analyticsModel.SP_SelectCustomer_Result)">
+            <Parameter Name="IDENTITY_NO" Mode="In" Type="String" />
+            <Parameter Name="SERVICE_UNIT_CODE" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SP_SelectCustomerBothElecAndWater" ReturnType="Collection(rms_analyticsModel.SP_SelectCustomerBothElecAndWater_Result)">
+            <Parameter Name="IDENTITY_NO" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="Selct_Result">
+          <Property Type="String" Name="CUSTOMER_NUMBER" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="CUSTOMER_TYPE" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="IDENTITY_NO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="CUST_ACC_NUMBER" Nullable="true" MaxLength="11" />
+          <Property Type="String" Name="CUST_ACC_NAME" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="CUST_ACC_TYPE" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="CUST_ACC_TYPE_DESC" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="CUST_ACC_SUB_TYPE" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="CUST_ACC_SUB_TYPE_DESC" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="CUST_ACC_CATEGORY" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="CUST_ACC_STATUS" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="CUSTOMER_YN" Nullable="true" MaxLength="10" />
+          <Property Type="DateTime" Name="CREATED_DATE" Nullable="true" Precision="23" />
+          <Property Type="String" Name="ACCOUNT_DEBT_STATUS" Nullable="true" MaxLength="20" />
+        </ComplexType>
+        <ComplexType Name="SP_SelectCustomer_Result">
+          <Property Type="String" Name="IDENTITY_NO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="SERVICE_UNIT_CODE" Nullable="true" MaxLength="10" />
+          <Property Type="String" Name="CUST_ACC_NUMBER" Nullable="true" MaxLength="11" />
+          <Property Type="String" Name="CUST_ACC_NAME" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="METER_NO" Nullable="true" MaxLength="20" />
+          <Property Type="Decimal" Name="PREVIOUS_READING" Nullable="false" Precision="17" Scale="5" />
+          <Property Type="DateTime" Name="PREVIOUS_READ_DATE" Nullable="true" />
+          <Property Type="String" Name="SERVICE_ADDRESS" Nullable="true" MaxLength="300" />
+          <Property Type="String" Name="POD_NO" Nullable="true" MaxLength="25" />
+          <Property Type="String" Name="CUST_ACC_STATUS_DESC" Nullable="true" MaxLength="5" />
+        </ComplexType>
+        <ComplexType Name="SP_SelectCustomerBothElecAndWater_Result">
+          <Property Type="String" Name="IDENTITY_NO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="CUST_ACC_NUMBER" Nullable="true" MaxLength="11" />
+          <Property Type="String" Name="CUST_ACC_NAME" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="SERVICE_UNIT_CODE" Nullable="true" MaxLength="10" />
+          <Property Type="String" Name="METER_NO" Nullable="true" MaxLength="20" />
+          <Property Type="Decimal" Name="PREVIOUS_READING" Nullable="true" Precision="17" Scale="5" />
+          <Property Type="DateTime" Name="PREVIOUS_READ_DATE" Nullable="true" />
+          <Property Type="String" Name="SERVICE_ADDRESS" Nullable="true" MaxLength="300" />
+          <Property Type="String" Name="POD_NO" Nullable="true" MaxLength="25" />
+          <Property Type="String" Name="CUST_ACC_STATUS_DESC" Nullable="true" MaxLength="5" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="rms_analyticsModelStoreContainer" CdmEntityContainer="rms_analyticsEntities">
+          <EntitySetMapping Name="TBL_POD_MASTER_SUMMARY_DETAILS_2018">
+            <EntityTypeMapping TypeName="rms_analyticsModel.TBL_POD_MASTER_SUMMARY_DETAILS_2018">
+              <MappingFragment StoreEntitySet="TBL_POD_MASTER_SUMMARY_DETAILS_2018">
+                <ScalarProperty Name="POD_CODE" ColumnName="POD_CODE" />
+                <ScalarProperty Name="PRODUCT_CODE" ColumnName="PRODUCT_CODE" />
+                <ScalarProperty Name="SERVICE_UNIT_CODE" ColumnName="SERVICE_UNIT_CODE" />
+                <ScalarProperty Name="CUST_ACC_NUMBER" ColumnName="CUST_ACC_NUMBER" />
+                <ScalarProperty Name="DAVG_JAN" ColumnName="DAVG_JAN" />
+                <ScalarProperty Name="DAVG_FEB" ColumnName="DAVG_FEB" />
+                <ScalarProperty Name="DAVG_MAR" ColumnName="DAVG_MAR" />
+                <ScalarProperty Name="DAVG_APR" ColumnName="DAVG_APR" />
+                <ScalarProperty Name="DAVG_MAY" ColumnName="DAVG_MAY" />
+                <ScalarProperty Name="DAVG_JUN" ColumnName="DAVG_JUN" />
+                <ScalarProperty Name="DAVG_JUL" ColumnName="DAVG_JUL" />
+                <ScalarProperty Name="DAVG_AUG" ColumnName="DAVG_AUG" />
+                <ScalarProperty Name="DAVG_SEP" ColumnName="DAVG_SEP" />
+                <ScalarProperty Name="DAVG_OCT" ColumnName="DAVG_OCT" />
+                <ScalarProperty Name="DAVG_NOV" ColumnName="DAVG_NOV" />
+                <ScalarProperty Name="DAVG_DEC" ColumnName="DAVG_DEC" />
+                <ScalarProperty Name="RAVG_JAN" ColumnName="RAVG_JAN" />
+                <ScalarProperty Name="RAVG_FEB" ColumnName="RAVG_FEB" />
+                <ScalarProperty Name="RAVG_MAR" ColumnName="RAVG_MAR" />
+                <ScalarProperty Name="RAVG_APR" ColumnName="RAVG_APR" />
+                <ScalarProperty Name="RAVG_MAY" ColumnName="RAVG_MAY" />
+                <ScalarProperty Name="RAVG_JUN" ColumnName="RAVG_JUN" />
+                <ScalarProperty Name="RAVG_JUL" ColumnName="RAVG_JUL" />
+                <ScalarProperty Name="RAVG_AUG" ColumnName="RAVG_AUG" />
+                <ScalarProperty Name="RAVG_SEP" ColumnName="RAVG_SEP" />
+                <ScalarProperty Name="RAVG_OCT" ColumnName="RAVG_OCT" />
+                <ScalarProperty Name="RAVG_NOV" ColumnName="RAVG_NOV" />
+                <ScalarProperty Name="RAVG_DEC" ColumnName="RAVG_DEC" />
+                <ScalarProperty Name="CCONS_JAN" ColumnName="CCONS_JAN" />
+                <ScalarProperty Name="CCONS_FEB" ColumnName="CCONS_FEB" />
+                <ScalarProperty Name="CCONS_MAR" ColumnName="CCONS_MAR" />
+                <ScalarProperty Name="CCONS_APR" ColumnName="CCONS_APR" />
+                <ScalarProperty Name="CCONS_MAY" ColumnName="CCONS_MAY" />
+                <ScalarProperty Name="CCONS_JUN" ColumnName="CCONS_JUN" />
+                <ScalarProperty Name="CCONS_JUL" ColumnName="CCONS_JUL" />
+                <ScalarProperty Name="CCONS_AUG" ColumnName="CCONS_AUG" />
+                <ScalarProperty Name="CCONS_SEP" ColumnName="CCONS_SEP" />
+                <ScalarProperty Name="CCONS_OCT" ColumnName="CCONS_OCT" />
+                <ScalarProperty Name="CCONS_NOV" ColumnName="CCONS_NOV" />
+                <ScalarProperty Name="CCONS_DEC" ColumnName="CCONS_DEC" />
+                <ScalarProperty Name="CTYPE_JAN" ColumnName="CTYPE_JAN" />
+                <ScalarProperty Name="CTYPE_FEB" ColumnName="CTYPE_FEB" />
+                <ScalarProperty Name="CTYPE_MAR" ColumnName="CTYPE_MAR" />
+                <ScalarProperty Name="CTYPE_APR" ColumnName="CTYPE_APR" />
+                <ScalarProperty Name="CTYPE_MAY" ColumnName="CTYPE_MAY" />
+                <ScalarProperty Name="CTYPE_JUN" ColumnName="CTYPE_JUN" />
+                <ScalarProperty Name="CTYPE_JUL" ColumnName="CTYPE_JUL" />
+                <ScalarProperty Name="CTYPE_AUG" ColumnName="CTYPE_AUG" />
+                <ScalarProperty Name="CTYPE_SEP" ColumnName="CTYPE_SEP" />
+                <ScalarProperty Name="CTYPE_OCT" ColumnName="CTYPE_OCT" />
+                <ScalarProperty Name="CTYPE_NOV" ColumnName="CTYPE_NOV" />
+                <ScalarProperty Name="CTYPE_DEC" ColumnName="CTYPE_DEC" />
+                <ScalarProperty Name="PERIOD" ColumnName="PERIOD" />
+                <ScalarProperty Name="PROD_VARIANT3_DESC" ColumnName="PROD_VARIANT3_DESC" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_POD_MASTER_SUMMARY_DETAILS_2019">
+            <EntityTypeMapping TypeName="rms_analyticsModel.TBL_POD_MASTER_SUMMARY_DETAILS_2019">
+              <MappingFragment StoreEntitySet="TBL_POD_MASTER_SUMMARY_DETAILS_2019">
+                <ScalarProperty Name="POD_CODE" ColumnName="POD_CODE" />
+                <ScalarProperty Name="PRODUCT_CODE" ColumnName="PRODUCT_CODE" />
+                <ScalarProperty Name="SERVICE_UNIT_CODE" ColumnName="SERVICE_UNIT_CODE" />
+                <ScalarProperty Name="CUST_ACC_NUMBER" ColumnName="CUST_ACC_NUMBER" />
+                <ScalarProperty Name="DAVG_JAN" ColumnName="DAVG_JAN" />
+                <ScalarProperty Name="DAVG_FEB" ColumnName="DAVG_FEB" />
+                <ScalarProperty Name="DAVG_MAR" ColumnName="DAVG_MAR" />
+                <ScalarProperty Name="DAVG_APR" ColumnName="DAVG_APR" />
+                <ScalarProperty Name="DAVG_MAY" ColumnName="DAVG_MAY" />
+                <ScalarProperty Name="DAVG_JUN" ColumnName="DAVG_JUN" />
+                <ScalarProperty Name="DAVG_JUL" ColumnName="DAVG_JUL" />
+                <ScalarProperty Name="DAVG_AUG" ColumnName="DAVG_AUG" />
+                <ScalarProperty Name="DAVG_SEP" ColumnName="DAVG_SEP" />
+                <ScalarProperty Name="DAVG_OCT" ColumnName="DAVG_OCT" />
+                <ScalarProperty Name="DAVG_NOV" ColumnName="DAVG_NOV" />
+                <ScalarProperty Name="DAVG_DEC" ColumnName="DAVG_DEC" />
+                <ScalarProperty Name="RAVG_JAN" ColumnName="RAVG_JAN" />
+                <ScalarProperty Name="RAVG_FEB" ColumnName="RAVG_FEB" />
+                <ScalarProperty Name="RAVG_MAR" ColumnName="RAVG_MAR" />
+                <ScalarProperty Name="RAVG_APR" ColumnName="RAVG_APR" />
+                <ScalarProperty Name="RAVG_MAY" ColumnName="RAVG_MAY" />
+                <ScalarProperty Name="RAVG_JUN" ColumnName="RAVG_JUN" />
+                <ScalarProperty Name="RAVG_JUL" ColumnName="RAVG_JUL" />
+                <ScalarProperty Name="RAVG_AUG" ColumnName="RAVG_AUG" />
+                <ScalarProperty Name="RAVG_SEP" ColumnName="RAVG_SEP" />
+                <ScalarProperty Name="RAVG_OCT" ColumnName="RAVG_OCT" />
+                <ScalarProperty Name="RAVG_NOV" ColumnName="RAVG_NOV" />
+                <ScalarProperty Name="RAVG_DEC" ColumnName="RAVG_DEC" />
+                <ScalarProperty Name="CCONS_JAN" ColumnName="CCONS_JAN" />
+                <ScalarProperty Name="CCONS_FEB" ColumnName="CCONS_FEB" />
+                <ScalarProperty Name="CCONS_MAR" ColumnName="CCONS_MAR" />
+                <ScalarProperty Name="CCONS_APR" ColumnName="CCONS_APR" />
+                <ScalarProperty Name="CCONS_MAY" ColumnName="CCONS_MAY" />
+                <ScalarProperty Name="CCONS_JUN" ColumnName="CCONS_JUN" />
+                <ScalarProperty Name="CCONS_JUL" ColumnName="CCONS_JUL" />
+                <ScalarProperty Name="CCONS_AUG" ColumnName="CCONS_AUG" />
+                <ScalarProperty Name="CCONS_SEP" ColumnName="CCONS_SEP" />
+                <ScalarProperty Name="CCONS_OCT" ColumnName="CCONS_OCT" />
+                <ScalarProperty Name="CCONS_NOV" ColumnName="CCONS_NOV" />
+                <ScalarProperty Name="CCONS_DEC" ColumnName="CCONS_DEC" />
+                <ScalarProperty Name="CTYPE_JAN" ColumnName="CTYPE_JAN" />
+                <ScalarProperty Name="CTYPE_FEB" ColumnName="CTYPE_FEB" />
+                <ScalarProperty Name="CTYPE_MAR" ColumnName="CTYPE_MAR" />
+                <ScalarProperty Name="CTYPE_APR" ColumnName="CTYPE_APR" />
+                <ScalarProperty Name="CTYPE_MAY" ColumnName="CTYPE_MAY" />
+                <ScalarProperty Name="CTYPE_JUN" ColumnName="CTYPE_JUN" />
+                <ScalarProperty Name="CTYPE_JUL" ColumnName="CTYPE_JUL" />
+                <ScalarProperty Name="CTYPE_AUG" ColumnName="CTYPE_AUG" />
+                <ScalarProperty Name="CTYPE_SEP" ColumnName="CTYPE_SEP" />
+                <ScalarProperty Name="CTYPE_OCT" ColumnName="CTYPE_OCT" />
+                <ScalarProperty Name="CTYPE_NOV" ColumnName="CTYPE_NOV" />
+                <ScalarProperty Name="CTYPE_DEC" ColumnName="CTYPE_DEC" />
+                <ScalarProperty Name="PERIOD" ColumnName="PERIOD" />
+                <ScalarProperty Name="PROD_VARIANT3_DESC" ColumnName="PROD_VARIANT3_DESC" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DIM_CUSTOMER_MASTER">
+            <EntityTypeMapping TypeName="rms_analyticsModel.DIM_CUSTOMER_MASTER">
+              <MappingFragment StoreEntitySet="DIM_CUSTOMER_MASTER">
+                <ScalarProperty Name="CUSTOMER_NUMBER" ColumnName="CUSTOMER_NUMBER" />
+                <ScalarProperty Name="CUSTOMER_TYPE" ColumnName="CUSTOMER_TYPE" />
+                <ScalarProperty Name="IDENTITY_NO" ColumnName="IDENTITY_NO" />
+                <ScalarProperty Name="CUST_ACC_NUMBER" ColumnName="CUST_ACC_NUMBER" />
+                <ScalarProperty Name="CUST_ACC_NAME" ColumnName="CUST_ACC_NAME" />
+                <ScalarProperty Name="CUST_ACC_TYPE" ColumnName="CUST_ACC_TYPE" />
+                <ScalarProperty Name="CUST_ACC_TYPE_DESC" ColumnName="CUST_ACC_TYPE_DESC" />
+                <ScalarProperty Name="CUST_ACC_SUB_TYPE" ColumnName="CUST_ACC_SUB_TYPE" />
+                <ScalarProperty Name="CUST_ACC_SUB_TYPE_DESC" ColumnName="CUST_ACC_SUB_TYPE_DESC" />
+                <ScalarProperty Name="CUST_ACC_CATEGORY" ColumnName="CUST_ACC_CATEGORY" />
+                <ScalarProperty Name="CUST_ACC_STATUS" ColumnName="CUST_ACC_STATUS" />
+                <ScalarProperty Name="CUSTOMER_YN" ColumnName="CUSTOMER_YN" />
+                <ScalarProperty Name="CREATED_DATE" ColumnName="CREATED_DATE" />
+                <ScalarProperty Name="ACCOUNT_DEBT_STATUS" ColumnName="ACCOUNT_DEBT_STATUS" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_MGT_ELEC_LAST_READINGS">
+            <EntityTypeMapping TypeName="rms_analyticsModel.TBL_MGT_ELEC_LAST_READINGS">
+              <MappingFragment StoreEntitySet="TBL_MGT_ELEC_LAST_READINGS">
+                <ScalarProperty Name="POD_ROW_NO" ColumnName="POD_ROW_NO" />
+                <ScalarProperty Name="SERVICE_UNIT_CODE" ColumnName="SERVICE_UNIT_CODE" />
+                <ScalarProperty Name="CUST_ACCT_NO" ColumnName="CUST_ACCT_NO" />
+                <ScalarProperty Name="CUST_ACC_NAME" ColumnName="CUST_ACC_NAME" />
+                <ScalarProperty Name="CUST_ACC_TYPE" ColumnName="CUST_ACC_TYPE" />
+                <ScalarProperty Name="CUST_ACC_SUB_TYPE" ColumnName="CUST_ACC_SUB_TYPE" />
+                <ScalarProperty Name="CUST_ACC_STATUS_DESC" ColumnName="CUST_ACC_STATUS_DESC" />
+                <ScalarProperty Name="POD_NO" ColumnName="POD_NO" />
+                <ScalarProperty Name="METER_NO" ColumnName="METER_NO" />
+                <ScalarProperty Name="DEVICE_CLASS_CODE" ColumnName="DEVICE_CLASS_CODE" />
+                <ScalarProperty Name="READ_TYPE" ColumnName="READ_TYPE" />
+                <ScalarProperty Name="READING_CODE" ColumnName="READING_CODE" />
+                <ScalarProperty Name="READ_DATE" ColumnName="READ_DATE" />
+                <ScalarProperty Name="SEQUENCE_NO" ColumnName="SEQUENCE_NO" />
+                <ScalarProperty Name="CURRENT_READING" ColumnName="CURRENT_READING" />
+                <ScalarProperty Name="DAILY_AVG_CONSUMPTION" ColumnName="DAILY_AVG_CONSUMPTION" />
+                <ScalarProperty Name="CONSUMPTION" ColumnName="CONSUMPTION" />
+                <ScalarProperty Name="BILL_DAY_CODE" ColumnName="BILL_DAY_CODE" />
+                <ScalarProperty Name="READ_DAY_CODE" ColumnName="READ_DAY_CODE" />
+                <ScalarProperty Name="CHRG_GENERATION" ColumnName="CHRG_GENERATION" />
+                <ScalarProperty Name="VALIDITY_CD" ColumnName="VALIDITY_CD" />
+                <ScalarProperty Name="ADJUSTMENT_CODE" ColumnName="ADJUSTMENT_CODE" />
+                <ScalarProperty Name="RUN_DAILY_AVG_CONSUMP" ColumnName="RUN_DAILY_AVG_CONSUMP" />
+                <ScalarProperty Name="CURRENT_CONSUMPTION" ColumnName="CURRENT_CONSUMPTION" />
+                <ScalarProperty Name="AVG_INDICATOR" ColumnName="AVG_INDICATOR" />
+                <ScalarProperty Name="TYPE_FLAG" ColumnName="TYPE_FLAG" />
+                <ScalarProperty Name="PRECEDENCE" ColumnName="PRECEDENCE" />
+                <ScalarProperty Name="EST_YESNO" ColumnName="EST_YESNO" />
+                <ScalarProperty Name="PREVIOUS_READING" ColumnName="PREVIOUS_READING" />
+                <ScalarProperty Name="PREVIOUS_READ_DATE" ColumnName="PREVIOUS_READ_DATE" />
+                <ScalarProperty Name="REGISTER_CATEGORY" ColumnName="REGISTER_CATEGORY" />
+                <ScalarProperty Name="ETL_DATE" ColumnName="ETL_DATE" />
+                <ScalarProperty Name="Suburb" ColumnName="Suburb" />
+                <ScalarProperty Name="Tariff" ColumnName="Tariff" />
+                <ScalarProperty Name="REGISTER_NO" ColumnName="REGISTER_NO" />
+                <ScalarProperty Name="REGION" ColumnName="REGION" />
+                <ScalarProperty Name="DEPOT" ColumnName="DEPOT" />
+                <ScalarProperty Name="BILLABLE_CD" ColumnName="BILLABLE_CD" />
+                <ScalarProperty Name="suburb_desc" ColumnName="suburb_desc" />
+                <ScalarProperty Name="depot_desc" ColumnName="depot_desc" />
+                <ScalarProperty Name="region_desc" ColumnName="region_desc" />
+                <ScalarProperty Name="SERVICE_ADDRESS" ColumnName="SERVICE_ADDRESS" />
+                <ScalarProperty Name="ADD1" ColumnName="ADD1" />
+                <ScalarProperty Name="UNITS" ColumnName="UNITS" />
+                <ScalarProperty Name="UNIT_ALPHA" ColumnName="UNIT_ALPHA" />
+                <ScalarProperty Name="BLOCK_NAME" ColumnName="BLOCK_NAME" />
+                <ScalarProperty Name="TERMINATED_READING" ColumnName="TERMINATED_READING" />
+                <ScalarProperty Name="PIN" ColumnName="PIN" />
+                <ScalarProperty Name="ADDRESSID" ColumnName="ADDRESSID" />
+                <ScalarProperty Name="UIN" ColumnName="UIN" />
+                <ScalarProperty Name="REPORT_ADDRESS" ColumnName="REPORT_ADDRESS" />
+                <ScalarProperty Name="STREET_TYPE" ColumnName="STREET_TYPE" />
+                <ScalarProperty Name="READ_CYCLE_CODE" ColumnName="READ_CYCLE_CODE" />
+                <ScalarProperty Name="DAYS" ColumnName="DAYS" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="Selct" FunctionName="rms_analyticsModel.Store.Selct">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="rms_analyticsModel.Selct_Result">
+                <ScalarProperty Name="CUSTOMER_NUMBER" ColumnName="CUSTOMER_NUMBER" />
+                <ScalarProperty Name="CUSTOMER_TYPE" ColumnName="CUSTOMER_TYPE" />
+                <ScalarProperty Name="IDENTITY_NO" ColumnName="IDENTITY_NO" />
+                <ScalarProperty Name="CUST_ACC_NUMBER" ColumnName="CUST_ACC_NUMBER" />
+                <ScalarProperty Name="CUST_ACC_NAME" ColumnName="CUST_ACC_NAME" />
+                <ScalarProperty Name="CUST_ACC_TYPE" ColumnName="CUST_ACC_TYPE" />
+                <ScalarProperty Name="CUST_ACC_TYPE_DESC" ColumnName="CUST_ACC_TYPE_DESC" />
+                <ScalarProperty Name="CUST_ACC_SUB_TYPE" ColumnName="CUST_ACC_SUB_TYPE" />
+                <ScalarProperty Name="CUST_ACC_SUB_TYPE_DESC" ColumnName="CUST_ACC_SUB_TYPE_DESC" />
+                <ScalarProperty Name="CUST_ACC_CATEGORY" ColumnName="CUST_ACC_CATEGORY" />
+                <ScalarProperty Name="CUST_ACC_STATUS" ColumnName="CUST_ACC_STATUS" />
+                <ScalarProperty Name="CUSTOMER_YN" ColumnName="CUSTOMER_YN" />
+                <ScalarProperty Name="CREATED_DATE" ColumnName="CREATED_DATE" />
+                <ScalarProperty Name="ACCOUNT_DEBT_STATUS" ColumnName="ACCOUNT_DEBT_STATUS" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_Current_Daily_Average" FunctionName="rms_analyticsModel.Store.SP_Current_Daily_Average" />
+          <FunctionImportMapping FunctionImportName="SP_Select_Customer" FunctionName="rms_analyticsModel.Store.SP_Select_Customer" />
+          <FunctionImportMapping FunctionImportName="SP_SelectCustomer" FunctionName="rms_analyticsModel.Store.SP_SelectCustomer">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="rms_analyticsModel.SP_SelectCustomer_Result">
+                <ScalarProperty Name="IDENTITY_NO" ColumnName="IDENTITY_NO" />
+                <ScalarProperty Name="SERVICE_UNIT_CODE" ColumnName="SERVICE_UNIT_CODE" />
+                <ScalarProperty Name="CUST_ACC_NUMBER" ColumnName="CUST_ACC_NUMBER" />
+                <ScalarProperty Name="CUST_ACC_NAME" ColumnName="CUST_ACC_NAME" />
+                <ScalarProperty Name="METER_NO" ColumnName="METER_NO" />
+                <ScalarProperty Name="PREVIOUS_READING" ColumnName="PREVIOUS_READING" />
+                <ScalarProperty Name="PREVIOUS_READ_DATE" ColumnName="PREVIOUS_READ_DATE" />
+                <ScalarProperty Name="SERVICE_ADDRESS" ColumnName="SERVICE_ADDRESS" />
+                <ScalarProperty Name="POD_NO" ColumnName="POD_NO" />
+                <ScalarProperty Name="CUST_ACC_STATUS_DESC" ColumnName="CUST_ACC_STATUS_DESC" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_SelectCustomerBothElecAndWater" FunctionName="rms_analyticsModel.Store.SP_SelectCustomerBothElecAndWater">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="rms_analyticsModel.SP_SelectCustomerBothElecAndWater_Result">
+                <ScalarProperty Name="IDENTITY_NO" ColumnName="IDENTITY_NO" />
+                <ScalarProperty Name="CUST_ACC_NUMBER" ColumnName="CUST_ACC_NUMBER" />
+                <ScalarProperty Name="CUST_ACC_NAME" ColumnName="CUST_ACC_NAME" />
+                <ScalarProperty Name="SERVICE_UNIT_CODE" ColumnName="SERVICE_UNIT_CODE" />
+                <ScalarProperty Name="METER_NO" ColumnName="METER_NO" />
+                <ScalarProperty Name="PREVIOUS_READING" ColumnName="PREVIOUS_READING" />
+                <ScalarProperty Name="PREVIOUS_READ_DATE" ColumnName="PREVIOUS_READ_DATE" />
+                <ScalarProperty Name="SERVICE_ADDRESS" ColumnName="SERVICE_ADDRESS" />
+                <ScalarProperty Name="POD_NO" ColumnName="POD_NO" />
+                <ScalarProperty Name="CUST_ACC_STATUS_DESC" ColumnName="CUST_ACC_STATUS_DESC" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

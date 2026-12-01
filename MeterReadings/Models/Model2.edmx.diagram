@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="cf732bd3d0384ee2872c3c1ef8c8f286" Name="Diagram1" ZoomLevel="25">
+        <EntityTypeShape EntityType="rms_analyticsModel.TBL_POD_MASTER_SUMMARY_DETAILS_2018" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="rms_analyticsModel.TBL_POD_MASTER_SUMMARY_DETAILS_2019" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="rms_analyticsModel.DIM_CUSTOMER_MASTER" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="rms_analyticsModel.TBL_MGT_ELEC_LAST_READINGS" Width="1.5" PointX="4.75" PointY="5.75" IsExpanded="true" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

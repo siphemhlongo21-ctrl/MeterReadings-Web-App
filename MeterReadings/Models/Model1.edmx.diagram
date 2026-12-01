@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="95061e44d2ab4910a277dced6f79a620" Name="Diagram1" ZoomLevel="80">
+        <EntityTypeShape EntityType="MeterReadingsDBModel.C__MigrationHistory" Width="1.5" PointX="5.75" PointY="1.5" />
+        <EntityTypeShape EntityType="MeterReadingsDBModel.AspNetRole" Width="1.5" PointX="3.75" PointY="0.75" />
+        <EntityTypeShape EntityType="MeterReadingsDBModel.AspNetUserClaim" Width="1.5" PointX="3" PointY="8.5" />
+        <EntityTypeShape EntityType="MeterReadingsDBModel.AspNetUserLogin" Width="1.5" PointX="3" PointY="3.25" />
+        <EntityTypeShape EntityType="MeterReadingsDBModel.AspNetUserRole" Width="1.5" PointX="6" PointY="4.5" />
+        <EntityTypeShape EntityType="MeterReadingsDBModel.AspNetUser" Width="1.5" PointX="0.75" PointY="3.125" />
+        <EntityTypeShape EntityType="MeterReadingsDBModel.ErrorLog" Width="1.5" PointX="7.75" PointY="7.5" />
+        <EntityTypeShape EntityType="MeterReadingsDBModel.ValidationCode" Width="1.5" PointX="7.75" PointY="1.5" />
+        <AssociationConnector Association="MeterReadingsDBModel.FK_dbo_AspNetUserRoles_dbo_AspNetRoles_RoleId" />
+        <AssociationConnector Association="MeterReadingsDBModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" />
+        <AssociationConnector Association="MeterReadingsDBModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" />
+        <AssociationConnector Association="MeterReadingsDBModel.FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId" />
+        <EntityTypeShape EntityType="MeterReadingsDBModel.Tbl_STAGING_ELEC_MULTIREG_TBL_MOBILE" Width="1.5" PointX="10.75" PointY="7.75" />
+        <EntityTypeShape EntityType="MeterReadingsDBModel.SystemErrorLog" Width="1.5" PointX="12.375" PointY="0.75" />
+        <EntityTypeShape EntityType="MeterReadingsDBModel.ElectricityReading" Width="1.5" PointX="5.375" PointY="11.75" />
+        <EntityTypeShape EntityType="MeterReadingsDBModel.WaterReading" Width="1.5" PointX="0.75" PointY="11.75" />
+        <EntityTypeShape EntityType="MeterReadingsDBModel.v_electricty" Width="1.5" PointX="2.75" PointY="11.75" />
+        <EntityTypeShape EntityType="MeterReadingsDBModel.v_water" Width="1.5" PointX="7.75" PointY="11.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

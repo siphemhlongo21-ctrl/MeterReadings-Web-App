@@ -1,0 +1,327 @@
+﻿@model IEnumerable<MeterReadings.Models.ElectricityReading>
+@{
+    Layout = "~/Views/Shared/_ElectBackOfficeLayout.cshtml";
+    ViewBag.Title = "CaptureReadings";
+}
+<style type="text/css">
+    .pagination-sm a.current {
+        background: #9ad6fb;
+        border: 1px solid #72ade4;
+        color: #4879a6;
+        background: linear-gradient(top, # 9ad6fb 0 %, #77c4fc 100%);
+        background: -webkit-linear-gradient(top, # 9ad6fb 0 %, #77c4fc 100%);
+        box-shadow: inset 0 1px 4px rgba(255,255,255,0.75), 0 1px 3px rgba(79,126,167,.5);
+    }
+</style>
+
+
+
+<section class="content-wrapper">
+
+    <div class="aside-panel"></div>
+
+    <div class="containers-fluid">
+
+        <div class="page-content">
+            <div class="col-sm-12">
+                <br>
+                <br>
+                <div class="tabs-wrapper mt20 mb40" style="width: 105.5%;">
+
+
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="buttonIndicator1">
+                            <div class="row">
+                                <div class="col-sm-4">
+
+                                </div><!-- ./col- -->
+                                <div class="col-sm-4">
+                                    <h3>Electricity Back Office Within Range</h3>
+                                </div><!-- ./col- -->
+                                <div class="col-sm-4">
+
+                                </div><!-- ./col- -->
+                            </div>
+                            @using (Html.BeginForm("ElectricityBackOffice", "ElectricityBackOffice", FormMethod.Get, new { id = "WaterBackOfficeForm" }))
+                            {
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <label style="color:#00897b !important;">Date From:</label>
+                                        <br />
+                                        <br />
+                                        @if (ViewBag.DateFrom != null)
+                                        {
+                                            <input placeholder="Date From:" readonly name="txtDateFrom" type="text" id="txtDateFrom" value="@ViewBag.DateFrom">
+                                            <div class="input-highlight"></div>
+                                        }
+                                        else
+                                        {
+                                            <input placeholder="Date From:" readonly name="txtDateFrom" type="text" id="txtDateFrom">
+                                            <div class="input-highlight"></div>
+                                        }
+                    
+                                        <input type="submit"  class="btn theme waves-effect waves-theme" formaction="@Url.Action("ElectricityBackOfficeWithRange", "ElectricityBackOffice")" value="View All" name='actionBtn' class="btn btn-default btn-sm" />
+                                        <input type="submit" formaction="@Url.Action("ElectricityBackOfficeWithRange", "ElectricityBackOffice")" value="submit" name='actionBtn' id="FilterButton" hidden />
+                                    </div><!-- ./col- -->
+                                    <div class="col-sm-4">
+
+
+                                    </div><!-- ./col- -->
+                                    <div class="col-sm-4">
+                                        <label style="color:#00897b !important;">Date To:</label>
+                                        <br />
+                                        <br />
+                                        @if (ViewBag.DateTo != null)
+                                        {
+                                            <input placeholder="Date To:" name="txtDateTo" type="text" id="txtDateTo" value="@ViewBag.DateTo" readonly>
+                                            <div class="input-highlight"></div>
+                                        }
+                                        else
+
+
+                                        {
+                                            <input placeholder="Date To:" name="txtDateTo" type="text" id="txtDateTo" readonly>
+                                            <div class="input-highlight"></div>
+                                        }
+
+                                    </div><!-- ./col- -->
+                                </div>
+
+                            }
+                            <section class="col-content col-left ticket-content pt20 pb40" style="margin-right:0px!important">
+
+                                <p id="demo"></p>
+                                @using (Html.BeginForm("ElectricityBackOfficeWithRange", "ElectricityBackOffice", FormMethod.Get))
+                                {
+                                    <div class="toolbar mb20" style="display:none">
+                                        <button type="submit" class="btn btn-sm theme waves-effect waves-light" value='Invalid' name='actionBtn'><span class="glyphicon glyphicon-th-list"></span>Invalid Application</button>
+                                        <button type="submit" class="btn btn-sm theme waves-effect waves-light" value='All' name='actionBtn'><span class="glyphicon glyphicon-th-large"></span>All Applications</button>
+
+                                    </div>
+                                }
+
+                                <div class="table-responsive table-wrapper">
+                                    <table id="ticketsTable" class="table-datatable dt-responsive table-striped table-hover dataTables_length  table-bordered pagination-sm">
+
+                                        <thead>
+                                            <tr>
+
+
+                                                <th>Property Address</th>
+                                                <th>Meter No.</th>
+                                                <th>Connection No.</th>
+                                                <th>Account No.</th>
+                                                <th>Meter Reading</th>
+                                                <th>Additional Reading</th>
+                                                <th>Date Of Reading</th>
+                                                <th>Date Submitted</th>
+                                                <th>Status</th>
+                                                <th>Additional Status</th>
+                                                <th>Action</th>
+
+                                            </tr>
+                                        </thead>
+
+                                        <tbody class="list" id="ticketsTables">
+
+                                            
+
+                                            @if (Model.Count() > 0)
+                                            {
+
+                                                foreach (var item in Model)
+                                                {
+
+                                                    <tr>
+                                                        <td id="@item.Electricity_ID" style="display:none"></td>
+                                                        <td class="customer">@Html.DisplayFor(modelItem => item.PropertyAddress)</td>
+                                                        <td class="priority"> @Html.DisplayFor(modelItem => item.MeterNo)</td>
+                                                        <td class="status">@Html.DisplayFor(modelItem => item.ConnectionNo)</td>
+                                                        <td class="priority">@Html.DisplayFor(modelItem => item.AccountNo)</td>
+                                                        <td class="agent">@Html.DisplayFor(modelItem => item.MeterReading)</td>
+                                                        <td class="agent">
+                                                            @if (item.Addition_MeterReading != null)
+                                                            {
+                                                                @Html.DisplayFor(modelItem => item.Addition_MeterReading) }
+                                                            else
+                                                            {
+
+                                                                <p> N/A</p>
+
+
+                                                            }
+
+                                                        </td>
+                                                        <td class="agent">@Convert.ToDateTime(item.Date).ToString("dd/MM/yyyy")</td>
+                                                        <td class="agent">@Convert.ToDateTime(item.DateReceived).ToString("dd/MM/yyyy")</td>
+                                                        <td id="td_@item.Electricity_ID" class="agent">@Html.DisplayFor(modelItem => item.MeterReadingStatus)</td>
+                                                        <td id="td1_@item.Electricity_ID" class="agent">@Html.DisplayFor(modelItem => item.MeterReadingAdditionalStatus)</td>
+                                                        <td class="">
+
+                                                            @if (item.DocumentLink != null && item.MeterReadingStatus != "No Photo" && item.DocumentLink != "CreateComplaint.Models.ReadingSupportingImage")
+                                                            {
+                                                                <input type="button" class="btn theme waves-effect waves-theme" value="Register 1" onclick="openWin('@item.DocumentLink'),UpdateStatus(@item.Electricity_ID,'td_@item.Electricity_ID')">
+                                                            }
+                                                            @if (item.AdditionalDocumentLink != null && item.MeterReadingStatus != "No Photo" && item.DocumentLink != "CreateComplaint.Models.ReadingSupportingImage")
+                                                            {
+                                                                <input type="button" class="btn theme waves-effect waves-theme" value="Register 2" onclick="openWin('@item.AdditionalDocumentLink'),UpdateStatusAdditional(@item.Electricity_ID,'td1_@item.Electricity_ID')">
+                                                            }
+                                                        </td>
+                                                    </tr>
+                                                }
+
+                                            }
+                                            else
+                                            {
+                                                <tr><td>Records Not Found</td></tr>
+                                            }
+                                        </tbody>
+                                    </table>
+
+                                    <ul class="pagination no-arrows pull-right mr20 mt20"></ul>
+
+
+                                </div>
+                            </section>
+                        </div>
+
+                    </div><!-- /.tab-content -->
+                </div><!-- /.tabs-wrapper -->
+            </div>
+
+        </div><!-- /.page-content -->
+
+    </div><!-- /.container-fluid -->
+    <!-- =========================================================== -->
+    <!-- End page content  -->
+    <!-- =========================================================== -->
+
+</section> <!-- /.content-wrapper -->
+
+
+<script type="text/javascript">
+  function openWin(DocumentLink) {
+      if (DocumentLink.includes("ObjectID="))
+          window.open('' + DocumentLink + '', '_blank');
+      else {
+          var viewLink = '@Url.Action("ViewDocument", "Search")?address=' + encodeURIComponent(DocumentLink);
+          window.open('' + viewLink + '', '_blank');
+      }
+  }
+
+    function UpdateStatus(ApplicationID, controlID) {
+        debugger;
+
+        $.getJSON("/ElectricityBackOffice/UpdateStatus?ApplicationID=" + ApplicationID,
+            function (result) {
+
+                if (result == "Success") {
+                    debugger;
+                    document.getElementById(controlID).innerText = "Viewed";
+
+
+                }
+                else if (result == "No Photo") {
+                    alert("No Photo");
+                }
+                else if (result == "Error") {
+                    alert("Error occured while updating status");
+                }
+
+            })
+
+    }
+    function UpdateStatusAdditional(ApplicationID, controlIDAdditional) {
+        debugger;
+
+        $.getJSON("/ElectricityBackOffice/UpdateStatusAdditional?ApplicationID=" + ApplicationID,
+            function (result) {
+
+                if (result == "Success") {
+                    debugger;
+                    var AdditionalID = ApplicationID + '' + ApplicationID;
+
+
+                    var testValue = document.getElementById(controlIDAdditional).innerText = "Viewed";
+
+                }
+                else if (result == "No Photo") {
+                    alert("No Photo");
+                }
+                else if (result == "Error") {
+                    alert("Error occured while updating status");
+                }
+
+            })
+
+    }
+
+
+
+    $(document).ready(function () {
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+
+        $("#ticketsTable").fancyTable({
+            sortColumn: 0,
+            sortable: false,
+            pagination: true, // default: false
+            paginationClass: "btn btn-primary",
+            paginationClassActive: "activeTBC",
+            searchable: true,
+            globalSearch: true
+        });
+
+        HoldOn.close();
+
+        $.datepicker.setDefaults({
+            //dateFormat: 'dd-mm-yy'
+            dateFormat: 'yy-mm-dd'
+        });
+        $(function () {
+            $("#txtDateFrom").datepicker({
+                minDate: new Date(2015, 1 - 1, 1), maxDate: "0"
+            });
+            $("#txtDateTo").datepicker({
+                minDate: new Date(2015, 1 - 1, 1), maxDate: "0"
+            });
+        });
+
+
+        $('#txtDateTo').change(function () {
+
+            debugger
+            var from_date = $('#txtDateFrom').val();
+            var to_date = $('#txtDateTo').val();
+            if(from_date!="")
+            {
+                var startDate = document.getElementById("txtDateFrom").value;
+                var endDate = document.getElementById("txtDateTo").value;
+                if ((Date.parse(startDate) > Date.parse(endDate))) {
+                    //alert("End date should be greater than Start date");
+                    document.getElementById("txtDateTo").value = "";
+                    document.getElementById("txtDateFrom").value = "";
+                    alert("Date To can not be greater than Date From")
+                }
+                else {
+                    document.getElementById("FilterButton").click();
+                }
+
+            }
+            else
+            {
+                alert("Please Enter date from and date to");
+                document.getElementById("txtDateTo").value = "";
+                document.getElementById("txtDateFrom").value = "";
+            }});
+        //});
+    })
+
+</script>
+
+
+
+
+

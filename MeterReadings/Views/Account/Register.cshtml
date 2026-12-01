@@ -1,0 +1,414 @@
+﻿
+@model IEnumerable<MeterReadings.Models.AspNetUser>
+@{
+
+    Layout = "~/Views/Shared/_LayoutApplication.cshtml";
+    ViewBag.Title = "Manage Users";
+}
+
+
+
+
+
+
+<style type="text/css">
+       input[data-readonly] {
+        pointer-events: none;
+    }
+    .pagination-sm a.current {
+        background: #9ad6fb;
+        border: 1px solid #72ade4;
+        color: #4879a6;
+        background: linear-gradient(top, # 9ad6fb 0 %, #77c4fc 100%);
+        background: -webkit-linear-gradient(top, # 9ad6fb 0 %, #77c4fc 100%);
+        box-shadow: inset 0 1px 4px rgba(255,255,255,0.75), 0 1px 3px rgba(79,126,167,.5);
+    }
+</style>
+
+
+<section class="content-wrapper">
+
+    <!-- =========================================================== -->
+    <!-- Start page content  -->
+    <!-- =========================================================== -->
+    <div class="aside-panel"></div>
+
+    <!-- =========================================================== -->
+    <!-- Start page content  -->
+    <!-- =========================================================== -->
+    <div class="containers-fluid">
+        <div class="page-content">
+            <div class="col-sm-12">
+                <br>
+                <br>
+                <div class="tabs-wrapper mt20 mb40" style="width: 105.5%;">
+
+
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="buttonIndicator1">
+                            <section class="col-content col-left ticket-content pt20 pb40" style="margin-right:0px!important">
+                                @Html.ValidationSummary("", new { @class = "text-danger" })
+                              
+                                <p id="demo"></p>
+                                <div class="form-overlay"></div>
+                                <div class="toolbar mb20">
+                                    <button type="button" class="btn theme waves-effect waves-theme modal-trigger water"   onclick="myFunctionCreate()" data-target="#defaultModal">
+                                       
+                                        <span class="mdi mdi-account-plus"></span>
+                                        Add User
+                                    </button>
+                                  
+
+                                </div>
+                                <div class="table-responsive table-wrapper">
+                                    <table id="ticketsTable" class="table-datatable dt-responsive table-striped table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Department</th>
+                                                <th>User Role</th>
+                                                <th>Last Name</th>
+                                                <th>First Name</th>
+
+                                                <th>User ID</th>
+                                                <th>Cell No</th>
+                                                <th>Email Address</th>
+                                                <th>Service No</th>
+
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody class="list">
+
+                                            @if (Model.Count() > 0)
+                                            {
+
+                                                foreach (var item in Model)
+                                                {
+                                                    <tr>
+                                                        <td class="priority">@Html.DisplayFor(modelItem => item.Department)</td>
+                                                        <td class="priority">@Html.DisplayFor(modelItem => item.Position)</td>
+                                                        <td class="priority"> @Html.DisplayFor(modelItem => item.LastName)</td>
+                                                        <td class="priority"> @Html.DisplayFor(modelItem => item.FirstName)</td>
+                                                        <td class="priority"> @Html.DisplayFor(modelItem => item.UserName)</td>
+                                                        <td class="priority"> @Html.DisplayFor(modelItem => item.PhoneNumber)</td>
+                                                        <td class="priority"> @Html.DisplayFor(modelItem => item.Email)</td>
+                                                        <td class="priority">@Html.DisplayFor(modelItem => item.ServiceNo)</td>
+
+
+
+                                                        <td>
+
+
+                                                            <button type="button" class="btn btn-sm theme waves-effect waves-light modal-trigger user-update" data-target="#defaultModal"
+                                                                    onclick="myFunctionUpdat('@item.Id', '@item.FirstName', '@item.LastName', '@item.UserName','@item.ServiceNo','@item.Email','@item.PhoneNumber','@item.Position');">
+                                                                <span class="glyphicon glyphicon-pencil"></span>
+                                                                Update
+                                                            </button>
+                                                            <button type="button" class="btn btn-sm btn-danger waves-effect waves-light modal-trigger user-deleter"
+                                                                    onclick="myFunctionDelete('@item.Id',this);">
+                                                                <span class="glyphicon glyphicon-trash"></span>
+                                                                Delete
+                                                            </button>
+                                                        </td>
+
+                                                    </tr>
+
+                                                }
+
+                                            }
+                                            else
+                                            {
+                                                <tr><td>Records Not Found</td></tr>
+                                            }
+
+                                        </tbody>
+                                    </table>
+                                    @if (ViewBag.ErrorMessage == "UserTaken")
+                                    {
+                                        <script type="text/javascript">
+                                            swal({
+                                               
+                                                text: "The user already taken",
+                                                icon: "warning",
+                                                buttons: true,
+                                                dangerMode: true,
+                                            })
+
+
+                                 
+                                        </script>
+
+                                    }
+
+                                    <ul class="pagination no-arrows pull-right mr20 mt20"></ul>
+                                </div>
+                            </section>
+                        </div>
+
+                    </div><!-- /.tab-content -->
+                </div><!-- /.tabs-wrapper -->
+            </div>
+
+        </div><!-- /.page-content -->
+    </div><!-- /.container-fluid -->
+    <!-- =========================================================== -->
+    <!-- End page content  -->
+    <!-- =========================================================== -->
+</section> <!-- /.content-wrapper -->
+
+@using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+    <input type="text" id="ID" name="ID" style="display:none" />
+    <!-- Create Users Modal -->
+    <div id="defaultModal" class="modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+            <br />
+                <div>
+                    <h1 class="modal-title" style="font-size:24px;font-weight:bold;color:#4681e2;text-align:center;margin-bottom:-25px">Create New User Account</h1>
+                </div><!-- /.modal-header -->
+            <br />
+                <br />
+                <div class="modal-body">
+                    <div class="form-group" style="margin-right: 40px;margin-left: 40px;">
+
+
+                        <br />
+                        <div class="row" style="display:none">
+                            <div class="col-sm-3" style="margin-bottom: -25px;">
+                                <label style="font-weight:700;margin-top:-15px;margin-left:25px;font-size:13px;">User Role</label>
+
+                            </div>
+                            <div class="col-sm-3">
+                                <span></span>
+                            </div>
+                            <div class="col-sm-3">
+                                <span></span>
+                            </div>
+                            <div class="col-sm-3">
+                                <span></span>
+                            </div><!-- ./col- -->
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-3 has-success">
+                                <label>User Role:</label>
+                                <br />
+                                @Html.DropDownList("UserRoles", (SelectList)ViewBag.Name, "-Select User Role-", new { required = "required", @class = "form-control" })
+                                <div class="input-highlight"></div>
+                            </div>
+                            <div class="col-sm-3 has-success">
+                                <label>Department:</label>
+                                <br />
+                                @Html.DropDownList("Department", (SelectList)ViewBag.Department, "-Select Department-", new { required = "required", @class = "form-control" })
+                                <div class="input-highlight"></div>
+                            </div>
+                            <div class="BOuser col-sm-3 has-success">
+                                <label>Service No:</label>
+                                <input type="text" onKeyPress="if(this.value.length==8) return false;" id="ServiceNo" name="ServiceNo" placeholder="Service No." maxlength="100" size="100" min="8" required="required" />
+                                <div class="input-highlight"></div>
+                            </div><!-- ./col- -->
+
+                            <input type="hidden" id="subUserRoleData" value="">
+
+                            <div class="col-sm-3 has-success">
+                                <label>Last Name:</label>
+                                <input type="text" id="LastName" name="LastName" placeholder="Last Name" pattern="[A-Za-z ]{1,32}" maxlength="100" size="100" min="3" required="required" />
+
+                                <div class="input-highlight"></div>
+
+                            </div><!-- ./col- -->
+                            <div class="col-sm-3 has-success">
+
+                                <label>First Name:</label>
+                                <input type="text" id="FirstName" name="FirstName" placeholder="First Name" pattern="[A-Za-z ]{1,32}" maxlength="100" size="100" min="3" required="required" />
+                                <div class="input-highlight"></div>
+
+                            </div><!-- ./col- -->
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-3 has-success">
+                                <label>Cell No:</label>
+                                <input type='number' onKeyPress="if(this.value.length==10) return false;"  id="PhoneNumber" name="PhoneNumber" placeholder="Phone Number" required="required"/>
+                              
+                                <div class="input-highlight"></div>
+
+                            </div><!-- ./col- -->
+
+                            <div class="col-sm-3 has-success">
+
+                                <label>Email Address:</label>
+                                <input type="email" id="Email" name="Email" placeholder="Email Address" maxlength="100" size="100" min="3" required="required"/ >
+                                <div class="input-highlight"></div>
+
+                            </div>
+                            <div class="col-sm-3 has-success">
+
+                                <label>Username:</label>
+                                <input type="text" id="UserName" name="UserName" required  placeholder="UserName"  />
+                                <div class="input-highlight"></div>
+
+                            </div>
+
+
+                            <div class="BOuser col-sm-4 has-success" style="display:none">
+
+
+                                <label>Service No:</label>
+                                <input type="text" id="Password" name="Password" placeholder="Password" value=""/ >
+                                <div class="input-highlight"></div>
+
+                            </div><!-- ./col- -->
+                            <div class="BOuser col-sm-4 has-success" style="display:none">
+
+
+                                <label>Service No:</label>
+                                <input type="text" id="ConfirmPassword" name="ConfirmPassword" placeholder="Password" value="" / >
+                                <div class="input-highlight"></div>
+
+                            </div><!-- ./col- -->
+
+
+                        </div>
+                        <br>
+
+                    </div><!-- /.form-group -->
+
+
+
+
+                </div><!-- /.modal-body -->
+                <div class="modal-footer">
+
+                    <button type="submit" name="action" value="Create" class="btn btn-flat theme waves-effect waves-theme" id="createSubUser">Create</button>
+                    <button type="submit" name="action" value="Update" class="btn theme waves-effect waves-theme" id="updateUser" style="display:none">Update</button>
+                    <button type="submit" name="action" value="Delete" class="btn theme waves-effect waves-theme" id="deleteUser" style="display:none">Delete</button>
+                    <button type="button" class="btn-flat waves-effect waves-theme"  id="closeModal">Close</button>
+   
+         
+                </div><!-- /.modal-footer -->
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+}
+
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+       
+        $("#ticketsTable").fancyTable({
+            sortColumn: 0,
+            sortable: false,
+            pagination: true, // default: false
+            paginationClass: "btn btn-primary",
+            paginationClassActive: "activeTBC",
+            searchable: true,
+            globalSearch: true
+        });
+       
+    })
+
+
+        $("#closeModal").click(function () {
+
+            $('#defaultModal').hide();
+            $("#UserRoles").val("");
+            $("#LastName").val("");
+            $("#FirstName").val("");
+            $("#PhoneNumber").val("");
+
+            $("#ServiceNo").val("")
+
+            $("#Email").val("")
+            $("#UserName").val("")
+        });
+
+        $("#ServiceNo").focusout(function(){
+            debugger;
+            var username = $("#ServiceNo").val();
+            var result = false;
+        });
+
+        function myFunctionUpdat(ID, FirstName, LastName, UserName, ServiceNo, Email, PhoneNumber,Position) {
+
+
+            document.getElementById("ID").value = ID;
+
+
+            document.getElementById('LastName').value = LastName;
+            document.getElementById('FirstName').value = FirstName;
+            document.getElementById('UserName').value = UserName;
+            document.getElementById('ServiceNo').value = ServiceNo;
+            document.getElementById('ServiceNo').readOnly = true;
+            document.getElementById('Email').value = Email;
+            document.getElementById('PhoneNumber').value = PhoneNumber;
+            document.getElementById('UserRoles').value = Position;
+
+            document.getElementById("createSubUser").style.display = "none";
+
+            document.getElementById("updateUser").style.display = "inline";
+
+            $("#defaultModal").show();
+        }
+
+        function myFunctionCreate() {
+
+            document.getElementById("createSubUser").style.display = "inline";
+            document.getElementById('ServiceNo').readOnly = false;
+            document.getElementById("updateUser").style.display = "none";
+
+            $("#defaultModal").show();
+        }
+
+        function myFunctionDelete(ID,control) {
+            debugger;
+            document.getElementById("ID").value = ID;
+
+
+            swal({
+                title: "Are you sure?",
+                text: "Once deleted, you will not be able to recover this user!",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+      .then((willDelete) => {
+          if (willDelete) {
+
+
+              $.ajax({
+                  type: 'POST',
+                  contentType: "application/json; charset=utf-8",
+                  dataType: 'json',
+                  url: "../Account/PostData",
+                  data: "{ 'ID': '"+ID+"'}",
+                  success: function (data)
+                  {
+                      $(control).parent().parent().remove();
+
+                      swal(data, {
+                          icon: "success",
+                      });
+
+                  },
+                  error: function (a, jqXHR, exception) { }
+              });
+
+          } else {
+              swal("User Is Not Deleted");
+          }
+      });
+
+
+
+        }
+    
+</script>
+
+

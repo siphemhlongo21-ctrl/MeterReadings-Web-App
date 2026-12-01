@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="06e977a91f5c4397b75578aba850e1bd" Name="Diagram1" ZoomLevel="66">
+        <EntityTypeShape EntityType="eServicesModel.CustomerDetail" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="eServicesModel.Account" Width="1.5" PointX="3.375" PointY="1" />
+        <EntityTypeShape EntityType="eServicesModel.LinkedAccount" Width="1.5" PointX="5.625" PointY="1" />
+        <EntityTypeShape EntityType="eServicesModel.LinkedEmail" Width="1.5" PointX="7.875" PointY="1.375" />
+        <AssociationConnector Association="eServicesModel.FK_dbo_LinkedAccounts_dbo_Accounts_AccountId" />
+        <AssociationConnector Association="eServicesModel.FK_dbo_LinkedEmails_dbo_LinkedAccounts_LinkedAccountId" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

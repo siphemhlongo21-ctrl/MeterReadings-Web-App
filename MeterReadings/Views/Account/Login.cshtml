@@ -1,0 +1,167 @@
+﻿@using MeterReadings.Models
+@model LoginViewModel
+@{
+    Layout = null;
+    ViewBag.Title = "Log in";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+
+
+    <link href="~/Content/dist/css/plugins/sweetalert.css" rel="stylesheet" />
+
+    <link href="~/Content/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+
+    <link href="~/Content/dist/css/mdicons.min.css" rel="stylesheet" />
+
+
+    <link href="~/Content/dist/css/app.min.css" rel="stylesheet" />
+
+
+    <link href="~/Content/dist/css/theme.min.css" rel="stylesheet" />
+
+
+    <link href="~/Content/dist/css/skins/light-skin.css" rel="stylesheet" />
+
+
+    <link href="~/Content/dist/css/skins/dark-skin.css" rel="stylesheet" />
+    <!-- page css -->
+
+    <link href="~/Content/dist/css/pages/login-register.css" rel="stylesheet" />
+
+    <script type="text/javascript" src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+    <style>
+        .bootstrap-select {
+            width: 290px !important;
+        }
+    </style>
+
+
+</head>
+<body class="theme-mda light-skin no-loader lr-page">
+
+    <div class="page-background lr-page">
+
+        <!-- Place your logo here. -->
+        <img src="" alt="" class="login-logo">
+
+        <div class="form-box" id="login-box">
+            @using (Html.BeginForm("Login", "Account"))
+            {
+                @Html.AntiForgeryToken()
+
+
+                <div class="header text-theme"><span>Back Office Sign In</span></div>
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <form id="signInForm" action="index.html" method="post">
+                    <div class="body">
+
+                        <div class="input-field label-float" style="margin-bottom: -20px">
+                            <i class="mdi mdi-account prefix"></i>
+                            <input id="UserName" name="UserName" type="text" autocomplete="off">
+                            <label class="fixed-label active" for="UserName">UserName:</label>
+                            <div class="input-highlight"></div>
+                        </div><br>
+                        <div class="input-field label-float">
+                            <i class="mdi mdi-key prefix"></i>
+                            <input id="passwordInput" name="Password" type="password" autocomplete="off">
+                            <label class="fixed-label active" for="passwordInput">Password:</label>
+                            <div class="input-highlight"></div>
+                        </div>
+
+
+
+
+
+                        <br>
+                        <div class="form-group mt4">
+                            <label for="rememberMe" class="checkbox-filled ml30">
+                                <input id="rememberMe" class="filled theme" type="checkbox">
+                                <i class="highlight"></i>
+                                <span class="text-blue-grey text-lighten-1">Remember me</span>
+                            </label>
+                        </div>
+                    </div><!-- /.body -->
+
+                    <div class="footer">
+                        <div id="allButtons">
+
+                            <div id="AdminUser"><button id="logToSys" type="submit" class="btn theme btn-block waves-effect waves-light" style="margin-top: -35px;">Sign in</button> </div>
+
+
+
+
+                        </div>
+
+                    </div>
+                </form>
+
+            }
+        </div>
+
+
+        <div class="ecorner_1 theme"></div>
+        <div class="ecorner_2 theme"></div>
+    </div>
+
+
+    <script type="text/javascript" src="~/Content/dist/js/jquery.min.js"></script>
+
+
+    <script type="text/javascript" src="~/Content/dist/js/bootstrap.min.js"></script>
+
+    <script type="text/javascript" src="~/Content/dist/js/bower.min.js"></script>
+
+
+    <script type="text/javascript" src="~/Content/dist/js/plugins/list/list.js"></script>
+    <script type="text/javascript" src="~/Content/dist/js/plugins/list/list.pagination.min.js"></script>
+    <script type="text/javascript" src="~/Content/demo/demo-tickets.js"></script>
+
+
+
+</body>
+
+
+</html>
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        
+        //check if webassembly is supported
+        const webassemblySupported = (function () {
+            try {
+                if (typeof WebAssembly === "object"
+                && typeof WebAssembly.instantiate === "function") {
+                    const module = new WebAssembly.Module(
+                    Uint8Array.of(0x0, 0x61, 0x73, 0x6d,
+                    0x01, 0x00, 0x00, 0x00));
+                    if (module instanceof WebAssembly.Module)
+                        return new WebAssembly.Instance(module)
+                        instanceof WebAssembly.Instance;
+                }
+            } catch (e) {
+            }
+            return false;
+        })();
+
+        // IE Not supported
+        if (!webassemblySupported) {
+            //show Browser not supported message/page
+
+
+
+            window.location = "/CaptureReading/BrowserValidator";
+        }
+
+
+    });
+
+</script>

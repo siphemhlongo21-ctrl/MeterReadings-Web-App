@@ -1,0 +1,1109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="MeterReadingsDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="__MigrationHistory">
+          <Key>
+            <PropertyRef Name="MigrationId" />
+            <PropertyRef Name="ContextKey" />
+          </Key>
+          <Property Name="MigrationId" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="ContextKey" Type="nvarchar" MaxLength="300" Nullable="false" />
+          <Property Name="Model" Type="varbinary(max)" Nullable="false" />
+          <Property Name="ProductVersion" Type="nvarchar" MaxLength="32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AspNetRoles">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="256" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AspNetUserClaims">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="ClaimType" Type="nvarchar(max)" />
+          <Property Name="ClaimValue" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="AspNetUserLogins">
+          <Key>
+            <PropertyRef Name="LoginProvider" />
+            <PropertyRef Name="ProviderKey" />
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="LoginProvider" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="ProviderKey" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="UserId" Type="nvarchar" MaxLength="128" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AspNetUserRoles">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="RoleId" Type="nvarchar" MaxLength="128" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AspNetUsers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="FirstName" Type="nvarchar(max)" />
+          <Property Name="LastName" Type="nvarchar(max)" />
+          <Property Name="Position" Type="nvarchar(max)" />
+          <Property Name="ServiceNo" Type="nvarchar(max)" />
+          <Property Name="Department" Type="nvarchar(max)" />
+          <Property Name="Email" Type="nvarchar" MaxLength="256" />
+          <Property Name="EmailConfirmed" Type="bit" Nullable="false" />
+          <Property Name="PasswordHash" Type="nvarchar(max)" />
+          <Property Name="SecurityStamp" Type="nvarchar(max)" />
+          <Property Name="PhoneNumber" Type="nvarchar(max)" />
+          <Property Name="PhoneNumberConfirmed" Type="bit" Nullable="false" />
+          <Property Name="TwoFactorEnabled" Type="bit" Nullable="false" />
+          <Property Name="LockoutEndDateUtc" Type="datetime" />
+          <Property Name="LockoutEnabled" Type="bit" Nullable="false" />
+          <Property Name="AccessFailedCount" Type="int" Nullable="false" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="256" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ElectricityReadings">
+          <Key>
+            <PropertyRef Name="Electricity_ID" />
+          </Key>
+          <Property Name="Electricity_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AccountNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="PropertyAddress" Type="nvarchar(max)" />
+          <Property Name="ReadingDay" Type="nvarchar" MaxLength="50" />
+          <Property Name="MeterNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="ConnectionNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="MeterReading" Type="nvarchar" MaxLength="50" />
+          <Property Name="Date" Type="date" />
+          <Property Name="Time" Type="timestamp" StoreGeneratedPattern="Computed" />
+          <Property Name="IsRegister" Type="nvarchar" MaxLength="50" />
+          <Property Name="Addition_MeterReading" Type="nvarchar" MaxLength="50" />
+          <Property Name="CustomerName" Type="nvarchar" MaxLength="50" />
+          <Property Name="DateReceived" Type="date" />
+          <Property Name="MeterReadingStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="DocumentLink" Type="nvarchar(max)" />
+          <Property Name="DocumentName" Type="nvarchar" MaxLength="50" />
+          <Property Name="isDeleted" Type="nvarchar" MaxLength="50" />
+          <Property Name="Validity" Type="nvarchar" MaxLength="50" />
+          <Property Name="AdditionalDocumentLink" Type="nvarchar" MaxLength="200" />
+          <Property Name="DaysAllowed" Type="nvarchar" MaxLength="50" />
+          <Property Name="RMSDecision" Type="nvarchar" MaxLength="50" />
+          <Property Name="MeterReadingAdditionalStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="ErrorMessage" Type="nvarchar(max)" />
+          <Property Name="CDA_Register1" Type="nvarchar" MaxLength="50" />
+          <Property Name="CDA_Register2" Type="nvarchar" MaxLength="50" />
+          <Property Name="Previous_Meter_Reading_Date" Type="date" />
+          <Property Name="Previous_Addition_MeterReading" Type="nvarchar" MaxLength="50" />
+          <Property Name="Previous_Meter_Reading" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="ErrorLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Department" Type="nvarchar" MaxLength="50" />
+          <Property Name="MeterNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="ConnectionNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="ErrorMessage" Type="nvarchar(max)" />
+          <Property Name="Date" Type="date" />
+          <Property Name="PropertyAddress" Type="nvarchar(max)" />
+          <Property Name="AccountNo" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="SystemErrorLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Department" Type="nvarchar" MaxLength="50" />
+          <Property Name="MeterNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="ConnectionNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="ErrorMessage" Type="nvarchar(max)" />
+          <Property Name="Date" Type="date" />
+          <Property Name="PropertyAddress" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Tbl_STAGING_ELEC_MULTIREG_TBL_MOBILE">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BillMonth" Type="nvarchar" MaxLength="8" Nullable="false" />
+          <Property Name="UnitNo" Type="nvarchar" MaxLength="27" Nullable="false" />
+          <Property Name="MeterType" Type="nvarchar" MaxLength="2" Nullable="false" />
+          <Property Name="MeterGroup" Type="nvarchar" MaxLength="2" Nullable="false" />
+          <Property Name="MeterNo" Type="nvarchar" MaxLength="18" Nullable="false" />
+          <Property Name="ReadDate" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ReadingTime" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Reading" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ReadFrac" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="MeterGPSLAT" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="MeterGPSLong" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="PhotoCount" Type="nvarchar" MaxLength="2" Nullable="false" />
+          <Property Name="Createddate" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Createdby" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="UNIQUE_ID_NUMBER" Type="varchar" MaxLength="100" />
+          <Property Name="CUST_ACC_NO" Type="varchar" MaxLength="15" />
+          <Property Name="PROPERTY_ADDRESS" Type="varchar" MaxLength="255" />
+          <Property Name="POD_NO" Type="varchar" MaxLength="255" />
+          <Property Name="proccessed" Type="nvarchar" MaxLength="50" />
+          <Property Name="Reading2" Type="nvarchar" MaxLength="50" />
+          <Property Name="Email" Type="varchar" MaxLength="255" />
+          <Property Name="Name" Type="varchar" MaxLength="255" />
+          <Property Name="Surname" Type="varchar" MaxLength="255" />
+          <Property Name="MeterReading" Type="nvarchar" MaxLength="50" />
+          <Property Name="Register1ID" Type="nvarchar" MaxLength="50" />
+          <Property Name="Addition_MeterReading" Type="nvarchar" MaxLength="50" />
+          <Property Name="Register2ID" Type="nvarchar" MaxLength="50" />
+          <Property Name="CDA_Register1" Type="nvarchar" MaxLength="50" />
+          <Property Name="CDA_Register2" Type="nvarchar" MaxLength="50" />
+          <Property Name="Previous_Meter_Reading_Date" Type="date" />
+          <Property Name="Previous_Addition_MeterReading" Type="nvarchar" MaxLength="50" />
+          <Property Name="Previous_Meter_Reading" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="ValidationCode">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Validation_ID" Type="nvarchar" MaxLength="50" />
+          <Property Name="Validation_Details" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="WaterReadings">
+          <Key>
+            <PropertyRef Name="Water_ID" />
+          </Key>
+          <Property Name="Water_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AccountNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="PropertyAddress" Type="nvarchar(max)" />
+          <Property Name="ReadingDay" Type="nvarchar" MaxLength="50" />
+          <Property Name="MeterNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="ConnectionNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="Date" Type="date" />
+          <Property Name="MeterReading" Type="decimal" Precision="20" Scale="4" />
+          <Property Name="CustomerName" Type="nvarchar" MaxLength="50" />
+          <Property Name="MeterReadingStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="DocumentLink" Type="nvarchar(max)" />
+          <Property Name="DocumentName" Type="nvarchar(max)" />
+          <Property Name="isDeleted" Type="nvarchar" MaxLength="50" />
+          <Property Name="Validity" Type="nvarchar" MaxLength="50" />
+          <Property Name="DaysAllowed" Type="nvarchar" MaxLength="50" />
+          <Property Name="DateReceived" Type="date" />
+          <Property Name="RMSDecision" Type="nvarchar" MaxLength="50" />
+          <Property Name="Time" Type="timestamp" StoreGeneratedPattern="Computed" />
+          <Property Name="ErrorMessage" Type="nvarchar(max)" />
+          <Property Name="CDA_Register1" Type="nvarchar" MaxLength="50" />
+          <Property Name="Previous_Meter_Reading_Date" Type="date" />
+          <Property Name="Previous_Meter_Reading" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'MeterReadingsDB.dbo.v_electricty' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="v_electricty">
+          <Key>
+            <PropertyRef Name="picture" />
+          </Key>
+          <Property Name="AccountNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="PropertyAddress" Type="nvarchar(max)" />
+          <Property Name="readingday" Type="date" />
+          <Property Name="MeterNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="ConnectionNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="previous_meter_reading" Type="nvarchar" MaxLength="50" />
+          <Property Name="Previous_Meter_Reading_Date" Type="date" />
+          <Property Name="Previous_Addition_MeterReading" Type="nvarchar" MaxLength="50" />
+          <Property Name="MeterReading" Type="nvarchar" MaxLength="50" />
+          <Property Name="Addition_MeterReading" Type="nvarchar" MaxLength="50" />
+          <Property Name="CustomerName" Type="nvarchar" MaxLength="50" />
+          <Property Name="validity" Type="nvarchar" MaxLength="50" />
+          <Property Name="DateReceived" Type="date" />
+          <Property Name="date" Type="date" />
+          <Property Name="picture" Type="varchar" MaxLength="3" Nullable="false" />
+          <Property Name="rmsdec" Type="nvarchar" MaxLength="50" />
+          <Property Name="CDA Register1" Type="nvarchar" MaxLength="50" />
+          <Property Name="CDA Register2" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'MeterReadingsDB.dbo.v_water' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="v_water">
+          <Key>
+            <PropertyRef Name="picture" />
+          </Key>
+          <Property Name="AccountNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="PropertyAddress" Type="nvarchar(max)" />
+          <Property Name="readingday" Type="date" />
+          <Property Name="MeterNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="ConnectionNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="previous_meter_reading" Type="nvarchar" MaxLength="50" />
+          <Property Name="Previous_Meter_Reading_Date" Type="date" />
+          <Property Name="MeterReading" Type="decimal" Precision="20" Scale="4" />
+          <Property Name="CustomerName" Type="nvarchar" MaxLength="50" />
+          <Property Name="DateReceived" Type="date" />
+          <Property Name="validity" Type="nvarchar" MaxLength="50" />
+          <Property Name="date" Type="date" />
+          <Property Name="picture" Type="varchar" MaxLength="3" Nullable="false" />
+          <Property Name="rmsdec" Type="nvarchar" MaxLength="50" />
+          <Property Name="CDA Register" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
+          <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="AspNetUserClaims" Type="Self.AspNetUserClaims" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUsers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserClaims">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId">
+          <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="AspNetUserLogins" Type="Self.AspNetUserLogins" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUsers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserLogins">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_AspNetUserRoles_dbo_AspNetRoles_RoleId">
+          <End Role="AspNetRoles" Type="Self.AspNetRoles" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="AspNetUserRoles" Type="Self.AspNetUserRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetRoles">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserRoles">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId">
+          <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="AspNetUserRoles" Type="Self.AspNetUserRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUsers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserRoles">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="SearchCommentText" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int">
+          <Parameter Name="Value" Type="varchar(max)" Mode="In" />
+          <Parameter Name="SearchText" Type="varchar(max)" Mode="In" />
+        </Function>
+        <Function Name="SP" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="POD_NO" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="SP_ELEC_ETHEKWINI_METER_READINGS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="POD_NO" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="SP_WATER_ETHEKWINI_METER_READINGS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="POD_NO" Type="nvarchar" Mode="In" />
+        </Function>
+        <EntityContainer Name="MeterReadingsDBModelStoreContainer">
+          <EntitySet Name="__MigrationHistory" EntityType="Self.__MigrationHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AspNetRoles" EntityType="Self.AspNetRoles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AspNetUserClaims" EntityType="Self.AspNetUserClaims" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AspNetUserLogins" EntityType="Self.AspNetUserLogins" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AspNetUserRoles" EntityType="Self.AspNetUserRoles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AspNetUsers" EntityType="Self.AspNetUsers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ElectricityReadings" EntityType="Self.ElectricityReadings" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ErrorLog" EntityType="Self.ErrorLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SystemErrorLog" EntityType="Self.SystemErrorLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tbl_STAGING_ELEC_MULTIREG_TBL_MOBILE" EntityType="Self.Tbl_STAGING_ELEC_MULTIREG_TBL_MOBILE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ValidationCode" EntityType="Self.ValidationCode" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WaterReadings" EntityType="Self.WaterReadings" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="v_electricty" EntityType="Self.v_electricty" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [v_electricty].[AccountNo] AS [AccountNo], 
+    [v_electricty].[PropertyAddress] AS [PropertyAddress], 
+    [v_electricty].[readingday] AS [readingday], 
+    [v_electricty].[MeterNo] AS [MeterNo], 
+    [v_electricty].[ConnectionNo] AS [ConnectionNo], 
+    [v_electricty].[previous_meter_reading] AS [previous_meter_reading], 
+    [v_electricty].[Previous_Meter_Reading_Date] AS [Previous_Meter_Reading_Date], 
+    [v_electricty].[Previous_Addition_MeterReading] AS [Previous_Addition_MeterReading], 
+    [v_electricty].[MeterReading] AS [MeterReading], 
+    [v_electricty].[Addition_MeterReading] AS [Addition_MeterReading], 
+    [v_electricty].[CustomerName] AS [CustomerName], 
+    [v_electricty].[validity] AS [validity], 
+    [v_electricty].[DateReceived] AS [DateReceived], 
+    [v_electricty].[date] AS [date], 
+    [v_electricty].[picture] AS [picture], 
+    [v_electricty].[rmsdec] AS [rmsdec], 
+    [v_electricty].[CDA Register1] AS [CDA Register1], 
+    [v_electricty].[CDA Register2] AS [CDA Register2]
+    FROM [dbo].[v_electricty] AS [v_electricty]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="v_water" EntityType="Self.v_water" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [v_water].[AccountNo] AS [AccountNo], 
+    [v_water].[PropertyAddress] AS [PropertyAddress], 
+    [v_water].[readingday] AS [readingday], 
+    [v_water].[MeterNo] AS [MeterNo], 
+    [v_water].[ConnectionNo] AS [ConnectionNo], 
+    [v_water].[previous_meter_reading] AS [previous_meter_reading], 
+    [v_water].[Previous_Meter_Reading_Date] AS [Previous_Meter_Reading_Date], 
+    [v_water].[MeterReading] AS [MeterReading], 
+    [v_water].[CustomerName] AS [CustomerName], 
+    [v_water].[DateReceived] AS [DateReceived], 
+    [v_water].[validity] AS [validity], 
+    [v_water].[date] AS [date], 
+    [v_water].[picture] AS [picture], 
+    [v_water].[rmsdec] AS [rmsdec], 
+    [v_water].[CDA Register] AS [CDA Register]
+    FROM [dbo].[v_water] AS [v_water]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" Association="Self.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+            <End Role="AspNetUserClaims" EntitySet="AspNetUserClaims" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" Association="Self.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId">
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+            <End Role="AspNetUserLogins" EntitySet="AspNetUserLogins" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_AspNetUserRoles_dbo_AspNetRoles_RoleId" Association="Self.FK_dbo_AspNetUserRoles_dbo_AspNetRoles_RoleId">
+            <End Role="AspNetRoles" EntitySet="AspNetRoles" />
+            <End Role="AspNetUserRoles" EntitySet="AspNetUserRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId" Association="Self.FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId">
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+            <End Role="AspNetUserRoles" EntitySet="AspNetUserRoles" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="MeterReadingsDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="MeterReadingsDBEntities" annotation:LazyLoadingEnabled="true">
+          <FunctionImport Name="sp_alterdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_creatediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_dropdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagramdefinition" ReturnType="Collection(MeterReadingsDBModel.sp_helpdiagramdefinition_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagrams" ReturnType="Collection(MeterReadingsDBModel.sp_helpdiagrams_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_renamediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="new_diagramname" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_upgraddiagrams" />
+          <EntitySet Name="C__MigrationHistory" EntityType="MeterReadingsDBModel.C__MigrationHistory" />
+          <EntitySet Name="AspNetRoles" EntityType="MeterReadingsDBModel.AspNetRole" />
+          <EntitySet Name="AspNetUserClaims" EntityType="MeterReadingsDBModel.AspNetUserClaim" />
+          <EntitySet Name="AspNetUserLogins" EntityType="MeterReadingsDBModel.AspNetUserLogin" />
+          <EntitySet Name="AspNetUserRoles" EntityType="MeterReadingsDBModel.AspNetUserRole" />
+          <EntitySet Name="AspNetUsers" EntityType="MeterReadingsDBModel.AspNetUser" />
+          <EntitySet Name="ErrorLogs" EntityType="MeterReadingsDBModel.ErrorLog" />
+          <EntitySet Name="ValidationCodes" EntityType="MeterReadingsDBModel.ValidationCode" />
+          <AssociationSet Name="FK_dbo_AspNetUserRoles_dbo_AspNetRoles_RoleId" Association="MeterReadingsDBModel.FK_dbo_AspNetUserRoles_dbo_AspNetRoles_RoleId">
+            <End Role="AspNetRole" EntitySet="AspNetRoles" />
+            <End Role="AspNetUserRole" EntitySet="AspNetUserRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" Association="MeterReadingsDBModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
+            <End Role="AspNetUser" EntitySet="AspNetUsers" />
+            <End Role="AspNetUserClaim" EntitySet="AspNetUserClaims" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" Association="MeterReadingsDBModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId">
+            <End Role="AspNetUser" EntitySet="AspNetUsers" />
+            <End Role="AspNetUserLogin" EntitySet="AspNetUserLogins" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId" Association="MeterReadingsDBModel.FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId">
+            <End Role="AspNetUser" EntitySet="AspNetUsers" />
+            <End Role="AspNetUserRole" EntitySet="AspNetUserRoles" />
+          </AssociationSet>
+          <EntitySet Name="Tbl_STAGING_ELEC_MULTIREG_TBL_MOBILE" EntityType="MeterReadingsDBModel.Tbl_STAGING_ELEC_MULTIREG_TBL_MOBILE" />
+          <FunctionImport Name="SP" ReturnType="Collection(MeterReadingsDBModel.SP_Result)">
+          <Parameter Name="POD_NO" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ELEC_ETHEKWINI_METER_READINGS" ReturnType="Collection(MeterReadingsDBModel.SP_ELEC_ETHEKWINI_METER_READINGS_Result)">
+          <Parameter Name="POD_NO" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SP_WATER_ETHEKWINI_METER_READINGS" ReturnType="Collection(MeterReadingsDBModel.SP_WATER_ETHEKWINI_METER_READINGS_Result)">
+          <Parameter Name="POD_NO" Mode="In" Type="String" />
+          </FunctionImport>
+          <EntitySet Name="SystemErrorLogs" EntityType="MeterReadingsDBModel.SystemErrorLog" />
+          <EntitySet Name="ElectricityReadings" EntityType="MeterReadingsDBModel.ElectricityReading" />
+          <EntitySet Name="WaterReadings" EntityType="MeterReadingsDBModel.WaterReading" />
+          <EntitySet Name="v_electricty" EntityType="MeterReadingsDBModel.v_electricty" />
+          <EntitySet Name="v_water" EntityType="MeterReadingsDBModel.v_water" />
+          </EntityContainer>
+        <ComplexType Name="sp_helpdiagramdefinition_Result">
+          <Property Type="Int32" Name="version" Nullable="true" />
+          <Property Type="Binary" Name="definition" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_helpdiagrams_Result">
+          <Property Type="String" Name="Database" Nullable="true" MaxLength="128" />
+          <Property Type="String" Name="Name" Nullable="false" MaxLength="128" />
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
+          <Property Type="Int32" Name="OwnerID" Nullable="false" />
+        </ComplexType>
+        <EntityType Name="C__MigrationHistory">
+          <Key>
+            <PropertyRef Name="MigrationId" />
+            <PropertyRef Name="ContextKey" />
+          </Key>
+          <Property Name="MigrationId" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="ContextKey" Type="String" Nullable="false" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="Model" Type="Binary" Nullable="false" MaxLength="Max" FixedLength="false" />
+          <Property Name="ProductVersion" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="AspNetRole">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AspNetUserRoles" Relationship="MeterReadingsDBModel.FK_dbo_AspNetUserRoles_dbo_AspNetRoles_RoleId" FromRole="AspNetRole" ToRole="AspNetUserRole" />
+        </EntityType>
+        <EntityType Name="AspNetUserClaim">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="ClaimType" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ClaimValue" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AspNetUser" Relationship="MeterReadingsDBModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" FromRole="AspNetUserClaim" ToRole="AspNetUser" />
+        </EntityType>
+        <EntityType Name="AspNetUserLogin">
+          <Key>
+            <PropertyRef Name="LoginProvider" />
+            <PropertyRef Name="ProviderKey" />
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="LoginProvider" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="ProviderKey" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="UserId" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AspNetUser" Relationship="MeterReadingsDBModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" FromRole="AspNetUserLogin" ToRole="AspNetUser" />
+        </EntityType>
+        <EntityType Name="AspNetUserRole">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="RoleId" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AspNetRole" Relationship="MeterReadingsDBModel.FK_dbo_AspNetUserRoles_dbo_AspNetRoles_RoleId" FromRole="AspNetUserRole" ToRole="AspNetRole" />
+          <NavigationProperty Name="AspNetUser" Relationship="MeterReadingsDBModel.FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId" FromRole="AspNetUserRole" ToRole="AspNetUser" />
+        </EntityType>
+        <EntityType Name="AspNetUser">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="FirstName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Position" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ServiceNo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Department" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="256" FixedLength="false" Unicode="true" />
+          <Property Name="EmailConfirmed" Type="Boolean" Nullable="false" />
+          <Property Name="PasswordHash" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="SecurityStamp" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PhoneNumberConfirmed" Type="Boolean" Nullable="false" />
+          <Property Name="TwoFactorEnabled" Type="Boolean" Nullable="false" />
+          <Property Name="LockoutEndDateUtc" Type="DateTime" Precision="3" />
+          <Property Name="LockoutEnabled" Type="Boolean" Nullable="false" />
+          <Property Name="AccessFailedCount" Type="Int32" Nullable="false" />
+          <Property Name="UserName" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AspNetUserClaims" Relationship="MeterReadingsDBModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" FromRole="AspNetUser" ToRole="AspNetUserClaim" />
+          <NavigationProperty Name="AspNetUserLogins" Relationship="MeterReadingsDBModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" FromRole="AspNetUser" ToRole="AspNetUserLogin" />
+          <NavigationProperty Name="AspNetUserRoles" Relationship="MeterReadingsDBModel.FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId" FromRole="AspNetUser" ToRole="AspNetUserRole" />
+        </EntityType>
+        <EntityType Name="ErrorLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Department" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MeterNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ConnectionNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ErrorMessage" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Date" Type="DateTime" Precision="0" />
+          <Property Name="PropertyAddress" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="AccountNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="ValidationCode">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Validation_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Validation_Details" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_dbo_AspNetUserRoles_dbo_AspNetRoles_RoleId">
+          <End Type="MeterReadingsDBModel.AspNetRole" Role="AspNetRole" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="MeterReadingsDBModel.AspNetUserRole" Role="AspNetUserRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetRole">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserRole">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
+          <End Type="MeterReadingsDBModel.AspNetUser" Role="AspNetUser" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="MeterReadingsDBModel.AspNetUserClaim" Role="AspNetUserClaim" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserClaim">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId">
+          <End Type="MeterReadingsDBModel.AspNetUser" Role="AspNetUser" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="MeterReadingsDBModel.AspNetUserLogin" Role="AspNetUserLogin" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserLogin">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId">
+          <End Type="MeterReadingsDBModel.AspNetUser" Role="AspNetUser" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="MeterReadingsDBModel.AspNetUserRole" Role="AspNetUserRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserRole">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Tbl_STAGING_ELEC_MULTIREG_TBL_MOBILE">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BillMonth" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="true" />
+          <Property Name="UnitNo" Type="String" Nullable="false" MaxLength="27" FixedLength="false" Unicode="true" />
+          <Property Name="MeterType" Type="String" Nullable="false" MaxLength="2" FixedLength="false" Unicode="true" />
+          <Property Name="MeterGroup" Type="String" Nullable="false" MaxLength="2" FixedLength="false" Unicode="true" />
+          <Property Name="MeterNo" Type="String" Nullable="false" MaxLength="18" FixedLength="false" Unicode="true" />
+          <Property Name="ReadDate" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReadingTime" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Reading" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReadFrac" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="MeterGPSLAT" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="MeterGPSLong" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="PhotoCount" Type="String" Nullable="false" MaxLength="2" FixedLength="false" Unicode="true" />
+          <Property Name="Createddate" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Createdby" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="UNIQUE_ID_NUMBER" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CUST_ACC_NO" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="PROPERTY_ADDRESS" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="POD_NO" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="proccessed" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Reading2" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Surname" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="MeterReading" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Register1ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Addition_MeterReading" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Register2ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CDA_Register1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CDA_Register2" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Previous_Meter_Reading_Date" Type="DateTime" Precision="0" />
+          <Property Name="Previous_Addition_MeterReading" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Previous_Meter_Reading" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <ComplexType Name="SP_Result">
+          <Property Type="DateTime" Name="READDATE" Nullable="true" />
+          <Property Type="Decimal" Name="READING" Nullable="true" Precision="20" Scale="4" />
+          <Property Type="Binary" Name="Time" Nullable="true" MaxLength="8" />
+          <Property Type="String" Name="FLAG" Nullable="false" MaxLength="1" />
+        </ComplexType>
+        <ComplexType Name="SP_ELEC_ETHEKWINI_METER_READINGS_Result">
+          <Property Type="DateTime" Name="DateReceived" Nullable="true" />
+          <Property Type="String" Name="MeterReading" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="FLAG" Nullable="false" MaxLength="1" />
+        </ComplexType>
+        <ComplexType Name="SP_WATER_ETHEKWINI_METER_READINGS_Result">
+          <Property Type="DateTime" Name="DateReceived" Nullable="true" />
+          <Property Type="Decimal" Name="MeterReading" Nullable="true" Precision="20" Scale="4" />
+          <Property Type="String" Name="FLAG" Nullable="false" MaxLength="1" />
+        </ComplexType>
+        <EntityType Name="SystemErrorLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Department" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MeterNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ConnectionNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ErrorMessage" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Date" Type="DateTime" Precision="0" />
+          <Property Name="PropertyAddress" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="ElectricityReading">
+          <Key>
+            <PropertyRef Name="Electricity_ID" />
+          </Key>
+          <Property Name="Electricity_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AccountNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PropertyAddress" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ReadingDay" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MeterNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ConnectionNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MeterReading" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Date" Type="DateTime" Precision="0" />
+          <Property Name="Time" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="IsRegister" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Addition_MeterReading" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DateReceived" Type="DateTime" Precision="0" />
+          <Property Name="MeterReadingStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DocumentLink" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DocumentName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="isDeleted" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Validity" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AdditionalDocumentLink" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="DaysAllowed" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RMSDecision" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MeterReadingAdditionalStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ErrorMessage" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CDA_Register1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CDA_Register2" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Previous_Meter_Reading_Date" Type="DateTime" Precision="0" />
+          <Property Name="Previous_Addition_MeterReading" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Previous_Meter_Reading" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="WaterReading">
+          <Key>
+            <PropertyRef Name="Water_ID" />
+          </Key>
+          <Property Name="Water_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AccountNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PropertyAddress" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ReadingDay" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MeterNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ConnectionNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Date" Type="DateTime" Precision="0" />
+          <Property Name="MeterReading" Type="Decimal" Precision="20" Scale="4" />
+          <Property Name="CustomerName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MeterReadingStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DocumentLink" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DocumentName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="isDeleted" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Validity" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DaysAllowed" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DateReceived" Type="DateTime" Precision="0" />
+          <Property Name="RMSDecision" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Time" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="ErrorMessage" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CDA_Register1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Previous_Meter_Reading_Date" Type="DateTime" Precision="0" />
+          <Property Name="Previous_Meter_Reading" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="v_electricty">
+          <Key>
+            <PropertyRef Name="picture" />
+          </Key>
+          <Property Name="AccountNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PropertyAddress" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="readingday" Type="DateTime" Precision="0" />
+          <Property Name="MeterNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ConnectionNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="previous_meter_reading" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Previous_Meter_Reading_Date" Type="DateTime" Precision="0" />
+          <Property Name="Previous_Addition_MeterReading" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MeterReading" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Addition_MeterReading" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="validity" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DateReceived" Type="DateTime" Precision="0" />
+          <Property Name="date" Type="DateTime" Precision="0" />
+          <Property Name="picture" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="rmsdec" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CDA_Register1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CDA_Register2" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="v_water">
+          <Key>
+            <PropertyRef Name="picture" />
+          </Key>
+          <Property Name="AccountNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PropertyAddress" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="readingday" Type="DateTime" Precision="0" />
+          <Property Name="MeterNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ConnectionNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="previous_meter_reading" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Previous_Meter_Reading_Date" Type="DateTime" Precision="0" />
+          <Property Name="MeterReading" Type="Decimal" Precision="20" Scale="4" />
+          <Property Name="CustomerName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DateReceived" Type="DateTime" Precision="0" />
+          <Property Name="validity" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="date" Type="DateTime" Precision="0" />
+          <Property Name="picture" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="rmsdec" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CDA_Register" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="MeterReadingsDBModelStoreContainer" CdmEntityContainer="MeterReadingsDBEntities">
+          <EntitySetMapping Name="C__MigrationHistory">
+            <EntityTypeMapping TypeName="MeterReadingsDBModel.C__MigrationHistory">
+              <MappingFragment StoreEntitySet="__MigrationHistory">
+                <ScalarProperty Name="ProductVersion" ColumnName="ProductVersion" />
+                <ScalarProperty Name="Model" ColumnName="Model" />
+                <ScalarProperty Name="ContextKey" ColumnName="ContextKey" />
+                <ScalarProperty Name="MigrationId" ColumnName="MigrationId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AspNetRoles">
+            <EntityTypeMapping TypeName="MeterReadingsDBModel.AspNetRole">
+              <MappingFragment StoreEntitySet="AspNetRoles">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AspNetUserClaims">
+            <EntityTypeMapping TypeName="MeterReadingsDBModel.AspNetUserClaim">
+              <MappingFragment StoreEntitySet="AspNetUserClaims">
+                <ScalarProperty Name="ClaimValue" ColumnName="ClaimValue" />
+                <ScalarProperty Name="ClaimType" ColumnName="ClaimType" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AspNetUserLogins">
+            <EntityTypeMapping TypeName="MeterReadingsDBModel.AspNetUserLogin">
+              <MappingFragment StoreEntitySet="AspNetUserLogins">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="ProviderKey" ColumnName="ProviderKey" />
+                <ScalarProperty Name="LoginProvider" ColumnName="LoginProvider" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AspNetUserRoles">
+            <EntityTypeMapping TypeName="MeterReadingsDBModel.AspNetUserRole">
+              <MappingFragment StoreEntitySet="AspNetUserRoles">
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AspNetUsers">
+            <EntityTypeMapping TypeName="MeterReadingsDBModel.AspNetUser">
+              <MappingFragment StoreEntitySet="AspNetUsers">
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="AccessFailedCount" ColumnName="AccessFailedCount" />
+                <ScalarProperty Name="LockoutEnabled" ColumnName="LockoutEnabled" />
+                <ScalarProperty Name="LockoutEndDateUtc" ColumnName="LockoutEndDateUtc" />
+                <ScalarProperty Name="TwoFactorEnabled" ColumnName="TwoFactorEnabled" />
+                <ScalarProperty Name="PhoneNumberConfirmed" ColumnName="PhoneNumberConfirmed" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+                <ScalarProperty Name="SecurityStamp" ColumnName="SecurityStamp" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="EmailConfirmed" ColumnName="EmailConfirmed" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Department" ColumnName="Department" />
+                <ScalarProperty Name="ServiceNo" ColumnName="ServiceNo" />
+                <ScalarProperty Name="Position" ColumnName="Position" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ErrorLogs">
+            <EntityTypeMapping TypeName="MeterReadingsDBModel.ErrorLog">
+              <MappingFragment StoreEntitySet="ErrorLog">
+                <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
+                <ScalarProperty Name="PropertyAddress" ColumnName="PropertyAddress" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
+                <ScalarProperty Name="ConnectionNo" ColumnName="ConnectionNo" />
+                <ScalarProperty Name="MeterNo" ColumnName="MeterNo" />
+                <ScalarProperty Name="Department" ColumnName="Department" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ValidationCodes">
+            <EntityTypeMapping TypeName="MeterReadingsDBModel.ValidationCode">
+              <MappingFragment StoreEntitySet="ValidationCode">
+                <ScalarProperty Name="Validation_Details" ColumnName="Validation_Details" />
+                <ScalarProperty Name="Validation_ID" ColumnName="Validation_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tbl_STAGING_ELEC_MULTIREG_TBL_MOBILE">
+            <EntityTypeMapping TypeName="MeterReadingsDBModel.Tbl_STAGING_ELEC_MULTIREG_TBL_MOBILE">
+              <MappingFragment StoreEntitySet="Tbl_STAGING_ELEC_MULTIREG_TBL_MOBILE">
+                <ScalarProperty Name="Previous_Meter_Reading" ColumnName="Previous_Meter_Reading" />
+                <ScalarProperty Name="Previous_Addition_MeterReading" ColumnName="Previous_Addition_MeterReading" />
+                <ScalarProperty Name="Previous_Meter_Reading_Date" ColumnName="Previous_Meter_Reading_Date" />
+                <ScalarProperty Name="CDA_Register2" ColumnName="CDA_Register2" />
+                <ScalarProperty Name="CDA_Register1" ColumnName="CDA_Register1" />
+                <ScalarProperty Name="Register2ID" ColumnName="Register2ID" />
+                <ScalarProperty Name="Addition_MeterReading" ColumnName="Addition_MeterReading" />
+                <ScalarProperty Name="Register1ID" ColumnName="Register1ID" />
+                <ScalarProperty Name="MeterReading" ColumnName="MeterReading" />
+                <ScalarProperty Name="Surname" ColumnName="Surname" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Reading2" ColumnName="Reading2" />
+                <ScalarProperty Name="proccessed" ColumnName="proccessed" />
+                <ScalarProperty Name="POD_NO" ColumnName="POD_NO" />
+                <ScalarProperty Name="PROPERTY_ADDRESS" ColumnName="PROPERTY_ADDRESS" />
+                <ScalarProperty Name="CUST_ACC_NO" ColumnName="CUST_ACC_NO" />
+                <ScalarProperty Name="UNIQUE_ID_NUMBER" ColumnName="UNIQUE_ID_NUMBER" />
+                <ScalarProperty Name="Createdby" ColumnName="Createdby" />
+                <ScalarProperty Name="Createddate" ColumnName="Createddate" />
+                <ScalarProperty Name="PhotoCount" ColumnName="PhotoCount" />
+                <ScalarProperty Name="MeterGPSLong" ColumnName="MeterGPSLong" />
+                <ScalarProperty Name="MeterGPSLAT" ColumnName="MeterGPSLAT" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ReadFrac" ColumnName="ReadFrac" />
+                <ScalarProperty Name="Reading" ColumnName="Reading" />
+                <ScalarProperty Name="ReadingTime" ColumnName="ReadingTime" />
+                <ScalarProperty Name="ReadDate" ColumnName="ReadDate" />
+                <ScalarProperty Name="MeterNo" ColumnName="MeterNo" />
+                <ScalarProperty Name="MeterGroup" ColumnName="MeterGroup" />
+                <ScalarProperty Name="MeterType" ColumnName="MeterType" />
+                <ScalarProperty Name="UnitNo" ColumnName="UnitNo" />
+                <ScalarProperty Name="BillMonth" ColumnName="BillMonth" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="SP" FunctionName="MeterReadingsDBModel.Store.SP">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="MeterReadingsDBModel.SP_Result">
+                <ScalarProperty Name="READDATE" ColumnName="READDATE" />
+                <ScalarProperty Name="READING" ColumnName="READING" />
+                <ScalarProperty Name="Time" ColumnName="Time" />
+                <ScalarProperty Name="FLAG" ColumnName="FLAG" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_ELEC_ETHEKWINI_METER_READINGS" FunctionName="MeterReadingsDBModel.Store.SP_ELEC_ETHEKWINI_METER_READINGS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="MeterReadingsDBModel.SP_ELEC_ETHEKWINI_METER_READINGS_Result">
+                <ScalarProperty Name="DateReceived" ColumnName="DateReceived" />
+                <ScalarProperty Name="MeterReading" ColumnName="MeterReading" />
+                <ScalarProperty Name="FLAG" ColumnName="FLAG" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_WATER_ETHEKWINI_METER_READINGS" FunctionName="MeterReadingsDBModel.Store.SP_WATER_ETHEKWINI_METER_READINGS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="MeterReadingsDBModel.SP_WATER_ETHEKWINI_METER_READINGS_Result">
+                <ScalarProperty Name="DateReceived" ColumnName="DateReceived" />
+                <ScalarProperty Name="MeterReading" ColumnName="MeterReading" />
+                <ScalarProperty Name="FLAG" ColumnName="FLAG" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="SystemErrorLogs">
+            <EntityTypeMapping TypeName="MeterReadingsDBModel.SystemErrorLog">
+              <MappingFragment StoreEntitySet="SystemErrorLog">
+                <ScalarProperty Name="PropertyAddress" ColumnName="PropertyAddress" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
+                <ScalarProperty Name="ConnectionNo" ColumnName="ConnectionNo" />
+                <ScalarProperty Name="MeterNo" ColumnName="MeterNo" />
+                <ScalarProperty Name="Department" ColumnName="Department" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ElectricityReadings">
+            <EntityTypeMapping TypeName="MeterReadingsDBModel.ElectricityReading">
+              <MappingFragment StoreEntitySet="ElectricityReadings">
+                <ScalarProperty Name="Previous_Meter_Reading" ColumnName="Previous_Meter_Reading" />
+                <ScalarProperty Name="Previous_Addition_MeterReading" ColumnName="Previous_Addition_MeterReading" />
+                <ScalarProperty Name="Previous_Meter_Reading_Date" ColumnName="Previous_Meter_Reading_Date" />
+                <ScalarProperty Name="CDA_Register2" ColumnName="CDA_Register2" />
+                <ScalarProperty Name="CDA_Register1" ColumnName="CDA_Register1" />
+                <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
+                <ScalarProperty Name="MeterReadingAdditionalStatus" ColumnName="MeterReadingAdditionalStatus" />
+                <ScalarProperty Name="RMSDecision" ColumnName="RMSDecision" />
+                <ScalarProperty Name="DaysAllowed" ColumnName="DaysAllowed" />
+                <ScalarProperty Name="AdditionalDocumentLink" ColumnName="AdditionalDocumentLink" />
+                <ScalarProperty Name="Validity" ColumnName="Validity" />
+                <ScalarProperty Name="isDeleted" ColumnName="isDeleted" />
+                <ScalarProperty Name="DocumentName" ColumnName="DocumentName" />
+                <ScalarProperty Name="DocumentLink" ColumnName="DocumentLink" />
+                <ScalarProperty Name="MeterReadingStatus" ColumnName="MeterReadingStatus" />
+                <ScalarProperty Name="DateReceived" ColumnName="DateReceived" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="Addition_MeterReading" ColumnName="Addition_MeterReading" />
+                <ScalarProperty Name="IsRegister" ColumnName="IsRegister" />
+                <ScalarProperty Name="Time" ColumnName="Time" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="MeterReading" ColumnName="MeterReading" />
+                <ScalarProperty Name="ConnectionNo" ColumnName="ConnectionNo" />
+                <ScalarProperty Name="MeterNo" ColumnName="MeterNo" />
+                <ScalarProperty Name="ReadingDay" ColumnName="ReadingDay" />
+                <ScalarProperty Name="PropertyAddress" ColumnName="PropertyAddress" />
+                <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
+                <ScalarProperty Name="Electricity_ID" ColumnName="Electricity_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WaterReadings">
+            <EntityTypeMapping TypeName="MeterReadingsDBModel.WaterReading">
+              <MappingFragment StoreEntitySet="WaterReadings">
+                <ScalarProperty Name="Previous_Meter_Reading" ColumnName="Previous_Meter_Reading" />
+                <ScalarProperty Name="Previous_Meter_Reading_Date" ColumnName="Previous_Meter_Reading_Date" />
+                <ScalarProperty Name="CDA_Register1" ColumnName="CDA_Register1" />
+                <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
+                <ScalarProperty Name="Time" ColumnName="Time" />
+                <ScalarProperty Name="RMSDecision" ColumnName="RMSDecision" />
+                <ScalarProperty Name="DateReceived" ColumnName="DateReceived" />
+                <ScalarProperty Name="DaysAllowed" ColumnName="DaysAllowed" />
+                <ScalarProperty Name="Validity" ColumnName="Validity" />
+                <ScalarProperty Name="isDeleted" ColumnName="isDeleted" />
+                <ScalarProperty Name="DocumentName" ColumnName="DocumentName" />
+                <ScalarProperty Name="DocumentLink" ColumnName="DocumentLink" />
+                <ScalarProperty Name="MeterReadingStatus" ColumnName="MeterReadingStatus" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="MeterReading" ColumnName="MeterReading" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="ConnectionNo" ColumnName="ConnectionNo" />
+                <ScalarProperty Name="MeterNo" ColumnName="MeterNo" />
+                <ScalarProperty Name="ReadingDay" ColumnName="ReadingDay" />
+                <ScalarProperty Name="PropertyAddress" ColumnName="PropertyAddress" />
+                <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
+                <ScalarProperty Name="Water_ID" ColumnName="Water_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="v_electricty">
+            <EntityTypeMapping TypeName="MeterReadingsDBModel.v_electricty">
+              <MappingFragment StoreEntitySet="v_electricty">
+                <ScalarProperty Name="CDA_Register2" ColumnName="CDA Register2" />
+                <ScalarProperty Name="CDA_Register1" ColumnName="CDA Register1" />
+                <ScalarProperty Name="rmsdec" ColumnName="rmsdec" />
+                <ScalarProperty Name="picture" ColumnName="picture" />
+                <ScalarProperty Name="date" ColumnName="date" />
+                <ScalarProperty Name="DateReceived" ColumnName="DateReceived" />
+                <ScalarProperty Name="validity" ColumnName="validity" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="Addition_MeterReading" ColumnName="Addition_MeterReading" />
+                <ScalarProperty Name="MeterReading" ColumnName="MeterReading" />
+                <ScalarProperty Name="Previous_Addition_MeterReading" ColumnName="Previous_Addition_MeterReading" />
+                <ScalarProperty Name="Previous_Meter_Reading_Date" ColumnName="Previous_Meter_Reading_Date" />
+                <ScalarProperty Name="previous_meter_reading" ColumnName="previous_meter_reading" />
+                <ScalarProperty Name="ConnectionNo" ColumnName="ConnectionNo" />
+                <ScalarProperty Name="MeterNo" ColumnName="MeterNo" />
+                <ScalarProperty Name="readingday" ColumnName="readingday" />
+                <ScalarProperty Name="PropertyAddress" ColumnName="PropertyAddress" />
+                <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="v_water">
+            <EntityTypeMapping TypeName="MeterReadingsDBModel.v_water">
+              <MappingFragment StoreEntitySet="v_water">
+                <ScalarProperty Name="CDA_Register" ColumnName="CDA Register" />
+                <ScalarProperty Name="rmsdec" ColumnName="rmsdec" />
+                <ScalarProperty Name="picture" ColumnName="picture" />
+                <ScalarProperty Name="date" ColumnName="date" />
+                <ScalarProperty Name="validity" ColumnName="validity" />
+                <ScalarProperty Name="DateReceived" ColumnName="DateReceived" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="MeterReading" ColumnName="MeterReading" />
+                <ScalarProperty Name="Previous_Meter_Reading_Date" ColumnName="Previous_Meter_Reading_Date" />
+                <ScalarProperty Name="previous_meter_reading" ColumnName="previous_meter_reading" />
+                <ScalarProperty Name="ConnectionNo" ColumnName="ConnectionNo" />
+                <ScalarProperty Name="MeterNo" ColumnName="MeterNo" />
+                <ScalarProperty Name="readingday" ColumnName="readingday" />
+                <ScalarProperty Name="PropertyAddress" ColumnName="PropertyAddress" />
+                <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

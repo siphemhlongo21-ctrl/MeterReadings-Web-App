@@ -1,0 +1,60 @@
+﻿@{
+
+    Layout = "~/Views/Shared/_NewApplicationLayout.cshtml";
+    ViewBag.Title = "ViewHostory";
+
+}
+
+<!DOCTYPE HTML>
+<html>
+<head>
+    <script>
+window.onload = function () {
+    CanvasJS.addColorSet("greenShades",
+                [//colorSet Array
+                "#007acc",
+                "#007acc",
+                "#007acc",
+                "#007acc",
+                "#007acc"
+                ]);
+
+var chart = new CanvasJS.Chart("chartContainer", {
+    animationEnabled: true,
+    colorSet: "greenShades",
+	theme: "light1", // "light1", "light2", "dark1", "dark2"
+	title: {
+		text: "Water Consumption History"
+	},
+	axisY: {
+		title: "Consumption Level"
+	},
+	data: [{
+	    type: "column",
+		dataPoints: @Html.Raw(ViewBag.GraphPoint)
+	}]
+});
+chart.render();
+
+}
+    </script>
+</head>
+<body>
+    <section class="content-wrapper">
+        <div class="containers-fluid">
+
+            <div class="page-content">
+                <div class="col-sm-12">
+                    <br>
+                    <br>
+                    <div class="tabs-wrapper mt20 mb40" style="width: 105.5%;">
+                        <div id="chartContainer" style="height: 370px; width: 100%;"></div>
+
+                        <script src="~/Content/dist/js/canvasjs.min.js"></script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>         

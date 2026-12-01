@@ -1,0 +1,744 @@
+﻿@model IEnumerable<MeterReadings.Models.CustomerDetailsModel>
+@{
+    Layout = "~/Views/Shared/_NewApplicationLayout.cshtml";
+    ViewBag.Title = "CaptureReadings";
+}
+
+
+<style type="text/css">
+      .ticket-content thead:before {
+        width: 0% !important;
+    }
+
+    .pagination-sm a.current {
+        background: #9ad6fb;
+        border: 1px solid #72ade4;
+        color: #4879a6;
+        background: linear-gradient(top, # 9ad6fb 0 %, #77c4fc 100%);
+        background: -webkit-linear-gradient(top, # 9ad6fb 0 %, #77c4fc 100%);
+        box-shadow: inset 0 1px 4px rgba(255,255,255,0.75), 0 1px 3px rgba(79,126,167,.5);
+    }
+</style>
+
+
+<section class="content-wrapper">
+
+    <!-- =========================================================== -->
+    <!-- Start page content  -->
+    <!-- =========================================================== -->
+    <div class="aside-panel"></div>
+
+    <!-- =========================================================== -->
+    <!-- Start page content-->
+    <!-- =========================================================== -->
+    <div class="containers-fluid">
+
+
+        <div class="page-content">
+            <div class="col-sm-12">
+
+                <div class="tabs-wrapper mt20 mb40" style="width: 105.5%;">
+
+                 
+
+                    <div class="tab-content">
+
+                        <div class="tab-pane fade in active" id="buttonIndicator1">
+
+                            <div class="row">
+                                <div class="col-sm-4">
+
+                                </div><!-- ./col- -->
+                                <div class="col-sm-4">
+                                    <h3>Reading History</h3>
+                                </div><!-- ./col- -->
+                                <div class="col-sm-4">
+
+                                </div><!-- ./col- -->
+                            </div>
+
+                            <section class="col-content col-left ticket-content pt20 pb40" style="margin-right:0px!important">
+                                <!-- page overlay when expanding-card is active -->
+                                <div class="form-overlay"></div>
+                               
+
+                                <div class="table-responsive table-wrapper">
+                                    <table id="ticketsTable" class="table-datatable dt-responsive table-striped table-hover dataTables_length table-bordered pagination-sm">
+                                        <thead>
+                                            <tr>
+                                                <th style="display:none">Customer Name</th>
+                                                <th>Account No.</th>
+                                                <th style="display:none">IDENTITY No.</th>
+                                                <th>Property Address</th>
+                                                <th>Meter Type</th>
+                                                <th>Meter No.</th>
+                                                <th>Connection No.</th>
+                                                <th>Previous Meter Reading Reg 1</th>
+                                                <th>Previous Meter Reading Reg 2</th>
+                                                <th>Previous Reading Date</th>
+                                                <th>Submitted Date</th>
+                                                <th style="display:none">Days Allowed For capture</th>
+                                                <th style="display:none">Action</th>
+
+
+                                            </tr>
+                                        </thead>
+
+                                        <tbody class="list">
+
+                                        @if (Model != null)
+                                        {
+                                            if (Model.Count() > 0)
+                                            {
+                                                foreach (var item in Model)
+                                                {
+                                                <tr>
+                                                    <td lass="priority">
+                                                        @Html.DisplayFor(modelItem => item.AccountNo)
+                                                    </td>
+                                                    <td class="id">
+                                                        @Html.DisplayFor(modelItem => item.PropertyAddress)
+                                                    </td>
+                                                    <td lass="priority">
+                                                        @Html.DisplayFor(modelItem => item.ReadingType)
+                                                    </td>
+                                                    <td lass="priority">
+                                                        @Html.DisplayFor(modelItem => item.MeterNo)
+                                                    </td>
+                                                    <td>
+                                                        @Html.DisplayFor(modelItem => item.ConnectionNo)
+                                                    </td>
+
+                                                    <td lass="priority">
+                                                       
+                                                        @Html.DisplayFor(modelItem => item.Previous_Meter_Reading)
+                                                    </td>
+                                                    <td lass="priority">
+
+                                                        @Html.DisplayFor(modelItem => item.Previous_Meter_Reading_Register2)
+                                                    </td>
+                                                    <td>
+                                                        @if (item.DateReceived != null)
+                                                        {
+                                                            @Convert.ToDateTime(item.DateReceived).ToString("dd/MM/yyyy")
+                                                        }
+                                                       
+                                                    </td>
+                                                    <td>
+                                                        @if (item.DateReceived != null)
+                                                        {
+                                                            @Convert.ToDateTime(item.DateReceived).ToString("dd/MM/yyyy")
+                                                        }
+                                                    </td>
+
+
+                                                    @*<td class="">
+                                                        <input type="button" class="btn btn-sm theme waves-effect waves-light modal-trigger" value="Open" onclick="location.href='@Url.Action("UpdateApplication", "ApplicationDetails",new { id = item.ApplicationID })'" />
+
+
+                                                    </td>*@
+                                                </tr>
+        }
+    }
+}
+else
+{
+        <tr><td>Records Not Found</td></tr>
+    }
+
+                                        </tbody>
+                                    </table>
+                                    @*<ul class="pagination no-arrows pull-right mr20 mt20"></ul>*@
+                                    </div>
+                                    <br />
+
+                                    <div id="alert-danger" class="alert alert-info mb30">
+                                        <p style="font-size:medium">
+                                            <strong>Please take note of the following:</strong> <br>
+                                            <ul style="list-style-type:none;">
+                                                <li>
+                                                    <b>1. Read day:</b> eThekwini Electricity reads its meters on or about a specific date to ensure timeous reading and billing of the reading.
+                                                </li>
+                                                <li>
+                                                    <b>2. Routine:  </b> Reads will still be done and Routine Reads will take precedence over reading submitted by customer.
+                                                </li>
+
+                                                <li>
+                                                    <b> 3. Reading of Meters:</b> Whilst customers are encouraged to submit their own meter reading, eThekwini Electricity is compelled, by law, to obtain an official meter reading. Official meter readings taken either on a monthly or three monthly cycle.
+                                                    eThekwini Electricity looks forward to your cooperation in allowing its meter readers access to read the meter.
+                                                    It should be noted that refusal to allow officials access to the meter/equipment during reasonable hours is a breach of eThekwini Electricity supply Bylaws.
+                                                </li>
+                                                <li>
+                                                    <b> 4. Reading: </b> be ideally sent on your Reading Day.
+
+                                                </li>
+                                                <li>
+                                                    <b> 5. Reading:</b> may not necessarily be reflected on your next bill (dependant on the cut off date for billing).
+                                                </li>
+                                                <li>
+                                                    <b> 6. Identification of Meter Readers:</b>eThekwini Electricity Meter readers and Meter reading Contractors  can be identified by their uniforms: Light blue shirts and navy pants.
+                                                    eThekwini Electricity employees and contractors are required to display their eThekwini Electricity Identity cards on their person at all times.
+                                                    Contractor Identity cards bare the contractor details and an expiry date.
+                                                    Any person not able to produce a valid Identity card, or produces an expired card may be refused entry.
+
+                                                </li>
+
+
+                                            </ul>
+
+
+                                        </p>
+                                    </div>
+
+
+
+
+                                    @*<ul class="pagination no-arrows pull-right mr20 mt20"></ul>*@
+
+
+
+
+                            </section>
+                        </div>
+
+                        @using (Html.BeginForm("CaptureReadings", "CaptureReading", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+
+
+                            <div class="tab-pane fade" id="buttonIndicator2" style="display:none">
+                                
+                                <input value="" style="display:none" placeholder="Enter Meter Reading" name="SERVICE_UNIT_CODE" type="text" id="txtSERVICEUNITCODEs">
+
+                                <section class="col-content col-left ticket-content" style="margin-right:0px!important">
+                                    <div class="table-responsive table-wrapper">
+                                        <div class="col-sm-10 col-sm-offset-1">
+                                            <h3>Electricity Meter Reading</h3>
+
+
+                                            <HR WIDTH="100%" COLOR="#FF0000" SIZE="10">
+                                            <!--h2 >Property and Owner Details</h2-->
+                                            @*<h3>Property Details</h3>*@
+                                            <br>
+
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Account No:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input placeholder="Account No:" style="background:#CCCCCC" name="AccountNo" type="text" id="txtElectricityAccountNo" readonly>
+                                                    <div class="input-highlight"></div>
+                                                    <!-- <input value = "" type="text" id="pKey" placeholder = "Property Key:" readonly> -->
+                                                    @*<div class="input-highlight"></div>*@
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Property Address:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" type="text" style="background:#CCCCCC" name="PropertAddress" placeholder="Property Address" id="txtElectricityPropertyAddress" readonly>
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Reading Day:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" placeholder="Reading Day" style="background:#CCCCCC" type="text" name="ReadDay" id="txtElectricityReadingDay" readonly>
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                            </div>
+                                            <br />
+
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Meter No:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input placeholder="Meter No:" style="background:#CCCCCC" type="text" name="MeterNo" id="txtElectricityMeterNo" readonly>
+                                                    <div class="input-highlight"></div>
+                                                    <!-- <input value = "" type="text" id="pKey" placeholder = "Property Key:" readonly> -->
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Connection No:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" type="text" style="background:#CCCCCC" placeholder="Connection No" name="ConnectionNo" id="txtElectricityMeterConnectionNo" readonly>
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                                <!-- ./col- -->
+                                            </div><!-- /.row -->
+
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <label>Enter Meter Reading:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" placeholder="Enter Meter Reading" type="text" name="MeterReading" id="txtElectricityMeterReading" required>
+                                                    <div class="input-highlight"></div>
+                                                </div>
+                                                <div class="col-sm-4" style="display:none">
+
+                                                    <label>Does meter have more than 1 register :</label>
+                                                    <br />
+                                                    <br />
+
+                                                    <input name="HaveMoreThan1Register" type="radio" class="organOfState" value="yes" id="HaveMoreThan1RegisterYes" required onclick="onChangerRegister()">
+                                                    <label for="HaveMoreThan1RegisterYes">Yes</label>
+
+                                                    <input name="HaveMoreThan1Register" class="organOfState" value="Personal" type="radio" id="HaveMoreThan1RegisterNo" onclick="onChangerRegister()">
+                                                    <label for="HaveMoreThan1RegisterNo" class="inline">No</label>
+
+                                                    <div class="input-highlight"></div>
+
+
+                                                </div><!-- ./col- -->
+
+                                                <div class="col-sm-4" style="display:inline" id="divtxtElectricityAdditionalMeterReading">
+                                                    <label></label>
+                                                    
+                                                    <input placeholder="Additional Meter Reading:" name="Addition_MeterNo" type="text" id="txtElectricityAdditionalMeterReading">
+                                                    <div class="input-highlight"></div>
+                                                </div>
+
+                                            </div><!-- /.row -->
+
+
+
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <label>Date Of Meter Reading:</label>
+                                                    <br />
+                                                    <br />
+                                                    <span>
+                                                        <input value="" type="datetime-local" id="txtElectricityDateOfMeterReading" name="Date" placeholder="Date Of Meter Reading:" required>
+
+                                                        <span class="glyphicon glyphicon-calendar"></span>
+                                                    </span>
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-4" style="display:none">
+                                                    <label>Time Of Meter Reading:</label>
+                                                    <input value="" type="text" id="txtElectricityTimeOfMeterReading" placeholder="Time Of Meter Reading:">
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+
+                                            </div><!-- /.row -->
+                                            <br>
+                                            <br>
+                                            <br>
+                                            <div class="row">
+                                                <div class="col-sm-6">
+                                                    <input type="text" id="LOA" value="Attach a photo of your meter reading(Optional)" readonly>
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-3 file btn btn-sm btn-success uploaddiv" style="color: azure;">
+                                                    <i class="fa fa-file-pdf-o"></i>Upload
+                                                    <input id="Up11s" class="uploadinput" onchange="UploadResponseDiv1(this)" type="file" name="file" />
+                                                </div>
+                                            </div>
+
+                                            <br />
+                                            <div class="row">
+                                                <p>NB:If the reading you have entered is out of the rage calculated, a photograph of the meter reading is mandatory</p>
+                                            </div>
+                                            <br />
+
+
+
+
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <div class="row">
+                                    <div class="col-sm-10">
+                                        @*<a class="btn btn-sm theme waves-effect waves-light" onclick="showDashboard();">Back</a>*@
+                                    </div><!-- ./col- -->
+                                    <div class="col-sm-1">
+                                        <button class="btn theme btn-block waves-effect waves-light mt10" onclick="showDashboard();">Back</button>
+                                    </div><!-- ./col- -->
+                                    <div class="col-sm-1">
+
+
+                                        <button type="submit" class="btn theme btn-block waves-effect waves-light mt10" id="sinToRegs">Save</button>
+
+                                        @*<a class="btn btn-sm theme waves-effect waves-light" type="submit" onclick="showDashboard();">Save</a>*@
+                                    </div><!-- ./col- -->
+                                </div>
+
+                                @*<p>Error 404: Spec UI Page not Found</p>*@
+                            </div>
+                        }
+
+
+
+                        @using (Html.BeginForm("CaptureReadings", "CaptureReading", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+
+                            <div class="tab-pane fade" id="buttonIndicator3" style="display:none">
+
+                                <input value="" style="display:none" placeholder="Enter Meter Reading" name="SERVICE_UNIT_CODE" type="text" id="txtSERVICEUNITCODE">
+
+                                <section class="col-content col-left ticket-content" style="margin-right:0px!important">
+                                    <div class="table-responsive table-wrapper">
+                                        <div class="col-sm-10 col-sm-offset-1">
+                                            <h3>Water Meter Reading</h3>
+
+
+                                            <HR WIDTH="100%" COLOR="#FF0000" SIZE="10">
+                                            <!--h2 >Property and Owner Details</h2-->
+                                            @*<h3>Property Details</h3>*@
+                                            <br>
+
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Account No:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input placeholder="Account No:" style="background:#CCCCCC" name="AccountNo" type="text" id="txtWaterAccountNo"  readonly>
+                                                    <div class="input-highlight"></div>
+                                                    <!-- <input value = "" type="text" id="pKey" placeholder = "Property Key:" readonly> -->
+                                                    @*<div class="input-highlight"></div>*@
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Property Address:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" type="text" style="background:#CCCCCC" name="PropertAddress" placeholder="Property Address" id="txtWaterPropertyAddress" readonly>
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Reading Day:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" placeholder="Reading Day" style="background:#CCCCCC" name="ReadDay" type="text" id="txtWaterReadingDay" readonly>
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                            </div>
+                                            <br />
+
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Meter No:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input placeholder="Meter No:" type="text" style="background:#CCCCCC" name="MeterNo" id="txtWaterMeterNo">
+                                                    <div class="input-highlight"></div>
+                                                    <!-- <input value = "" type="text" id="pKey" placeholder = "Property Key:" readonly> -->
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Connection No:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" type="text" placeholder="Connection No" style="background:#CCCCCC" name="ConnectionNo" id="txtWaterMeterConnectionNo">
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+
+                                            </div><!-- /.row -->
+
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <label>Enter Meter Reading:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" placeholder="Enter Meter Reading" name="MeterNo" type="text" id="txtWaterMeterMeterReading" required>
+                                                    <div class="input-highlight"></div>
+                                                </div>
+
+                                                <div class="col-sm-4">
+                                                    <label>Date Of Meter Reading:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" type="datetime-local" id="txtWaterDateOfMeterReading" name="Date" placeholder="Date Of Meter Reading:" required class="form_datetime">
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-4" style="display:none">
+                                                    <label>Time Of Meter Reading:</label>
+                                                    <input value="" type="text" id="txtWaterTimeOfMeterReading" placeholder="Time Of Meter Reading:">
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+
+                                            </div><!-- /.row -->
+
+                                            <br>
+                                            <br>
+                                            <br>
+
+                                            <div class="row">
+                                                <div class="col-sm-6">
+                                                    <input type="text" id="LOAs" value="Attach a photo of your meter reading(Optional)" readonly>
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-3 file btn btn-sm btn-success uploaddiv" style="color: azure;">
+                                                    <i class="fa fa-file-pdf-o"></i>Upload
+                                                    <input id="Up11" class="uploadinput" onchange="UploadResponseDiv1(this)" type="file" name="file" />
+                                                </div><!-- /.form-group -->
+                                                @*<div class="col-sm-3">
+                                                    <input id="acceptTerms1" class="form-group mt40" name="acceptTerms1" type="checkbox"> <label for="acceptTerms1" class="text-subhead sub-text">Supplied</label>
+                                                    </div>*@
+                                            </div>
+
+                                            <br />
+                                            <div class="row">
+                                                <p>NB:If the reading you have entered is out of the rage calculated, a photograph of the meter reading is mandatory</p>
+                                            </div>
+                                            <br />
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <div class="row">
+                                    <div class="col-sm-10">
+                                        @*<a class="btn btn-sm theme waves-effect waves-light" onclick="showDashboard();">Back</a>*@
+                                    </div><!-- ./col- -->
+                                    <div class="col-sm-1">
+                                        <button class="btn theme btn-block waves-effect waves-light mt10" onclick="showDashboard();">Back</button>
+                                    </div><!-- ./col- -->
+                                    <div class="col-sm-1">
+
+
+                                        <button type="submit" class="btn theme btn-block waves-effect waves-light mt10" id="sinToReg">Save</button>
+
+                                        @*<a class="btn btn-sm theme waves-effect waves-light" type="submit" onclick="showDashboard();">Save</a>*@
+                                    </div><!-- ./col- -->
+                                </div>
+
+                            </div>
+                        }
+
+
+                    </div><!-- /.tab-content -->
+                </div><!-- /.tabs-wrapper -->
+            </div>
+
+        </div><!-- /.page-content -->
+
+
+    </div><!-- /.container-fluid -->
+    <!-- =========================================================== -->
+    <!-- End page content  -->
+    <!-- Default Modal -->
+    <div>
+
+        <div id="defaultModal" class="modal" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="btn-close modal-close" data-dismiss="modal" aria-label="Close"></button>
+
+                    </div><!-- /.modal-header -->
+                    <div class="modal-body">
+                        <div class="clearfix">
+                            <div class="col-sm-12">
+                                <form id="wizard2" action="#" class="paper mt20">
+                                    @*<h3>Electricity Meter Reading</h3>*@
+                                    <fieldset>
+
+
+                                        <!-- /.col- -->
+                                        <div class="row">
+                                            <div class="col-sm-5">
+
+                                                <input type="hidden" id="hiddenTEXT" />
+                                                <div class="input-highlight"></div>
+
+
+                                            </div><!-- ./col- -->
+                                        </div>
+                                    </fieldset>
+
+
+
+                                    <!-- Mygate modal -->
+                                    <div id="MyGateModal" class="modal" tabindex="-1" role="dialog">
+                                        <div class="modal-dialog" role="document">
+                                            <div class="modal-content" style="width:720px;height:550px">
+                                                <div class="modal-header">
+                                                    <button type="button" class="btn-close modal-close" data-dismiss="modal" aria-label="Close"></button>
+                                                    <h1 class="modal-title"></h1>
+                                                </div><!-- /.modal-header -->
+                                                <div class="modal-body">
+                                                    <iframe name="view" src="" width="670" height="420" frameBorder="0"></iframe>
+                                                </div><!-- /.modal-body -->
+                                                <div class="modal-footer">
+                                                    <button class="btn-flat waves-effect waves-theme" data-dismiss="modal">Close</button>
+                                                </div><!-- /.modal-footer -->
+                                            </div><!-- /.modal-content -->
+                                        </div><!-- /.modal-dialog -->
+                                    </div><!-- /.modal -->
+                                </form>
+                                <!-- END WIZARD  2-->
+                            </div><!-- /.col- -->
+                        </div><!-- /.page-content -->
+
+
+
+
+                    </div><!-- /.modal-body -->
+                    <div class="modal-footer">
+                    </div><!-- /.modal-footer -->
+                </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+        </div>
+    </div>
+    <!-- /.modal -->
+    <!-- =========================================================== -->
+
+</section>
+
+
+@section scripts{
+    <script type="text/javascript">
+        @Html.Raw(ViewBag.SweetAlertShowMessage)
+    </script>
+}
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+
+        ///=========inside document ready=====
+        var d = getUrlParameter('q');
+
+        var valueID = $.session.get('goback');
+
+        if (d != "") {
+            $.session.set('goback', d);
+        }
+        else if (d == "") {
+            d = valueID;
+        }
+
+        //==================================
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1]);
+        }
+
+
+            $("#ticketsTable").fancyTable({
+                sortColumn: 0,
+                sortable: true,
+                pagination: true, // default: false
+                paginationClass: "btn btn-primary",
+                paginationClassActive: "activeTBC",
+                searchable: true,
+                globalSearch: true
+            });
+        
+    //==================
+    HoldOn.close();
+
+
+
+    function onChangerRegister() {
+        if ($('#HaveMoreThan1RegisterYes').checked=true)
+        {
+            $('#divtxtElectricityAdditionalMeterReading').show();
+        }
+        else if ($('#HaveMoreThan1RegisterNo').checked = true) {
+            $('#divtxtElectricityAdditionalMeterReading').hide();
+        }
+    }
+
+    function showElectricity() {
+
+        $('#buttonIndicator1').hide();
+        $('#buttonIndicator2').show();
+        $('#buttonIndicator2').show();
+        document.getElementById("buttonIndicator2").className = "tab-pane fade in active";
+
+    }
+
+    function showWater(ReadingType, AcctountNo, PropertyAddress, ReadingDay, MeterNo, ConnectionNo) {
+
+        if (ReadingType == "WATER")
+        {
+            document.getElementById('txtWaterAccountNo').value = AcctountNo;
+            document.getElementById('txtWaterPropertyAddress').value = PropertyAddress;
+            document.getElementById('txtWaterReadingDay').value = ReadingDay;
+            document.getElementById('txtWaterMeterNo').value = MeterNo;
+            document.getElementById('txtWaterMeterConnectionNo').value = ConnectionNo;
+
+            document.getElementById('txtSERVICEUNITCODE').value = ReadingType;
+
+             $('#buttonIndicator1').hide();
+            $('#buttonIndicator2').hide();
+            document.getElementById("buttonIndicator2").className = "tab-pane fade";
+            $('#buttonIndicator3').show();
+            document.getElementById("buttonIndicator3").className = "tab-pane fade in active";
+        }
+        else
+        {
+            document.getElementById('txtElectricityAccountNo').value = AcctountNo;
+            document.getElementById('txtElectricityPropertyAddress').value = PropertyAddress;
+            document.getElementById('txtElectricityReadingDay').value = ReadingDay;
+            document.getElementById('txtElectricityMeterNo').value = MeterNo;
+            document.getElementById('txtElectricityMeterConnectionNo').value = ConnectionNo;
+
+            document.getElementById('txtSERVICEUNITCODE').value = ReadingType;
+
+                $('#buttonIndicator2').show();
+                document.getElementById("buttonIndicator2").className = "tab-pane fade in active";
+                $('#buttonIndicator1').hide();
+                document.getElementById("buttonIndicator1").className = "tab-pane fade";
+                $('#buttonIndicator3').hide();
+                document.getElementById("buttonIndicator3").className = "tab-pane fade";
+
+    }
+
+    }
+
+    function showDashboard() {
+
+        $('#buttonIndicator1').show();
+        document.getElementById("buttonIndicator1").className = "tab-pane fade in active";
+        $('#buttonIndicator2').hide();
+        document.getElementById("buttonIndicator2").className = "tab-pane fade";
+        $('#buttonIndicator3').hide();
+       document.getElementById("buttonIndicator3").className = "tab-pane fade";
+    }
+
+
+    debugger
+    ////@*var idn = '@Session["r"]';
+
+    var url = window.location.href.split("=");
+
+    var encryptData = url[1];
+
+
+    var encrypt = encodeURI(encryptData);
+
+    debugger
+    var ValID = getUrlParameter('ID');
+
+
+    $.session.set('ValID', ValID);
+
+    var idn = $.session.get('ValID');
+    //alert(idn);
+
+    function getUrlParameter(name) {
+        name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+        var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+        var results = regex.exec(location.search);
+        return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+    }*@
+
+
+
+
+    });
+
+    
+</script>
+

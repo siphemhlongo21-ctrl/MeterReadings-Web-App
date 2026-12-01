@@ -1,0 +1,336 @@
+﻿@using MeterReadings.Constants
+@{
+    Layout = "~/Views/Shared/_LayoutApplication.cshtml";
+    ViewBag.Title = "Water Readings";
+}
+<style type="text/css">
+    .pagination-sm a.current {
+        background: #9ad6fb;
+        border: 1px solid #72ade4;
+        color: #4879a6;
+        background: linear-gradient(top, # 9ad6fb 0 %, #77c4fc 100%);
+        background: -webkit-linear-gradient(top, # 9ad6fb 0 %, #77c4fc 100%);
+        box-shadow: inset 0 1px 4px rgba(255,255,255,0.75), 0 1px 3px rgba(79,126,167,.5);
+    }
+</style>
+<section class="content-wrapper">
+
+    <div class="aside-panel"></div>
+
+    <div class="containers-fluid">
+
+        <div class="page-content">
+            <div class="col-sm-12">
+                <br>
+                <br>
+                <div class="tabs-wrapper mt20 mb40" style="width: 105.5%;">
+
+
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="buttonIndicator1">
+                            <div class="row">
+                                <div class="col-sm-4">
+
+                                </div><!-- ./col- -->
+                                <div class="col-sm-4">
+                                    <h3>Water Readings Back Office </h3>
+                                </div><!-- ./col- -->
+                                <div class="col-sm-4">
+
+                                </div><!-- ./col- -->
+                            </div>
+                            @using (Html.BeginForm("WaterReadings", "MeterReadingBackOffice", FormMethod.Get, new { id = "WaterBackOfficeForm" }))
+                            {
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <label style="color:#00897b !important;">Date From:</label>
+                                        <br />
+                                        <br />
+                                        @if (ViewBag.DateFrom != null)
+                                        {
+                                            <input placeholder="Date From:" readonly name="txtDateFrom" type="text" id="txtDateFrom" value="@ViewBag.DateFrom">
+                                            <div class="input-highlight"></div>
+                                        }
+                                        else
+                                        {
+                                            <input placeholder="Date From:" readonly name="txtDateFrom" type="text" id="txtDateFrom">
+                                            <div class="input-highlight"></div>
+                                        }
+                                        <input type="button" class="btn theme waves-effect waves-theme" value="Filter" onclick="loadPage(1)" />
+                                        <input type="submit" formaction="@Url.Action("WaterReadings", "MeterReadingBackOffice")" value="submit" name='actionBtn' id="FilterButton" hidden />
+                                    </div><!-- ./col- -->
+                                    <div class="col-sm-4">
+                                        <label style="color:#00897b !important;">Date To:</label>
+                                        <br />
+                                        <br />
+                                        @if (ViewBag.DateTo != null)
+                                        {
+                                            <input placeholder="Date To:" name="txtDateTo" type="text" id="txtDateTo" value="@ViewBag.DateTo" readonly>
+                                            <div class="input-highlight"></div>
+                                        }
+                                        else
+                                        {
+                                            <input placeholder="Date To:" name="txtDateTo" type="text" id="txtDateTo" readonly>
+                                            <div class="input-highlight"></div>
+                                        }
+                                    </div><!-- ./col- -->
+                                    <div class="col-sm-4">
+                                        <label style="color:#00897b !important;">Account No:</label>
+                                        <br />
+                                        <br />
+                                        <input placeholder="Account Number:" name="txtAccountNo" type="text" id="txtAccountNo">
+                                    </div><!-- ./col- -->
+                                </div>
+
+
+                                <section class="col-content col-left ticket-content pt20 pb40" style="margin-right:0px!important">
+
+
+
+                                    <div class="table-responsive table-wrapper">
+                                        <table id="ticketsTable" class="table-datatable dt-responsive table-striped table-hover dataTables_length  table-bordered pagination-sm">
+
+                                            <thead>
+                                                <tr>
+
+
+                                                    <th>Property Address</th>
+                                                    <th>Meter No.</th>
+                                                    <th>Connection No.</th>
+                                                    <th>Account No.</th>
+                                                    <th>Meter Reading</th>
+                                                    <th>Date Of Reading</th>
+                                                    <th>Date Sumitted</th>
+                                                    <th>Status</th>
+
+                                                    <th>Action</th>
+
+                                                </tr>
+                                            </thead>
+                                            <tbody id="ticketsTableBody"></tbody>
+                                        </table>
+
+                                        <ul class="pagination no-arrows pull-right mr20 mt20"></ul>
+                                    </div>
+                                </section>
+                            }
+                        </div>
+
+                    </div><!-- /.tab-content -->
+                </div><!-- /.tabs-wrapper -->
+            </div>
+
+        </div><!-- /.page-content -->
+
+    </div><!-- /.container-fluid -->
+    <!-- =========================================================== -->
+    <!-- End page content  -->
+    <!-- =========================================================== -->
+
+</section> <!-- /.content-wrapper -->
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/Scripts/HoldOn.min.js"></script>
+<script>
+    let currentPage = 1;
+    const pageSize = 25;
+
+
+    function loadPage(page) {
+        page = page || 1;
+        currentPage = page;
+
+        const dateFrom = $('#txtDateFrom').val();
+        const dateTo = $('#txtDateTo').val();
+        const accountNo = $('#txtAccountNo').val();
+
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+
+        $.get('@Url.Action("GetWaterReadings", "MeterReadingBackOffice")', {
+            page: page,
+            pageSize: pageSize,
+            txtDateFrom: dateFrom,
+            txtDateTo: dateTo,
+            accountNo: accountNo
+        }, function (response) {
+            renderTable(response.data);
+            renderPagination(response.totalRecords, response.page, response.pageSize);
+        });
+    }
+
+    function renderTable(data) {
+        const tbody = $('#ticketsTableBody');
+        tbody.empty();
+
+        if (data.length === 0) {
+            tbody.append('<tr><td colspan="11">No records found</td></tr>');
+            return;
+        }
+
+        data.forEach(item => {
+            tbody.append(`
+                <tr>
+                    <td>${item.PropertyAddress}</td>
+                    <td>${item.MeterNo}</td>
+                    <td>${item.ConnectionNo}</td>
+                    <td>${item.AccountNo}</td>
+                    <td>${item.MeterReading}</td>
+                    <td>${convertDate(item.Date)}</td>
+                    <td>${convertDate(item.DateReceived)}</td>
+                    <td>${item.MeterReadingStatus}</td>
+                    <td>
+                        ${item.DocumentLink && item.DocumentLink !='CreateComplaint.Models.ReadingSupportingImage' ? `<button class="btn theme" onclick="openWin('${item.DocumentLink}')">View</button>` : ''}
+                    </td>
+                </tr>
+            `);
+        });
+        HoldOn.close();
+    }
+
+    function renderPagination(totalRecords, page, pageSize) {
+        const totalPages = Math.ceil(totalRecords / pageSize);
+        const pagination = $('.pagination');
+        pagination.empty();
+
+        if (totalPages <= 1) return;
+
+        const maxVisible = 7;
+        let start = Math.max(1, page - Math.floor(maxVisible / 2));
+        let end = Math.min(totalPages, start + maxVisible - 1);
+
+        if (end - start < maxVisible - 1) {
+            start = Math.max(1, end - maxVisible + 1);
+        }
+
+        // Previous
+        pagination.append(`
+        <li class="page-item ${page === 1 ? 'disabled' : ''}">
+            <a class="page-link" onclick="loadPage(${page - 1})">Prev</a>
+        </li>
+    `);
+        for (let i = start; i <= end; i++) {
+            pagination.append(`
+            <li class="page-item ${i === page ? 'active' : ''}">
+                <a class="page-link" onclick="loadPage(${i})">${i}</a>
+            </li>
+        `);
+        }
+        // Next
+        pagination.append(`
+        <li class="page-item ${page === totalPages ? 'disabled' : ''}">
+            <a class="page-link" onclick="loadPage(${page + 1})">Next</a>
+        </li>
+    `);
+    }
+
+    function convertDate(data) {
+        try {
+            var dtStart = new Date(parseInt(data.substr(6)));
+            var dtStartWrapper = moment(dtStart);
+            return dtStartWrapper.format("DD/MM/YYYY");
+        }
+        catch (ex) {
+        }
+    }
+    // Initial load
+    $(document).ready(function () {
+        loadPage(1);
+    });
+</script>
+
+
+<script type="text/javascript">
+
+
+
+    $(document).ready(function () {
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+        $("#ticketsTable").fancyTable({
+            sortColumn: 0,
+            sortable: false,
+            pagination: true, // default: false
+            paginationClass: "btn btn-primary",
+            paginationClassActive: "activeTBC",
+            searchable: true,
+            globalSearch: true
+        });
+        HoldOn.close();
+
+        $.datepicker.setDefaults({
+            //dateFormat: 'dd-mm-yy'
+            dateFormat: 'yy-mm-dd'
+        });
+        $(function () {
+            $("#txtDateFrom").datepicker({
+                minDate: new Date(2015, 1 - 1, 1), maxDate: "0"
+
+            }).on('changeDate', function (event) {
+                $("[id$=txtDateTo]").datepicker("setStartDate", event.date);
+            });
+
+            $("#txtDateTo").datepicker({
+                minDate: new Date(2015, 1 - 1, 1), maxDate: "0"
+
+            }).on('changeDate', function (event) {
+                $("[id$=txtDateFrom]").datepicker("setEndDate", event.date);
+            });
+        });
+        $('#txtDateTo').change(function () {
+
+            debugger
+            var from_date = $('#txtDateFrom').val();
+            var to_date = $('#txtDateTo').val();
+            if (from_date != "") {
+                var startDate = document.getElementById("txtDateFrom").value;
+                var endDate = document.getElementById("txtDateTo").value;
+                if ((Date.parse(startDate) > Date.parse(endDate))) {
+                    //alert("End date should be greater than Start date");
+                    document.getElementById("txtDateTo").value = "";
+                    document.getElementById("txtDateFrom").value = "";
+                    alert("Date To can not be greater than Date From")
+                }
+                else {
+                    document.getElementById("FilterButton").click();
+                }
+
+            }
+            else {
+                alert("Please Enter date from and date to");
+                document.getElementById("txtDateTo").value = "";
+                document.getElementById("txtDateFrom").value = "";
+            }
+        });
+
+
+    });
+
+
+    function openWin(DocumentLink) {
+        var url = DocumentLink.includes("ObjectID=")
+            ? DocumentLink
+            : '@Url.Action("ViewDocument", "Search")?address=' + encodeURIComponent(DocumentLink);
+        window.open(url, '_blank');
+    }
+
+    function UpdateStatus(ApplicationID, controlID) {
+        $.ajax({
+            url: "@Url.Action("UpdateStatus", "MeterReadingBackOffice")",
+            data: { id: ApplicationID, type: '@ReadTypeConstants.Water' },
+            type: "GET",
+            dataType: "json",
+            success: function (response) {
+                document.getElementById(controlID).innerText = "Viewed";
+            },
+            error: function (xhr, status, error) {
+                console.error(error);
+            }
+        });
+    }
+</script>
+
+

@@ -1,0 +1,1610 @@
+﻿@model IEnumerable<MeterReadings.Models.CustomerDetailsModel>
+@using MeterReadings.Keys; 
+@{
+    Layout = "~/Views/Shared/_NewApplicationLayout.cshtml";
+
+    ViewBag.Title = "CaptureWater";
+}
+
+<style type="text/css">
+    .ticket-content thead:before {
+        width: 0% !important;
+    }
+
+    input[type='file'] {
+        width: 400px;
+        height: 25px;
+        opacity: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 150px;
+    }
+
+
+
+    .modal-lg {
+        width: 750px;
+        margin: auto;
+    }
+
+    .pagination-sm a.current {
+        background: #9ad6fb;
+        border: 1px solid #72ade4;
+        color: #4879a6;
+        background: linear-gradient(top, # 9ad6fb 0 %, #77c4fc 100%);
+        background: -webkit-linear-gradient(top, # 9ad6fb 0 %, #77c4fc 100%);
+        box-shadow: inset 0 1px 4px rgba(255,255,255,0.75), 0 1px 3px rgba(79,126,167,.5);
+    }
+</style>
+
+
+<section class="content-wrapper">
+
+    <!-- =========================================================== -->
+    <!-- Start page content  -->
+    <!-- =========================================================== -->
+    <div class="aside-panel"></div>
+
+    <!-- =========================================================== -->
+    <!-- Start page content  -->
+    <!-- =========================================================== -->
+    <div class="containers-fluid">
+        <div class="page-content">
+            <div class="col-sm-12">
+                <br>
+
+                <div class="tabs-wrapper mt20 mb40" style="width: 105.5%;">
+
+
+                    <div class="tab-content">
+
+                        <div class="tab-pane fade in active" id="buttonIndicator1">
+                            <div class="row">
+                                <div class="col-sm-4">
+
+                                </div><!-- ./col- -->
+                                <div class="col-sm-4">
+                                    <h3>Water Meter Reading</h3>
+                                </div><!-- ./col- -->
+                                <div class="col-sm-4">
+
+                                </div><!-- ./col- -->
+                            </div>
+
+                            <section class="col-content col-left ticket-content pt20 pb40" style="margin-right:0px!important">
+                                <!-- page overlay when expanding-card is active -->
+                                <div class="form-overlay"></div>
+
+                                <div class="table-responsive table-wrapper">
+
+                                    <table id="ticketsTable" class="table-datatable dt-responsive table-striped table-hover dataTables_length table-bordered pagination-sm">
+                                        <thead>
+                                            <tr>
+                                                @*<th style="display:none">Customer Name</th>*@
+                                                <th>Action</th>
+                                                <th>Account No.</th>
+                                                <th>Property Address</th>
+                                                <th>Meter No.</th>
+                                                <th>Connection No.</th>
+                                                <th>Reading Day</th>
+                                                <th>Days Allowed For capture</th>
+                                                <th>Submitted Date</th>
+                                                <th>Previous Meter Reading</th>
+
+
+
+                                            </tr>
+                                        </thead>
+                                        <tbody class="list">
+
+                                            @if (Model != null)
+                                            {
+                                                if (Model.Count() > 0)
+                                                {
+                                                    foreach (var item in Model)
+                                                    {
+                                                        <tr>
+                                                            <td>
+                                                                <input type="button" class="btn btn-sm theme waves-effect waves-light captureReadiclass" value="Capture Reading"
+                                                                       onclick="showWater('@item.ReadingType', '@item.AccountNo', '@item.PropertyAddress', '@item.Previous_Meter_Reading','@item.MeterNo','@item.ConnectionNo','@item.ReadingDay','@item.DIAL_DIGITS');" />
+                                                            </td>
+
+                                                            <td lass="priority">
+                                                                @Html.DisplayFor(modelItem => item.AccountNo)
+                                                            </td>
+                                                            <td class="id">
+                                                                @Html.DisplayFor(modelItem => item.PropertyAddress)
+                                                            </td>
+                                                            <td lass="priority">
+                                                                @Html.DisplayFor(modelItem => item.MeterNo)
+                                                            </td>
+                                                            <td lass="priority">
+                                                                @Html.DisplayFor(modelItem => item.ConnectionNo)
+
+                                                            </td>
+                                                            <td>
+                                                                @Html.DisplayFor(modelItem => item.ReadingDay)
+                                                            </td>
+
+                                                            <td>
+                                                                @Html.DisplayFor(modelItem => item.DaysAllowed)
+                                                            </td>
+                                                            <td>
+                                                                @if (item.DateReceived != null)
+                                                                {
+                                                                    @Convert.ToDateTime(item.DateReceived).ToString("dd/MM/yyyy")
+                                                                }
+                                                            </td>
+                                                            <td lass="priority">
+                                                                @Html.DisplayFor(modelItem => item.Previous_Meter_Reading)
+                                                            </td>
+
+
+
+                                                        </tr>
+
+                                                    }
+
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <tr><td>Records Not Found</td></tr>
+                                            }
+
+                                        </tbody>
+                                    </table>
+                                    <br />
+                                    <div id="alert-danger" class="alert alert-info mb30">
+                                        <p style="font-size:medium">
+                                            <strong>Please take note of the following:</strong> <br>
+                                            <ul style="list-style-type:none;">
+                                                <li>
+                                                    <b>1. Read day:</b>eThekwini Water endeavors to read its meters on a monthly basis to ensure timeous reading and billing of the reading.
+                                                </li>
+                                                <li>
+                                                    <b>2. Routine reads: </b> Readings will still be done by the Department and Routine Readings will take precedence over the reading submitted by customer.
+                                                </li>
+
+                                                <li>
+                                                    Whilst customers are encouraged to submit their own meter reading, eThekwini Water endeavors to read/obtain readings on monthly basis.
+                                                    eThekwini Water looks forward to your cooperation in allowing its meter readers access to read the meter. It should be noted that refusal
+                                                    to allow officials access to the meter/equipment during reasonable hours is a breach of eThekwini Water Supply Bylaws.
+                                                </li>
+                                                <li>
+                                                    <b> 4. Reading: </b>can be captured on the date range as per days allowed column above.
+
+                                                </li>
+                                                <li>
+                                                    <b> 5. Reading:</b>All reading submitted are subjected to an audit process.
+                                                </li>
+                                                <li>
+                                                    <b> 6.Identification meter reader </b> eThekwini Water employees and contractors are required to display their eThekwini Water Identity cards on their person at all times.
+                                                    Contractor Identity cards bare the contractor details and an expiry date. Any person not able to produce a valid Identity card,
+                                                    or produces an expired card may be refused entry.
+
+                                                </li>
+                                                <li>
+                                                    7. Photo taken must also include the meter number, not just the reading.
+                                                </li>
+
+
+                                            </ul>
+
+
+                                        </p>
+                                    </div>
+                                    <ul class="pagination no-arrows pull-right mr20 mt20"></ul>
+                                </div>
+                            </section>
+                        </div>
+
+                        @using (Html.BeginForm("CaptureWater", "Water", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+
+                            <div class="tab-pane fade" id="buttonIndicator3" style="display:none">
+
+                                <section class="col-content col-left ticket-content" style="margin-right:0px!important">
+                                    <div class="table-responsive table-wrapper">
+                                        <div class="col-sm-10 col-sm-offset-1">
+                                            <h3>Water Meter Reading</h3>
+
+
+                                            <HR WIDTH="100%" COLOR="#FF0000" SIZE="10">
+
+                                            <br>
+
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Account No:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input placeholder="Account No:" style="background:#CCCCCC" name="AccountNo" type="text" id="txtWaterAccountNo" readonly>
+                                                    <div class="input-highlight"></div>
+
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Property Address:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" type="text" style="background:#CCCCCC" name="PropertAddress" placeholder="Property Address" id="txtWaterPropertyAddress" readonly>
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Reading Day:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" placeholder="Reading Day" style="background:#CCCCCC" name="ReadDay" type="text" id="txtWaterReadingDay" readonly>
+
+                                                    <input value="" placeholder="Reading Day" type="text" name="ReadDayy" id="ReadDayy" style="display:none">
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                            </div>
+                                            <br />
+
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Meter No:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input placeholder="Meter No:" type="text" style="background:#CCCCCC" name="MeterNo" id="txtWaterMeterNo">
+                                                    <div class="input-highlight"></div>
+                                                    <!-- <input value = "" type="text" id="pKey" placeholder = "Property Key:" readonly> -->
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Connection No:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" type="text" placeholder="Connection No" style="background:#CCCCCC" name="ConnectionNo" id="txtWaterMeterConnectionNo">
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+
+                                                <div class="col-sm-4" style="display:none">
+                                                    <label style="color:#00897b !important;">Customer Name:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" type="text" placeholder="CustomerName" style="background:#CCCCCC" name="CustomerName" id="txtWaterCustomerName">
+                                                    <div class="input-highlight"></div>
+                                                </div>
+
+                                            </div><!-- /.row -->
+
+                                            <br />
+
+                                            <div class="row">
+
+
+                                                <div class="col-sm-4">
+                                                    <label>Date Of Meter Reading:</label>
+                                                    <br />
+                                                    @*<br />*@
+                                                    <input id="txtWaterDateOfMeterReading" autocomplete="off" readonly name="Date" type="text" required><br><br>
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-4">
+                                                    <label>Time Of Meter Reading:</label>
+                                                    <br />
+                                                    @*<br />*@
+                                                    <input value="" type="text" id="txtWaterTimeOfMeterReading" autocomplete="off" class="timepicker" placeholder="Time Of Meter Reading:">
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+
+                                                <div class="col-sm-4">
+                                                    <label>Enter Meter Reading:</label>
+                                                    <br />
+                                                    @*<br />*@
+                                                    <input value="" placeholder="Enter Black And White Digits" autocomplete="off" name="MeterReading" type="text" step="any" id="txtWaterMeterMeterReading" title="Do Not Enter Numbers In Red" required>
+                                                    <div class="input-highlight"></div>
+                                                </div>
+                                                <input style="display:none" value="" name="limitvalue" type="text" id="limitvalue">
+
+                                                <input style="display:none" value="" name="limitvalueCDA" type="text" id="limitvalueCDA">
+
+                                            </div><!-- /.row -->
+
+                                            <br />
+                                            <div class="row" style="display:none" id="MsgToUpload">
+                                                <div class="col-sm-12">
+                                                    <p style="color:red;font-size:20px;">Please Upload Photo</p>
+                                                </div>
+                                            </div>
+                                            <br />
+
+                                            <div class="row" id="divUpload" style="display:none">
+
+                                                <div id="SelectPhotoContainer" class="col-sm-2 row-fluid wider">
+
+                                                    <label class="fileContainer form-control" id="filecontainers" style="width:auto">
+                                                        <span id="lblFileName" style="width:auto">Select Photo</span>
+                                                        <input accept=".jpeg,.jpg,.jif,.jfif,.jp2,.jpx,.j2k, .j2c,.fpx,.pcd,.png,.txt" class="" onchange="SetlblFileName(this)" type="file" name="JACfileToUpload" id="JACfileToUpload" />
+
+                                                    </label>
+                                                    <br />
+                                                </div>
+
+                                                <div class="col-sm-6">
+
+                                                    <button type="button" id="btnUpload" name="btnUploadFile" disabled="disabled" class="btnUpload btn theme btn-sm waves-effect waves-light" onclick="uploadFile('AppealUpload')" value="Upload">
+                                                        <span class="glyphicon glyphicon-upload"></span> Upload
+                                                    </button>
+
+                                                    <i hidden="hidden" id="processingReport" class="" style="font-size:24px"></i>
+                                                    <label id="reqResponse" style="color:red" hidden="hidden"></label>
+                                                    <img id="rippleUpload" hidden="hidden" src="~/Content/img/ripple.gif" alt="Smiley face" height="42" width="42">
+
+
+
+                                                </div>
+
+                                            </div>
+
+                                            <br />
+                                            <br />
+
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                </div>
+                                                <div class="col-sm-12" style="margin-top: -55px;">
+                                                    <hr />
+                                                    <table class="display table-hover" id="tblDocList" style="display:none">
+                                                        <thead style="background-color: #4681e2;">
+                                                            <tr>
+                                                                <th style="color: white">Date</th>
+                                                                <th style="color: white">Document Name</th>
+
+                                                                <th style="color: white">Action</th>
+                                                                <th style="color: white"></th>
+                                                            </tr>
+                                                        </thead>
+
+                                                        <tbody></tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="col-sm-2">
+                                                </div>
+                                            </div>
+                                            <br />
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <div class="row">
+                                    <div class="col-sm-8">
+                                    </div><!-- ./col- -->
+                                    <div class="col-sm-1">
+                                        <button type="button" class="btn theme btn-block waves-effect waves-light mt10" onclick="showDashboard();">Back</button>
+                                    </div><!-- ./col- -->
+                                    <div class="col-sm-1" id="btnSub" style="display:none">
+
+                                        <button type="submit" onclick="return validateForm()" style="width:auto" class="btn theme btn-block waves-effect waves-light mt10" id="sinToReg">Submit</button>
+
+                                    </div><!-- ./col- -->
+                                </div>
+
+                            </div>
+                        }
+
+                    </div><!-- /.tab-content -->
+                </div><!-- /.tabs-wrapper -->
+            </div>
+
+        </div><!-- /.page-content -->
+
+
+    </div><!-- /.container-fluid -->
+    <!-- =========================================================== -->
+    <!-- End page content  -->
+    <!-- Default Modal -->
+    <div>
+
+        <div id="defaultModal" class="modal" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="btn-close modal-close" data-dismiss="modal" aria-label="Close" style="display:none"></button>
+
+                    </div><!-- /.modal-header -->
+                    <div class="modal-body">
+                        <div class="clearfix">
+                            <div class="col-sm-12">
+                                <form id="wizard2" action="#" class="paper mt20">
+
+                                    <fieldset>
+
+
+                                        <!-- /.col- -->
+                                        <div class="row">
+                                            <div class="col-sm-5">
+
+                                                <input type="hidden" id="hiddenTEXT" />
+                                                <div class="input-highlight"></div>
+
+
+                                            </div><!-- ./col- -->
+                                        </div>
+                                    </fieldset>
+
+
+
+                                    <!-- Mygate modal -->
+                                    <div id="MyGateModal" class="modal" tabindex="-1" role="dialog">
+                                        <div class="modal-dialog" role="document">
+                                            <div class="modal-content" style="width:720px;height:550px">
+                                                <div class="modal-header">
+                                                    <button type="button" class="btn-close modal-close" data-dismiss="modal" aria-label="Close"></button>
+                                                    <h1 class="modal-title"></h1>
+                                                </div><!-- /.modal-header -->
+                                                <div class="modal-body">
+                                                    <iframe name="view" src="" width="670" height="420" frameBorder="0"></iframe>
+                                                </div><!-- /.modal-body -->
+                                                <div class="modal-footer">
+                                                    <button class="btn-flat waves-effect waves-theme" data-dismiss="modal">Close</button>
+                                                </div><!-- /.modal-footer -->
+                                            </div><!-- /.modal-content -->
+                                        </div><!-- /.modal-dialog -->
+                                    </div><!-- /.modal -->
+                                </form>
+                                <!-- END WIZARD  2-->
+                            </div><!-- /.col- -->
+                        </div><!-- /.page-content -->
+
+
+
+
+                    </div><!-- /.modal-body -->
+                    <div class="modal-footer">
+                    </div><!-- /.modal-footer -->
+                </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+        </div>
+    </div>
+    <!-- /.modal -->
+    <!-- =========================================================== -->
+
+
+
+    <div id="AlertModal" class="modal fade modal-lg">
+        <div class="modal-dialog" style="width:80%">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true" style="display:none">&times;</button>
+                    <h4 class="modal-title">Alert</h4>
+                </div>
+                <div class="modal-body">
+                    <div>
+                        &ensp;
+                        &ensp;
+                        &ensp;
+                        &ensp;
+                        &ensp;
+                        &ensp;
+                        &ensp;
+                        &ensp;
+                    </div>
+                    <div id="divAlertContent" class="text-center" style="color:blue">
+                        <h2 id="lblAlertMessage"></h2>
+                    </div>
+                    &ensp;
+                    &ensp;
+                    &ensp;
+
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-flat waves-effect waves-theme" data-dismiss="modal">OK</button>
+                    </div><!-- /.modal-footer -->
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div id="LimitModal" class="modal fade modal-lg" data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog" style="width:80%">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title">Reading</h4>
+                </div>
+                <div class="modal-body">
+                    <div>
+                        &ensp;
+                        &ensp;
+                        &ensp;
+                        &ensp;
+                        &ensp;
+                        &ensp;
+                        &ensp;
+                        &ensp;
+                    </div>
+                    <div id="divReadingContent" class="text-center" style="color:blue">
+                        <h4 id="lblReadingMessage"></h4>
+                    </div>
+                </div>
+
+
+                <div class="modal-footer">
+                    <button type="submit" name="Re_Enter" value="Re_Enter" class="btn btn-flat theme waves-effect waves-theme" data-dismiss="modal" id="Re_Enter">Re-Enter</button>
+                    <button type="button" class="btn-flat waves-effect waves-theme" id="closeModal" data-dismiss="modal">Confirm</button>
+                </div><!-- /.modal-footer -->
+            </div>
+        </div>
+    </div>
+
+
+    <input type="hidden" id="g-recaptcha-response-foot" name="g-recaptcha-response-foot" class="g-recaptcha-response" />
+
+
+</section>
+
+
+
+<script type="text/javascript">
+    HoldOn.open({
+        message: 'Loading..Please Wait',
+        textColor: "white"
+    });
+
+    $(document).ready(function () {
+
+        $("#ticketsTable").fancyTable({
+            sortColumn: 0,
+            sortable: true,
+            pagination: true, // default: false
+            paginationClass: "btn btn-primary",
+            paginationClassActive: "activeTBC",
+            searchable: true,
+            globalSearch: true
+        });
+
+
+        HoldOn.close();
+    });
+
+
+
+</script>
+
+<script type="text/javascript">
+    $("#Re_Enter").click(function () {
+
+        $("#txtWaterMeterMeterReading").val('');
+        $("#txtWaterMeterMeterReading").focus();
+        $("#LimitModal").hide();
+
+    });
+
+    //$('#LimitModal').modal({ backdrop: 'static', keyboard: false })
+</script>
+
+
+<script type="text/javascript">
+    function SetlblFileName() {
+        document.getElementById("lblFileName").innerText = fileName;
+
+
+    }
+
+    function SetlblFileName(control) {
+
+
+        var fileName = document.getElementById('JACfileToUpload');
+        if (fileName.files[0].size > 4194304) {
+
+            swal("info", "File is too big", "info");
+
+            fileName.value = "";
+            document.getElementById("lblFileName").innerText = "Select Photo";
+            document.getElementById("filecontainers").className = "fileContainer form-control";
+        }
+        else {
+            fileName = document.getElementById('JACfileToUpload').files[0].name;
+
+            if (fileName.length > 10) {
+                fileName = fileName.substring(0, 12) + "...";
+            }
+            var result = fileName;
+
+            document.getElementById("lblFileName").innerText = result;
+
+            document.getElementById("filecontainers").className = "fileContainer";
+            document.getElementById("btnUpload").disabled = false;
+
+            if (fileName == "" || fileName == undefined) {
+                document.getElementById("lblFileName").innerText = "Select Photo";
+                document.getElementById("filecontainers").className = "fileContainer form-control";
+            }
+            else {
+                document.getElementById("reqResponse").innerText = "";
+            }
+            var fileName2 = document.getElementById('JACfileToUpload').files[0].name;
+
+
+        };
+
+
+
+
+
+
+    }
+    function validateForm() {
+        var MeterReading = document.getElementById("txtWaterMeterMeterReading").value;
+        var DateTime = document.getElementById("txtWaterDateOfMeterReading").value;
+
+        if (MeterReading == null || MeterReading == "") {
+            document.getElementById("txtWaterMeterMeterReading").style.borderColor = "#D9585C";
+            MeterReading.focus();
+        }
+        else {
+            document.getElementById("txtWaterMeterMeterReading").style.borderColor = "#00FF7F";
+        }
+
+
+        if (DateTime == null || DateTime == "") {
+            document.getElementById("txtWaterDateOfMeterReading").style.borderColor = "#D9585C";
+            DateTime.focus();
+        }
+        else {
+            document.getElementById("txtWaterDateOfMeterReading").style.borderColor = "#00FF7F";
+        }
+    }
+</script>
+
+
+
+<script type="text/javascript">
+
+    function uploadFile(JACUpload) {
+        var isAppeal = false;
+        var isObjection = false;
+        try {
+
+            $("#rippleUploadCaseDetails").show();
+            $("#rippleUpload").show();
+        } catch (cat) { }
+        fd = new FormData();
+        var xhr = new XMLHttpRequest();
+        var fileDescriptionComment = "";
+        var fileType = "";
+
+        fd.append("JACfileToUpload", document.getElementById('JACfileToUpload').files[0]);
+
+        xhr.upload.addEventListener("progress", uploadProgress, false);
+        xhr.addEventListener("load", uploadComplete, false);
+        xhr.addEventListener("error", uploadFailed, false);
+        xhr.addEventListener("abort", uploadCanceled, false);
+        xhr.open("POST", "../Search/UploadFile");
+        //xhr.open("POST", "../Search/UploadDocument?fileName=" + document.getElementById('JACfileToUpload').innerHTML + "&isJAC=" + JACUpload + "&fileType=" + fileType + "&fileDescriptionComment=" + fileDescriptionComment)
+
+        xhr.send(fd);
+
+        document.getElementById("lblFileName").innerText = "Select Photo";
+        document.getElementById("filecontainers").className = "fileContainer form-control";
+    }
+
+    function uploadProgress(evt) {
+        if (evt.lengthComputable) {
+            var percentComplete = Math.round(evt.loaded * 100 / evt.total);
+        }
+        else {
+            document.getElementById('progressNumber').innerHTML = 'unable to compute';
+        }
+    }
+    function uploadComplete(evt) {
+        document.getElementById("tblDocList").style.display = "block";
+        document.getElementById("btnUpload").disabled = false;
+        document.getElementById("reqResponse").innerText = "";
+        /* This event is raised when the server send back a response */
+        var res = evt.target.response;
+        if (res != "\"Error\"")//unsuccessful
+        {
+
+            try {
+            } catch (cat) { }
+
+
+            $("input[value='Close']").prop('disabled', false);
+            try {
+
+                document.getElementById('JACfileToUpload').value = "";
+            } catch (exc) { }
+            try {
+
+                document.getElementById('fileToUpload').value = "";
+            } catch (cat) { }
+            {
+                var response = JSON.parse(res);
+                console.log(response);
+                var jR = JSON.parse(res);
+                debugger;
+                if (response.Success == true) {
+                    try {
+                        document.getElementById("successreqResponse").hidden = false;
+                        document.getElementById("successreqResponse").innerText = "upload Successful!";
+
+                        if (document.getElementById('txtWaterMeterMeterReading').value.length != 0) {
+                            $('#txtWaterDateOfMeterReading')
+                                .prop('readonly', true)
+                                .datepicker({
+                                    dateFormat: 'dd/mm/yy'
+                                });
+
+                            document.getElementById('txtWaterMeterMeterReading').readOnly = true;
+                            document.getElementById('txtWaterTimeOfMeterReading').readOnly = true;
+                        }
+                        else {
+                            $('#txtWaterDateOfMeterReading')
+                                .prop('readonly', false)
+                                .datepicker({
+                                    dateFormat: 'dd/mm/yy'
+                                });
+
+                            document.getElementById('txtWaterMeterMeterReading').readOnly = false;
+                            document.getElementById('txtWaterTimeOfMeterReading').readOnly = false;
+                        }
+
+                        document.getElementById("btnUpload").disabled = false;
+                        DisableEnableSelectFileCancel(false);
+
+
+
+                    } catch (cat) { }
+                    debugger;
+                    $("input[value='Close']").prop('disabled', false);
+                    {
+                        try {
+                            CloseModal2("DocumentModal");
+                            document.getElementById("successreqResponse").hidden = false;
+                            document.getElementById("successreqResponse").innerText = "upload Successful!";
+                            document.getElementById("btnUpload").disabled = false;
+                            DisableEnableSelectFileCancel(false);
+
+
+                        } catch (cat) { }
+
+                        $("input[value='Close']").prop('disabled', false);
+                        var row = $("<tr />")
+                        $("#tblDocList").append(row);
+
+                        var link = response.DocumentUrl;
+                        var viewLink = '@Url.Action("ViewDocument", "Search")?address=' + encodeURIComponent(response.DocumentUrl);
+                        var deleteLink = '@Url.Action("DeleteDocumentAsync","Search")?documentUrl=' + encodeURIComponent(response.DocumentUrl);
+
+                        var k = "<td>" + response.FileName + "</td>";
+                        row.append($(k));
+
+                        var docName = 'onclick ="DisplayConfirmDeleteModal(' + "'" + response.FileName + "'," + 'this' + ')"';
+
+                        var btnV = "<td> <a class='btn btn-success' href=" + viewLink + " target=\"_blank\" >  <span class='glyphicon glyphicon-camera'></span>" + 'View' + "</a></td>";
+
+                        row.append($(btnV));
+
+                        var DeleteButton = "<button type='button' class='btn btn-danger' " + deleteLink + "> <span class='glyphicon glyphicon-trash'></span>" + 'Delete' + "</button>";
+                        row.append($("<td>" + DeleteButton + "</td>"));
+
+                    }
+                }
+            }
+            Swal.fire({
+                position: 'top-center',
+                type: 'success',
+                title: 'Upload successful!',
+                showConfirmButton: false,
+                timer: 1800
+            })
+            document.getElementById('txtWaterMeterMeterReading').readOnly = true;
+            document.getElementById("divUpload").style.display = "none";
+
+            document.getElementById("btnSub").style.display = "inline";
+            //  $("#btnSub").show();
+
+            $("#rippleUpload").hide();
+        }//
+        else//show error message on modal
+        {
+            $("input[value='Close']").prop('disabled', false);
+            //$("input[name='JACfileToUpload']").prop('disabled', false);
+            ErrorUpload();
+        }
+
+    }
+
+    function DisplayConfirmDeleteModal(docName, control) {
+        DeleteDocumentConfirmed(docName, control);
+
+    }
+    function DeleteDocumentConfirmed(docName, control) {
+        //  alert("alert");
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            type: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.value) {
+
+                $.ajax({
+                    url: '/Search/DeleteDocument',
+                    data: JSON.stringify({ docName: docName }),
+                    method: 'post',
+                    dataType: 'json',
+                    contentType: 'application/json;charset=utf-8',
+                    success: function (result) {
+                        var delte = result;
+
+                        if (result != "Error")//if the result is not null, the returned value will be new closing date
+                        {
+                            $(control).parent().parent().remove();
+
+                            Swal.fire(
+                                'Deleted!',
+                                'Your file has been deleted.',
+
+                                'success'
+
+                            )
+
+                            document.getElementById("btnSub").style.display = "none";
+                            //  document.getElementById('txtWaterMeterMeterReading').readOnly=false;
+                            var table = document.getElementById("tblDocList");
+
+                            var tbodyRowCount = table.tBodies[0].rows.length; // 3
+
+                            if (tbodyRowCount == 0) {
+                                //document.getElementById("ChooseFile").style.display = "inline";
+
+                                document.getElementById("tblDocList").style.display = "none";
+                                document.getElementById("btnUpload").disabled = true;
+                                document.getElementById("divUpload").style.display = "inline";
+
+
+                                //    document.getElementById('txtWaterDateOfMeterReading').readOnly = false;
+                                $('#txtWaterDateOfMeterReading')
+                                    .prop('readonly', false)
+                                    .datepicker({
+                                        dateFormat: 'dd/mm/yy'
+                                    });
+                                document.getElementById('txtWaterMeterMeterReading').readOnly = false;
+                                document.getElementById('txtWaterTimeOfMeterReading').readOnly = false;
+
+
+                            }
+                            else if (tbodyRowCount > 0) {
+                                //  document.getElementById("ChooseFile").style.display = "none";
+
+                                document.getElementById("tblDocList").style.display = "inline";
+                                document.getElementById("btnUpload").disabled = true;
+                                document.getElementById("divUpload").style.display = "none";
+
+                                if (document.getElementById('txtWaterMeterMeterReading').value.length != 0) {
+                                    //document.getElementById('txtWaterDateOfMeterReading').readOnly = true;
+
+                                    $('#txtWaterDateOfMeterReading')
+                                        .prop('readonly', true)
+                                        .datepicker({
+                                            dateFormat: 'dd/mm/yy'
+                                        });
+                                    document.getElementById('txtWaterMeterMeterReading').readOnly = true;
+                                    document.getElementById('txtWaterTimeOfMeterReading').readOnly = true;
+                                }
+                                else {
+                                    $('#txtWaterDateOfMeterReading')
+                                        .prop('readonly', true)
+                                        .datepicker({
+                                            dateFormat: 'dd/mm/yy'
+                                        });
+                                    document.getElementById('txtWaterMeterMeterReading').readOnly = true;
+                                    document.getElementById('txtWaterTimeOfMeterReading').readOnly = true;
+                                }
+
+                            }
+                        }
+                        else {
+                            //ErrorMessage("Error occured, advert not deleted.")
+                        }
+                    },
+                    error: function (xhr, textStatus, error) {
+                        //
+                        // ErrorMessage("Error occured, advert not deleted.")
+                    },
+                })
+
+            } else {
+                document.getElementById("tblDocList").style.display = "block";
+            }
+
+
+        })
+
+
+
+    }
+    function ErrorUpload() {
+        //
+        $("input[value='Close']").prop('disabled', false);
+
+        try { $("#rippleUploadCaseDetails").hide(); } catch (cat) { }
+        try { $("#rippleUpload").hide(); } catch (cat) { }
+
+        try { document.getElementById("processing").className = ""; } catch (cat) { }
+        try { document.getElementById("reqResponse").hidden = false; } catch (cat) { }
+
+
+
+        try { $('#reqResponse').show(); $('#reqResponse').text("File upload failed!"); } catch (cat) { }
+
+
+        document.getElementById("reqResponse").innerText = "File upload failed!";
+        //hide the table
+        document.getElementById("tblDocList").style.display = "none";
+        document.getElementById("lblFileName").innerText = "Select Photo";
+        document.getElementById("filecontainers").className = "fileContainer form-control";
+    }
+    function uploadFailed(evt) {
+        ErrorUpload();
+        console.log(evt.responseText);
+    }
+
+    function uploadCanceled(evt) {
+        //
+        alert("The upload has been canceled by the user or the browser dropped the connection.");
+    }
+
+
+</script>
+
+<script type="text/javascript">
+
+    function showElectricity() {
+
+        $('#buttonIndicator1').hide();
+
+        $('#buttonIndicator3').hide();
+    }
+
+
+    function showWater(ReadingType, AcctountNo, PropertyAddress, PREVIOUS_READING, MeterNo, ConnectionNo, READ_DATE, DIAL_DIGITS) {
+        
+        grecaptcha.ready(function () {
+            grecaptcha.execute('6LdlqjooAAAAAKXwNJ71MgA32ZCYrv79NdmDeZQO', { action: 'ReadingDay' }).then(function (token) {
+                $('.g-recaptcha-response').val(token);
+
+                var token = $('.g-recaptcha-response').val();
+               
+                var textJson = JSON.stringify({ 'ReadingDay': READ_DATE, 'MeterNo': MeterNo });
+                var result = null;
+
+                $.ajax({
+                    type: "POST",
+                    url: "GetReading",
+                    data: { 'ReadingDay': READ_DATE, 'ConnectionNo': ConnectionNo, 'Token': token },
+
+
+                    success: function (response, textStatus, jqXHR) {
+
+                        var jsonData = response;
+                        console.log(jsonData);
+                        var NewDate = new Date(readday);
+                        var datestringNew = NewDate.getFullYear() + "-" + (NewDate.getMonth() + 1) + "-" + NewDate.getDate();
+                        var DDACNew = NewDate.getDate();
+                        Readday = (NewDate.getMonth());
+
+
+                        NewDate.setDate(NewDate.getDate() - 4);
+                        var d = new Date(NewDate);
+
+                        var datestring = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+                        var DDAC = d.getDate();
+                        var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+                        var CurrentMonthDAC = monthNames[Readday];
+                        var CurrentMonthDACNew = monthNames[NewDate.getMonth()];
+
+                        var DaysAllowed = DDAC + ' ' + CurrentMonthDACNew;
+                        var FinalReadDay = DDACNew + ' ' + CurrentMonthDAC;
+                        var DAC = DaysAllowed + ' - ' + FinalReadDay;
+
+
+                        //==============================
+
+
+                        var DateMin = new Date(NewDate);
+                        var DateMax = new Date(datestringNew);
+
+                        var yearMin = DateMin.getFullYear();
+                        var YearMin = parseInt(yearMin, 10);
+                        var monMin = DateMin.getMonth();
+                        var MonthMin = parseInt(monMin, 10);
+                        var dayMin = DateMin.getDate();
+                        var DayMin = parseInt(dayMin, 10);
+
+                        var yearMax = DateMax.getFullYear();
+                        var YearMax = parseInt(yearMax, 10);
+                        var monMax = DateMax.getMonth();
+                        var MonthMax = parseInt(monMax, 10);
+                        var dayMax = DateMax.getDate();
+                        var DayMax = parseInt(dayMax, 10);
+
+
+                        var todaysDate = new Date();
+
+                        if (Date.parse(todaysDate) == Date.parse(DateMax)) {
+                            $("#txtWaterDateOfMeterReading").datepicker({ minDate: new Date(YearMin, MonthMin, DayMin), maxDate: new Date(YearMax, MonthMax, DayMax), dateFormat: "dd/mm/yy" }).datepicker("setDate", new Date());
+
+                        }
+                        else if (Date.parse(todaysDate) < Date.parse(DateMax)) {
+                            var yearMax = todaysDate.getFullYear();
+                            var YearMax = parseInt(yearMax, 10);
+                            var monMax = todaysDate.getMonth();
+                            var MonthMax = parseInt(monMax, 10);
+                            var dayMax = todaysDate.getDate();
+                            var DayMax = parseInt(dayMax, 10);
+
+                            $("#txtWaterDateOfMeterReading").datepicker({ minDate: new Date(YearMin, MonthMin, DayMin), maxDate: new Date(YearMax, MonthMax, DayMax), dateFormat: "dd/mm/yy" }).datepicker("setDate", todaysDate);
+                        }
+                        else if (Date.parse(todaysDate) > Date.parse(DateMax)) {
+                            $("#txtWaterDateOfMeterReading").datepicker({ minDate: new Date(YearMin, MonthMin, DayMin), maxDate: new Date(YearMax, MonthMax, DayMax), dateFormat: "dd/mm/yy" }).datepicker("setDate", new Date());
+
+                        }
+
+                        $("#our_form").validate({
+                            rules: {
+                                txtWaterDateOfMeterReading: {
+                                    required: true,
+                                    //dateITA: true   Goodbye troubles!
+                                }
+                            }
+                        });
+
+
+                        var readday = READ_DATE;
+
+                        var NewDate = new Date(readday);
+                        var datestringNew = NewDate.getFullYear() + "-" + (NewDate.getMonth() + 1) + "-" + NewDate.getDate();
+                        var DDACNew = NewDate.getDate();
+                        Readday = (NewDate.getMonth());
+
+
+                        NewDate.setDate(NewDate.getDate() - 4);
+                        var d = new Date(NewDate);
+
+                        var datestring = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+                        var DDAC = d.getDate();
+                        var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+                        var CurrentMonthDAC = monthNames[Readday];
+                        var CurrentMonthDACNew = monthNames[NewDate.getMonth()];
+
+
+
+                        var today = new Date();
+
+                        var datestrings = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+
+                        today.setHours(0, 0, 0, 0);
+
+                        var datestringss = NewDate.getFullYear() + "-" + (NewDate.getMonth() + 1) + "-" + NewDate.getDate();
+
+
+                        var readD = new Date(READ_DATE);
+                        //var readD = formatDate(READ_DATE);
+                        var readDs = readD.getFullYear() + "-" + (readD.getMonth() + 1) + "-" + readD.getDate();
+
+                        var todays = new Date(today);
+                        var todayss = todays.getFullYear() + "-" + (todays.getMonth() + 1) + "-" + todays.getDate();
+
+                        var newCalD = new Date(d);
+                        var newCalDs = newCalD.getFullYear() + "-" + (newCalD.getMonth() + 1) + "-" + newCalD.getDate();
+                        if (readday == "undefined") {
+                            //$('#AlertModal').modal('show');
+
+                            //$('#divAlertContent').text("You not allowed to capture your reading , your read day is invalid");
+                            swal("error", "You not allowed to capture your reading , your read day is invalid", "error");
+                        }
+
+                        else {
+
+
+                            if (Date.parse(newCalDs) > Date.parse(todayss)) {
+                                // $('#AlertModal').modal('show');
+
+                                swal("info", "You not allowed to capture your reading at this period," + " Please refer to days allowed column", "info");
+
+                                //$('#divAlertContent').text("You not allowed to capture your reading at this period");
+                            }
+                            else if (Date.parse(todayss) > Date.parse(readDs)) {
+                                //$('#AlertModal').modal('show');
+                                //$('#divAlertContent').text("You not allowed to capture your reading at this period");
+                                swal("info", "You not allowed to capture your reading at this period," + " Please refer to days allowed column", "info");
+                            }
+
+                            else if (readday == "undefined") {
+
+                                //$('#AlertModal').modal('show');
+
+                                //$('#divAlertContent').text("You not allowed to capture your reading , your read day is invalid");
+                                swal("error", "You not allowed to capture your reading , your read day is invalid", "error");
+                            }
+                            else if (readday == "") {
+
+                                //$('#AlertModal').modal('show');
+
+                                //$('#divAlertContent').text("You not allowed to capture your reading , your read day is invalid");
+                                swal("error", "You not allowed to capture your reading , your read day is invalid", "error");
+                            }
+                            else if (jsonData == "no") {
+                                //$('#AlertModal').modal('show');
+                                //$('#divAlertContent').text("You have already captured your reading for this period");
+                                swal("info", "You have already captured your reading for this period", "info");
+                            }
+                            else if (jsonData == "yes") {
+                                console.log(readday)
+                                let current_datetime = new Date(readday);
+
+                                let newMonth = (current_datetime.getMonth() + 1);
+
+                                if (parseInt(newMonth) <= 9) {
+                                    newMonth = "0" + newMonth;
+                                }
+
+                                let newDay = (current_datetime.getDate());
+
+                                if (parseInt(newDay) <= 9) {
+                                    newDay = "0" + newDay;
+                                }
+
+                                formatted_date = newDay + "/" + newMonth + "/" + current_datetime.getFullYear()
+
+
+                                if (ReadingType == "Water") {
+                                    document.getElementById('txtWaterAccountNo').value = AcctountNo;
+                                    document.getElementById('txtWaterPropertyAddress').value = PropertyAddress;
+                                    document.getElementById('txtWaterReadingDay').value = formatted_date;
+                                    document.getElementById('txtWaterMeterNo').value = MeterNo;
+                                    document.getElementById('txtWaterMeterConnectionNo').value = ConnectionNo;
+                                    //document.getElementById('txtWaterCustomerName').value = CustomerName;
+
+                                    document.getElementById('ReadDayy').value = READ_DATE;
+
+                                    $('#buttonIndicator1').hide();
+                                    $('#buttonIndicator3').show();
+                                    document.getElementById("buttonIndicator3").className = "tab-pane fade in active";
+
+                                    $("#txtWaterMeterMeterReading").attr('maxlength', DIAL_DIGITS);
+
+                                    //alert(DIAL_DIGITS);
+                                }
+                                else {
+                                    document.getElementById('txtElectricityAccountNo').value = AcctountNo;
+                                    document.getElementById('txtElectricityPropertyAddress').value = PropertyAddress;
+                                    document.getElementById('txtElectricityReadingDay').value = formatted_date;
+                                    document.getElementById('txtElectricityMeterNo').value = MeterNo;
+                                    document.getElementById('txtElectricityMeterConnectionNo').value = ConnectionNo;
+
+                                    document.getElementById('ReadDayy').value = READ_DATE;
+
+                                    $('#buttonIndicator1').hide();
+                                    document.getElementById("buttonIndicator1").className = "tab-pane fade";
+                                    $('#buttonIndicator3').hide();
+                                    document.getElementById("buttonIndicator3").className = "tab-pane fade";
+
+                                    $("#txtWaterMeterMeterReading").attr('maxlength', DIAL_DIGITS);
+                                    // alert(DIAL_DIGITS);
+                                }
+                            }
+                        }
+
+                    }
+
+
+                });
+
+            });
+        });
+
+    }
+
+
+
+
+    function showDashboard() {
+
+        $('#buttonIndicator1').show();
+        document.getElementById("buttonIndicator1").className = "tab-pane fade in active";
+
+        $('#buttonIndicator3').hide();
+        document.getElementById("buttonIndicator3").className = "tab-pane fade";
+    }
+
+</script>
+
+<script>
+    $("#txtWaterMeterMeterReading").on("keypress keyup blur", function (event) {
+        $(this).val($(this).val().replace(/[^\d].+/, ""));
+        if ((event.which < 48 || event.which > 57)) {
+            event.preventDefault();
+        }
+    });
+</script>
+
+<script type="text/javascript">
+
+    $("#txtWaterMeterMeterReading").on("focusout", function (event) {
+
+        var CONN_NO = document.getElementById("txtWaterMeterConnectionNo").value;
+        var METERNO = document.getElementById("txtWaterMeterNo").value;
+        var READING = document.getElementById("txtWaterMeterMeterReading").value;
+
+
+        grecaptcha.ready(function () {
+            grecaptcha.execute('6LdlqjooAAAAAKXwNJ71MgA32ZCYrv79NdmDeZQO', { action: 'CurrentDailyAvarageElec' }).then(function (token) {
+
+                $('.g-recaptcha-response').val(token);
+
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("CurrentDailyAvarageElec", "Water")",
+                    data: {
+                        'Department': '@ReadingTypeKeys.Water',
+                        'ConnectionNumber': CONN_NO,
+                        'MeterNumber': METERNO,
+                        'Reading': READING,
+                        'Token': token
+                    },                  
+                    success: function (response, textStatus, jqXHR) {
+
+                        var jsonData = JSON.parse(response);
+                        var Limit;
+                        var range;
+                        Limit = jsonData["GetResponse"].Limit;
+                        var limitvalueCDA = jsonData["GetResponse"].CurrentDailAvarage;
+                        var MReading = document.getElementById('txtWaterMeterMeterReading').value;
+                        document.getElementById("limitvalue").value = Limit;
+                        document.getElementById("limitvalueCDA").value = limitvalueCDA;
+
+                        if (Limit == '@LimitTypeKeys.WithinRange') {
+                            $('#LimitModal').modal('show');
+                            $('#LimitModal').modal({ backdrop: 'static', keyboard: false })
+
+                            $('#divReadingContent').text("Your Reading Is Within Range: " + MReading);
+                            $("#Re_Enter").show();
+
+                            range = 1;
+                            document.getElementById("MsgToUpload").style.display = "none";
+
+
+                        }
+                        else if ((Limit == '@LimitTypeKeys.Higher') || (Limit == '@LimitTypeKeys.Lower')) {
+                            $('#LimitModal').modal('show');
+                            $('#LimitModal').modal({ backdrop: 'static', keyboard: false })
+
+                            $('#divReadingContent').text("Your Reading Is Out Of Range: " + MReading + " please confirm if this is correct reading or re-enter again ");
+
+                            $("#Re_Enter").show();
+                            range = 0;
+
+                            document.getElementById("MsgToUpload").style.display = "inline";
+                        }
+                        else {
+                            var MReading = document.getElementById('txtWaterMeterMeterReading').value;
+                            if (MReading != '') {
+                                var msg = jsonData["GetResponse"].Error_MSG;
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: "",
+                                    text: msg,
+                                    type: 'error',
+                                    showCancelButton: false,
+                                }).then(function () {
+
+
+                                    var CONN_NO = document.getElementById("txtWaterMeterConnectionNo").value;
+                                    var METERNO = document.getElementById("txtWaterMeterNo").value;
+                                    var PropertyAddress = document.getElementById("txtWaterPropertyAddress").value;
+                                    $.ajax({
+                                        type: "POST",
+                                        url: "SaveError",
+                                        data: { 'CONN_NO': CONN_NO, 'MeterNo': METERNO, 'msg': msg, 'PropertyAddress': PropertyAddress },
+
+                                        success: function (response, textStatus, jqXHR) {
+                                            //do something
+                                        },
+                                        error: function (jqXHR, textStatus, errorThrown) {
+                                            //do something
+                                        }
+                                    });
+
+
+                                    window.location = "/Water/CaptureWater";
+                                });
+
+                            }
+                        }
+
+                        $.session.set('limit', range);
+
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+
+                    }
+                });
+
+
+            });
+        });
+
+
+
+
+
+    });
+
+
+</script>
+
+<script type="text/javascript">
+    $("#txtWaterMeterMeterReading,#txtWaterDateOfMeterReading").on("focusin focusout focus ready", function (event) {
+        debugger
+        var MeterReading = document.getElementById("txtWaterMeterMeterReading").value.trim();
+        var DateTime = document.getElementById("txtWaterDateOfMeterReading").value.trim();
+
+        //Get
+        var MeterReading = $('#txtWaterMeterMeterReading').val();
+        //Get
+        var DateTime = $('#txtWaterDateOfMeterReading').val();
+
+        var rag = sessionStorage.getItem("limit");
+
+
+        if ((MeterReading == "") && (DateTime == "") && (rag == 0)) {
+            //document.getElementById("btnSub").style.display = "none";
+            $("#btnSub").hide();
+
+        } else if ((MeterReading != "") && (DateTime != "") && (rag == 1)) {
+            //document.getElementById("btnSub").style.display = "inline";
+            $("#btnSub").hide();
+
+        }
+
+
+        if (MeterReading == "") {
+            $("#btnSub").hide();
+
+        }
+
+        if (DateTime == "") {
+            $("#btnSub").hide();
+
+        }
+
+        var table = document.getElementById("tblDocList");
+
+        var tbodyRowCount = table.tBodies[0].rows.length; // 3
+
+        if (tbodyRowCount == 0) {
+            document.getElementById("tblDocList").style.display = "none";
+            document.getElementById("btnUpload").disabled = true;
+            document.getElementById("divUpload").style.display = "inline";
+
+
+            //document.getElementById('txtWaterDateOfMeterReading').readOnly = false;
+            $('#txtWaterDateOfMeterReading').attr('readonly', false)
+                .datepicker();
+            document.getElementById('txtWaterMeterMeterReading').readOnly = false;
+            document.getElementById('txtWaterTimeOfMeterReading').readOnly = false;
+
+        }
+        else if (tbodyRowCount >= 1) {
+            document.getElementById("tblDocList").style.display = "inline";
+            document.getElementById("btnUpload").disabled = true;
+            document.getElementById("divUpload").style.display = "none";
+
+            //document.getElementById('txtWaterDateOfMeterReading').readOnly = true;
+            $('#txtWaterDateOfMeterReading').attr('readonly', true)
+                .datepicker();
+            document.getElementById('txtWaterMeterMeterReading').readOnly = true;
+            document.getElementById('txtWaterTimeOfMeterReading').readOnly = true;
+        }
+
+        var MReading = document.getElementById('txtWaterMeterMeterReading').value;
+        if (MReading != "") {
+            document.getElementById("divUpload").style.display = "inline";
+        }
+        else {
+            document.getElementById("divUpload").style.display = "none";
+        }
+
+    });
+
+    $("#closeModal").click(function (event) {
+        debugger
+        //var MeterReading = document.getElementById("txtWaterMeterMeterReading").value.trim();
+        //var DateTime = document.getElementById("txtWaterDateOfMeterReading").value.trim();
+
+        //Get
+        var MeterReading = $('#txtWaterMeterMeterReading').val();
+        //Get
+        var DateTime = $('#txtWaterDateOfMeterReading').val();
+
+        var rag = sessionStorage.getItem("limit");
+
+        if ((MeterReading == "") && (DateTime == "") && (rag == 0)) {
+
+            $("#btnSub").hide();
+
+        } else if ((MeterReading != "") && (DateTime != "") && (rag == 1)) {
+            $("#btnSub").show();
+
+        }
+
+        if (MeterReading == "") {
+            $("#btnSub").hide();
+
+        }
+
+        if (DateTime == "") {
+            $("#btnSub").hide();
+
+        }
+
+        $("#LimitModal").hide();
+
+
+
+
+    });
+
+
+    $("#txtWaterDateOfMeterReading").on("change", function (event) {
+        debugger
+        var MeterReading = document.getElementById("txtWaterMeterMeterReading").value.trim();
+        var DateTime = document.getElementById("txtWaterDateOfMeterReading").value.trim();
+
+        var rag = sessionStorage.getItem("limit");
+
+        if ((MeterReading == "") && (DateTime == "") && (rag == 0)) {
+            $("#btnSub").hide();
+
+        } else if ((MeterReading != "") && (DateTime != "") && (rag == 1)) {
+            $("#btnSub").show();
+        }
+
+        if (MeterReading == "") {
+            $("#btnSub").hide();
+        }
+
+        if (DateTime == "") {
+            $("#btnSub").hide();
+        }
+
+    });
+</script>
+
+
+<script type="text/javascript">
+    $("#txtWaterTimeOfMeterReading").on("focusout click", function (event) {
+
+        $('#txtWaterTimeOfMeterReading').val;
+
+        var date = document.getElementById("txtWaterTimeOfMeterReading").value;
+        var time = document.getElementById("txtWaterTimeOfMeterReading").value.substring(0, 5);
+
+        var today = new Date();
+        var currenttime = today.getHours() + ":" + today.getMinutes();// + ":" + today.getSeconds();
+        var currentDate = today.getDate() + '/' + (today.getMonth() + 1) + '/' + today.getFullYear();
+
+        if (date == currentDate) {
+            if (time < currenttime) {
+                txtElectricityTimeOfMeterReading.style.borderColor = "";
+            }
+
+            else {
+                txtElectricityTimeOfMeterReading.style.borderColor = red;
+            }
+        }
+        else {
+
+        }
+
+        var d = Date.now();
+        d = new Date(d);
+        d = ((d.getHours() > 12 ? d.getHours() - 12 : d.getHours()) + ':' + d.getMinutes() + ' ' + (d.getHours() >= 12 ? "PM" : "AM")).trim();
+
+        var PM = d.match('PM') ? true : false
+
+        d = d.split(':')
+        var min = d[1]
+
+        var hours;
+        if (PM) {
+            hours = 12 + parseInt(d[0], 10)
+        } else {
+            hours = d[0]
+        }
+
+
+        var times = document.getElementById("txtWaterTimeOfMeterReading").value.trim();
+
+        if (Date.parse(date) == Date.parse(currentDate)) {
+
+
+            var now = new Date();
+
+            var nowTime = new Date((now.getMonth() + 1) + "/" + now.getDate() + "/" + now.getFullYear() + " " + parseInt(hours) + ":" + parseInt(min));
+
+            var PM = times.match('PM') ? true : false
+
+            times = times.split(':')
+            var minutes = times[1]
+
+            var hour;
+
+            if (PM) {
+                hour = 12 + parseInt(times[0], 10)
+            } else {
+                hour = times[0]
+            }
+
+
+            var userTime = new Date((now.getMonth() + 1) + "/" + now.getDate() + "/" + now.getFullYear() + " " + parseInt(hour) + ":" + parseInt(minutes));
+
+
+            var s = Date.now();
+            s = new Date(s);
+            s = ((s.getHours() > 12 ? s.getHours() - 12 : s.getHours()) + ':' + s.getMinutes() + ' ' + (s.getHours() >= 12 ? "PM" : "AM")).trim();
+
+            if (nowTime.getTime() < userTime.getTime()) {
+
+                document.getElementById("txtWaterTimeOfMeterReading").value = s;
+                alert("invalid time");
+            } else if (nowTime.getTime() == userTime.getTime()) {
+                document.getElementById("txtWaterTimeOfMeterReading").value
+            } else if (nowTime.getTime() > userTime.getTime()) {
+                document.getElementById("txtWaterTimeOfMeterReading").value
+            }
+        }
+
+    });
+</script>
+
+<script type="text/javascript">
+
+    //L.M.20220816- Formats date to Javascript Date
+    function formatDate(d) {
+        try {
+            const [dateValues, timeValues, period] = d.split(' ');
+
+            const [year, month, day] = dateValues.split('-');
+            const [hours, minutes, seconds] = timeValues.split(':');
+
+            const date = new Date(+year, month - 1, +day, +hours, +minutes, +seconds);
+
+            return date;
+        } catch (e) {
+            console.log(e);
+        }
+    }
+
+</script>
+
+
+
+
+@section scripts{
+    <script type="text/javascript">
+        @Html.Raw(ViewBag.SweetAlertShowMessage)
+    </script>
+}
+
+
+
+
+

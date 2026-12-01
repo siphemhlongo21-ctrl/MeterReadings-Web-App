@@ -1,0 +1,806 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Inbox</title>
+	<meta name="description" content="">
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+	<!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
+	<link class="rtl_switch_css" href="dist/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+	<link href="dist/css/mdicons.min.css" rel="stylesheet" type="text/css">
+	<link class="rtl_switch_css" href="dist/css/app.min.css" rel="stylesheet" type="text/css">
+	<link href="dist/css/theme.min.css" rel="stylesheet" type="text/css">
+	<link href="dist/css/skins/light-skin.css" rel="stylesheet" type="text/css">
+	<link href="dist/css/skins/dark-skin.css" rel="stylesheet" type="text/css">
+	<!-- page css -->
+	<link class="rtl_switch_page_css" href="dist/css/pages/inbox.css" rel="stylesheet" type="text/css">	
+</head>
+<body class="theme-mda light-skin ev-page">
+<div class="preloader-bg"></div>
+<div class="preloader-overlay"></div>
+<div class="main-wrapper side-menu">
+<!-- HEADER-MENU -->	
+	<header class="header-bar toggler-hide theme">	
+		<div class="toolbar">
+			<div class="pull-right search-wrapper">
+				<form class="header-bar-search input-field pull-left hidden-xs mr30">
+					<input class="search" type="text" placeholder="Search...">
+				</form>
+				<a href="ajax/notifications.html" class="aside-panel-trigger icon action mdi mdi-bell"><span class="badge red">2</span></a>
+				<a href="ajax/contacts-panel.html" class="aside-panel-trigger icon action mdi mdi-account-multiple"></a>
+				<a href="ajax/menu-settings.html" class="aside-panel-trigger icon action mdi mdi-settings"></a>
+				<i class="icon action mdi toolbar-search visible-xs-inline-block"></i>
+				<form class="search-form">					
+					<div class="input-field input-group">
+						<span class="input-group-btn no-border">
+							<i class="icon action mdi toolbar-back"></i>
+						</span>
+						<input type="search" class="input no-border" placeholder="Search...">
+					</div>
+				</form>						
+				<div class="icon menu-toggler-hide pos-right">
+					<i class="icon action toggler-hide-icon"></i>
+				</div>				
+				<div class="dropdown hb-user-dropdown pull-right">
+					<img class="circle hb-profile" data-toggle="dropdown" src="demo/images/faces/face-23.jpg" alt="">
+					<ul class="dropdown-menu top-right">
+						<li><a href="inbox.html">Inbox</a></li>
+						<li><a href="#:;">Profile</a></li>
+					    <li><a href="#:;">Settings</a></li>
+					    <li><a href="#:;">Help</a></li>
+					    <li class="divider"></li>
+					    <li><a href="#:;">Logout</a></li>
+				    </ul>
+				</div><!-- /.dropdown -->
+			</div><!-- /.pull-right -->
+			<div class="title brand-name">MDA</div>
+		</div><!-- /.toolbar -->
+	</header>
+<!-- MAIN MENU -->
+	<nav class="main-menu menu-vertical-js menu-light toggler-hide">
+		<div class="top-bar">
+			<div class="menu-toggler-small"><i class="toggler-small-icon"></i></div>
+		</div>
+		<!-- Wrapper to attach the scrollbar to -->
+		<div id="mmScroll" class="scroller">
+			<div class="sidemenu-header" >
+				<img src="demo/images/demo-13.jpg" alt="" class="img-responsive">    
+			</div><!-- /.side-menu-header -->						
+			<!-- Menu items -->
+			<ul id="mainMenu" class="menubar treeview ">
+				<li class="user-menu">
+					<a class="sidemenu-username media" href="#">
+						<div class="media-left">
+							<img class="avatar circle" src="demo/images/faces/face-23.jpg" alt="">
+						</div>
+						<div class="media-body">
+							<h5>Melissa Milano</h5>
+							<span class="media-subhead">melissa@gmail.com</span>
+						</div>			            
+			        </a>
+		            <ul id="settings-dropdown" class="sidemenu-dropdown">
+		            	<li>
+							<a class="menu-dropdown" href="#">
+								<span class="text">Email</span>
+							</a>
+							<ul class="submenu lvl-1">
+								<li class="submenu-item">
+									<a href="inbox.html" class="submenu-target"><i class="icon mdi mdi-email"></i>Inbox</a>
+								</li>
+								<li class="submenu-item">
+									<a href="#:;" class="submenu-target"><i class="icon mdi mdi-star"></i>Starred</a>
+								</li>
+								<li class="submenu-item">
+									<a href="#:;" class="submenu-target"><i class="icon mdi mdi-send"></i>Sent</a>
+								</li>
+								<li class="submenu-item">
+									<a href="#:;" class="submenu-target"><i class="icon mdi mdi-email-open"></i>Drafts</a>
+								</li>							
+								<li class="submenu-item">
+									<a href="#:;" class="submenu-target"><i class="icon mdi mdi-alert-circle"></i>Spam</a>
+								</li>
+								<li class="submenu-item">
+									<a href="#:;" class="submenu-target"><i class="icon mdi mdi-delete"></i>Trash</a>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<a class="menu-dropdown" href="#">
+								<span class="text">Files</span>
+							</a>
+							<ul class="submenu lvl-1">
+								<li class="submenu-item">
+									<a href="filemanager.html" class="submenu-target"><i class="icon mdi mdi-content-copy"></i>Documents</a>
+								</li>
+								<li class="submenu-item">
+									<a href="filemanager.html" class="submenu-target"><i class="icon mdi mdi-download"></i>Downloads</a>
+								</li>
+								<li class="submenu-item">
+									<a href="filemanager.html" class="submenu-target"><i class="icon mdi mdi-image-filter"></i>Pictures</a>
+								</li>
+								<li class="submenu-item">
+									<a href="filemanager.html" class="submenu-target"><i class="icon mdi  mdi-music-note"></i>Music</a>
+								</li>							
+								<li class="submenu-item">
+									<a href="filemanager.html" class="submenu-target"><i class="icon mdi mdi-video"></i>Videos</a>
+								</li>
+							</ul>
+						</li>
+		                <li>
+		                    <a href="#:;">Profile</a>
+		                </li>
+		                <li>
+		                    <a href="#:;">Settings</a>
+		                </li>			                
+		                <li>
+		                    <a href="#:;">Help</a>
+		                </li>
+		                <li class="divider"></li>
+		                <li>
+		                    <a href="#:;">Logout</a>
+		                </li>
+		            </ul>
+		        </li>
+				<li class="menubar-item">
+					<a class="menu-dropdown" href="#">
+						<i class="icon mdi mdi-speedometer"></i>
+						<span class="text">Dashboards</span>
+					</a>
+					<ul class="submenu lvl-1">
+						<li class="submenu-item">
+							<a href="index.html" class="submenu-target">Sales</a>
+						</li>
+						<li class="submenu-item">
+							<a href="helpdesk.html" class="submenu-target">Helpdesk</a>
+						</li>
+					</ul>
+				</li>				
+				<li class="menubar-item">
+					<a class="menu-dropdown" href="#">
+						<i class="icon mdi mdi-google-pages"></i>
+						<span class="text">Pages</span>
+					</a>
+					<ul class="submenu lvl-1">
+						<li class="submenu-item">
+							<a href="tickets.html" class="submenu-target">Tickets</a>
+						</li>
+						<li class="submenu-item">
+							<a href="ticket-support.html" class="submenu-target">Ticket Support</a>
+						</li>
+						<li class="submenu-item">
+							<a href="invoicing.html" class="submenu-target">Create Invoice</a>
+						</li>
+						<li class="submenu-item">
+							<a href="calendar.html" class="submenu-target">Calendar</a>
+						</li>
+						<li class="submenu-item">
+							<a href="filemanager.html" class="submenu-target">File Manager</a>
+						</li>
+						<li class="submenu-item">
+							<a href="timeline.html" class="submenu-target">Timeline</a>
+						</li>						
+						<li class="submenu-item">
+							<a href="inbox.html" class="submenu-target">Inbox</a>
+						</li>
+						<li class="submenu-item">
+							<a href="gallery.html" class="submenu-target">Gallery</a>
+						</li>
+						<li class="submenu-item">
+							<a href="search-results.html" class="submenu-target">Search results</a>
+						</li>
+						<li class="submenu-item">
+							<a href="invoice.html" class="submenu-target">Invoice</a>
+						</li>
+						<li class="submenu-item">
+							<a href="login.html" class="submenu-target">Login</a>
+						</li>
+						<li class="submenu-item">
+							<a href="register.html" class="submenu-target">Register</a>
+						</li>
+						<li class="submenu-item">
+							<a href="lockscreen.html" class="submenu-target">Lockscreen</a>
+						</li>
+						<li class="submenu-item">
+							<a href="404.html" class="submenu-target">Error 404</a>
+						</li>						
+					</ul>
+				</li>
+				<li class="menubar-item">
+					<a class="menu-dropdown" href="#">
+						<i class="icon mdi mdi-language-css3"></i>
+						<span class="text">CSS</span>
+					</a>
+					<ul class="submenu lvl-1">
+						<li class="submenu-item">
+							<a href="layouts.html" class="submenu-target">Layouts</a>
+						</li>
+						<li class="submenu-item">
+							<a href="theming.html" class="submenu-target">Theming</a>
+						</li>
+						<li class="submenu-item">
+							<a href="typography.html" class="submenu-target">Typography</a>
+						</li>
+						<li class="submenu-item">
+							<a href="colors.html" class="submenu-target">Colors</a>
+						</li>
+						<li class="submenu-item">
+							<a href="grid.html" class="submenu-target">Grid</a>
+						</li>
+						<li class="submenu-item">
+							<a href="responsive-utilities.html" class="submenu-target">Responsive utilities</a>
+						</li>							
+						<li class="submenu-item">
+							<a href="shadow.html" class="submenu-target">Shadow</a>
+						</li>
+					</ul>
+				</li>
+				<li class="menubar-item">
+					<a class="menu-dropdown" href="#">
+						<i class="icon mdi mdi-language-javascript"></i>
+						<span class="text">Javascript</span>
+					</a>
+					<ul class="submenu lvl-1">
+						<li class="submenu-item">
+							<a href="sortable.html" class="submenu-target">Sortable</a>
+						</li>
+						<li class="submenu-item">
+							<a href="list-functions.html" class="submenu-target">List Functions</a>
+						</li>
+						<li class="submenu-item">
+							<a href="scrollbar.html" class="submenu-target">Scrollbar</a>
+						</li>
+						<li class="submenu-item">
+							<a href="smoothscroll.html" class="submenu-target">Smooth scroll</a>
+						</li>
+						<li class="submenu-item">
+							<a href="waves.html" class="submenu-target">Waves</a>
+						</li>
+						<li class="submenu-item">
+							<a href="animations.html" class="submenu-target">Animations</a>
+						</li>
+					</ul>
+				</li>
+				<li class="menubar-item">
+					<a class="menu-dropdown" href="#">
+						<i class="icon mdi mdi-language-html5"></i>
+						<span class="text">Components</span>
+					</a>
+					<ul class="submenu lvl-1">
+						<li class="submenu-item">
+							<a href="ui-elements.html" class="submenu-target">UI elements</a>
+						</li>
+						<li class="submenu-item">
+							<a href="toolbar.html" class="submenu-target">Toolbar</a>
+						</li>							
+						<li class="submenu-item">
+							<a href="lists.html" class="submenu-target">Lists</a>
+						</li>							
+						<li class="submenu-item">
+							<a href="cards.html" class="submenu-target">Cards</a>
+						</li>
+						<li class="submenu-item">
+							<a href="collapsible.html" class="submenu-target">Collapsible</a>
+						</li>
+						<li class="submenu-item">
+							<a href="tabs.html" class="submenu-target">Tabs</a>
+						</li>
+						<li class="submenu-item">
+							<a href="modal.html" class="submenu-target">Modal</a>
+						</li>
+						<li class="submenu-item">
+							<a href="media.html" class="submenu-target">Media</a>
+						</li>
+						<li class="submenu-item">
+							<a href="footer.html" class="submenu-target">Footer</a>
+						</li>
+						<li class="submenu-item">
+							<a href="icons.html" class="submenu-target">Icons</a>
+						</li>							
+						<li class="submenu-item">
+							<a href="notifications.html" class="submenu-target">Notifications</a>
+						</li>
+						<li class="submenu-item">
+							<a href="sweetalerts.html" class="submenu-target">Sweet Alerts</a>
+						</li>
+					</ul>
+				</li>
+				<li class="menubar-item">
+					<a class="menu-dropdown" href="#">
+						<i class="icon mdi mdi-menu"></i>
+						<span class="text">Menu Levels</span>
+					</a>
+					<ul class="submenu lvl-1">
+						<li class="submenu-item"><a href="#" class="submenu-target" >Menu level 1</a></li>
+						<li class="submenu-item"><a href="#" class="submenu-target" >Menu level 1</a></li>
+						<li class="submenu-item"><a href="#" class="menu-dropdown" >Menu level 1</a>
+							<ul class="submenu lvl-2">
+								<li class="submenu-item"><a href="#" class="menu-dropdown" >Level 2</a>
+									<ul class="submenu lvl-3">
+										<li class="submenu-item"><a href="#" class="submenu-target" >Level 3</a>
+										</li>
+										<li class="submenu-item"><a href="#" class="menu-dropdown" >Level 3</a>
+											<ul class="submenu lvl-4">
+												<li class="submenu-item"><a href="#" class="submenu-target" >Level 4</a>
+												</li>
+												<li class="submenu-item"><a href="#" class="menu-dropdown" >Level 4</a>
+													<ul class="submenu lvl-5">
+														<li class="submenu-item"><a href="#" class="menu-dropdown" >Level 5</a>
+														<ul class="submenu lvl-6">
+															<li class="submenu-item"><a href="#" class="submenu-target" >Level 6</a>
+															</li>
+															<li class="submenu-item"><a href="#" class="submenu-target" >Level 6</a></li>
+														</ul>
+														</li>
+														<li class="submenu-item"><a href="#" class="submenu-target" >Level 5</a></li>
+													</ul>
+												</li>
+											</ul>
+										</li>
+									</ul>
+								</li>
+								<li class="submenu-item"><a href="#" class="submenu-target" >Level 2</a></li>
+							</ul>
+						</li>				
+					</ul>
+				</li>										
+				<li class="menubar-item">
+					<a class="menu-dropdown" href="#">
+						<i class="icon mdi mdi-file-document"></i>
+						<span class="text">Forms</span>
+					</a>
+					<ul class="submenu lvl-1">
+						<li class="submenu-item">
+							<a href="form-elements.html" class="submenu-target">Form Elements</a>
+						</li>
+						<li class="submenu-item">
+							<a href="#" class="menu-dropdown">Form Layouts</a>
+							<ul class="submenu lvl-2">
+								<li class="submenu-item">
+									<a href="form-basic.html" class="submenu-target">Form basic</a>
+								</li>
+								<li class="submenu-item">
+									<a href="form-horizontal.html" class="submenu-target">Form horizontal</a>
+								</li>
+								<li class="submenu-item">
+									<a href="form-inline.html" class="submenu-target">Form inline</a>
+								</li>
+							</ul><!-- /.lvl-2 -->
+						</li>							
+						<li class="submenu-item">
+							<a href="form-validation.html" class="submenu-target">Form Validation</a>
+						</li>
+						<li class="submenu-item">
+							<a href="form-wizard.html" class="submenu-target">Form wizard</a>
+						</li>
+						<li class="submenu-item">
+							<a href="form-editor.html" class="submenu-target">Editor</a>
+						</li>							
+					</ul>
+				</li>
+				<li class="menubar-item">
+					<a class="menu-dropdown" href="#">
+						<i class="icon mdi mdi-table-large"></i>
+						<span class="text">Tables</span>
+					</a>
+					<ul class="submenu lvl-1">
+						<li class="submenu-item">
+							<a href="tables.html" class="submenu-target">Tables display</a>
+						</li>
+						<li class="submenu-item">
+							<a href="table-responsive.html" class="submenu-target">Table responsive</a>
+						</li>
+						<li class="submenu-item">
+							<a href="data-tables.html" class="submenu-target">Data tables</a>
+						</li>
+					</ul>
+				</li>
+				<li class="menubar-item">
+					<a class="menu-dropdown" href="#">
+						<i class="icon mdi mdi-chart-line"></i>
+						<span class="text">Charts</span>
+					</a>
+					<ul class="submenu lvl-1">
+						<li class="submenu-item">
+							<a href="charts-c3.html" class="submenu-target">C3 charts</a>
+						</li>
+						<li class="submenu-item">
+							<a href="charts-flot.html" class="submenu-target">Flot</a>
+						</li>
+						<li class="submenu-item">
+							<a href="charts-inline.html" class="submenu-target">Inline charts</a>
+						</li>
+						<li class="submenu-item">
+							<a href="gauges.html" class="submenu-target">Gauges</a>
+						</li>
+					</ul>
+				</li>
+				<li class="menubar-item">
+					<a class="menu-dropdown" href="#">
+						<i class="icon mdi mdi-earth"></i>
+						<span class="text">Maps</span>
+					</a>
+					<ul class="submenu lvl-1">
+						<li class="submenu-item">
+							<a href="google-maps.html" class="submenu-target">Google maps</a>
+						</li>
+						<li class="submenu-item">
+							<a href="vector-maps.html" class="submenu-target">Vector maps</a>
+						</li>
+					</ul>
+				</li>					
+			</ul><!-- /.menubar -->
+		</div><!-- /.scrollbar -->	
+	</nav><!-- /.main-menu -->
+	<div class="menu-toggler-hide pos-left"><i class="toggler-hide-icon"></i></div>
+	<section class="content-wrapper">
+	<!-- =========================================================== -->
+	<!-- Start page content  -->
+	<!-- =========================================================== -->
+		<div class="aside-panel"></div>		
+		<div class="container-fluid">
+			<div class="page-header">
+				<h1>Inbox</h1>
+				<ul class="breadcrumbs">
+					<li>melissa@gmail.com</li>
+					<li>Inbox</li>
+				</ul>
+			</div>
+			<div class="page-content email-wrapper paper">	
+				<!-- Inbox menu only visible on menu horizontal layout -->
+				<div class="col-aside col-left dark-bg email-menu pt40">
+					<div class="list-group no-border mt30">
+						<a href="inbox.html" class="list-group-item item-icon active"><i class="icon mdi mdi-email"></i>Inbox <span class="badge">12</span></a>
+						<a href="#:;" class="list-group-item item-icon"><i class="icon mdi mdi-star"></i>Starred</a>
+						<a href="#:;" class="list-group-item item-icon"><i class="icon mdi mdi-send"></i>Sent</a>
+						<a href="#:;" class="list-group-item item-icon"><i class="icon mdi mdi-email-open"></i>Drafts</a>							
+						<a href="#:;" class="list-group-item item-icon"><i class="icon mdi mdi-alert-circle"></i>Spam</a>
+						<a href="#:;" class="list-group-item item-icon"><i class="icon mdi mdi-delete"></i>Trash</a>
+					</div>
+					<div class="divider m14"></div>
+					<div class="account-storage-indicator">
+						<p>Storage <b>5</b>GB<span class="pull-right">42%</span></p>
+						<div class="progress">
+							<div class="progress-bar" style="width: 42%"></div>
+						</div>
+					</div>
+				</div><!-- /.email-menu -->
+				<div id="emailList" class="col-content col-right messages-wrapper p10">
+					<div class="toolbar mt10">					
+						<div class="checkbox checkbox-active-tools check-all">
+							<label for="chkAll" class="checkbox-filled mt10">
+								<input id="chkAll" class="filled" type="checkbox">
+								<i class="highlight"></i>
+								<span class="hidden-xs">Check all</span>
+							</label>
+						</div>
+						<div class="checkbox-active-tools">					
+							<i class="icon action mdi mdi-delete" data-toggle="tooltip" title="Delete selected messages" data-placement="bottom"></i>
+						</div>
+						<button class="btn theme waves-effect waves-light m0">Compose new</button>
+						<div class="pull-right">
+							<div class="float-left input-field hidden-xs mr40">
+								<i class="mdi mdi-magnify prefix"></i>
+								<input class="search" type="text" placeholder="Search...">
+								<div class="input-highlight"></div>
+							</div>							
+							<div class="search-wrapper pull-right">				
+								<i class="icon action mdi toolbar-search visible-xs-inline-block"></i>
+								<form class="search-form visible-xs-inline-block">
+									<div class="input-group paper">
+										<span class="input-group-btn no-border">
+											<i class="icon action mdi toolbar-back "></i>
+										</span>
+										<div class="input-field">
+											<input type="search" class="input search no-border" placeholder="Search...">
+										</div><!-- /.inpt-field -->
+										<span class="input-group-addon no-border">
+											<i class="icon mdi mdi-magnify"></i>
+										</span>
+									</div>
+								</form>
+								<i id="toggleCheckboxes" class="icon action mdi mdi-checkbox-marked-outline" data-toggle="tooltip" title="show checkbox" data-placement="bottom"></i>
+							</div>								
+						</div>
+					</div><!-- /.toolbar -->
+					<div class="divider mb20 mt10"></div>
+<!-- EMAILS -->
+					<div class="row">
+						<div class="col-sm-6">
+							<ul class="list list-group transparent no-border item-border">		
+							    <li class="list-group-item item-avatar msg-row unread">
+									<div class="msg-wrapper">
+										<span class="msg-ck">
+											<span class="checkbox">
+												<label for="ck1" class="checkbox-filled">
+										      		<input id="ck1" class="filled" type="checkbox">
+										      		<i class="highlight"></i>
+										      	</label>
+										    </span>
+										</span>
+										<img src="demo/images/faces/face-1.jpg" alt="" class="avatar circle">
+										<a href="#:;" class="msg-from">Aron Chandler</a>
+										<p class="pull-right">
+											<input id="star1" class="msg-star" type="checkbox">
+											<label for="star1"></label>
+											<span class="msg-time-stamp">4:31 PM</span>
+										</p>
+										<a href="#:;" class="msg-sub">
+											Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+										</a>							
+									</div>			
+							    </li><!-- /.msg-row -->					    
+							    <li class="list-group-item item-avatar msg-row">
+									<div class="msg-wrapper">
+										<span class="msg-ck">
+											<span class="checkbox">
+												<label class="checkbox-filled" for="ck2">
+											      	<input id="ck2" class="filled" type="checkbox">
+											      	<i class="highlight"></i>
+											    </label>
+										    </span>
+										</span>
+										<i class="avatar circle cyan cyan-text text-darken-4">S</i>
+										<a href="#:;" class="msg-from">Steve Saunders</a>
+										<p class="pull-right">
+											<input id="star2" class="msg-star" type="checkbox">
+											<label for="star2"></label>
+											<span class="msg-time-stamp">2:14 PM</span>
+										</p>
+										<a href="#:;" class="msg-sub">
+											Lorem ipsum is a pseudo-Latin text used in web design.
+										</a>							
+									</div>											
+							    </li><!-- /.msg-row -->
+							    <li class="list-group-item item-avatar msg-row">
+									<div class="msg-wrapper">
+										<span class="msg-ck">
+											<span class="checkbox">
+										      <label class="checkbox-filled" for="ck3">
+											      	<input id="ck3" class="filled" type="checkbox">
+											      	<i class="highlight"></i>
+											    </label>
+										    </span>
+										</span>
+										<i class="avatar circle blue-grey lighten-2 blue-grey-text text-darken-2">L</i>
+										<a href="#:;" class="msg-from">support@loremIpsum.com</a>
+										<p class="pull-right">
+											<input id="star3" class="msg-star" type="checkbox" checked>
+											<label for="star3"></label>
+											<span class="msg-time-stamp">11:25 AM</span>
+										</p>
+										<a href="#:;" class="msg-sub">
+											New version of Lorem ipsum.
+										</a>							
+									</div>			
+							    </li><!-- /.msg-row -->
+							    <li class="list-group-item item-avatar msg-row">
+									<div class="msg-wrapper">
+										<span class="msg-ck">
+											<span class="checkbox">
+												<label class="checkbox-filled" for="ck4">
+											      	<input id="ck4" class="filled" type="checkbox">
+											      	<i class="highlight"></i>
+											    </label>
+										    </span>
+										</span>
+										<img src="demo/images/faces/face-3.jpg" alt="" class="avatar circle">
+										<a href="#:;" class="msg-from">Ashley Nixon</a>
+										<p class="pull-right">
+											<input id="star4" class="msg-star" type="checkbox">
+											<label for="star4"></label>
+											<span class="msg-time-stamp">sept, 28</span>
+										</p>
+										<a href="#:;" class="msg-sub">
+											Latest Lorem Ipsum version is coming out.
+										</a>							
+									</div>			
+							    </li><!-- /.msg-row -->
+							    <li class="list-group-item item-avatar msg-row">
+									<div class="msg-wrapper">
+										<span class="msg-ck">
+											<span class="checkbox">
+										      	<label class="checkbox-filled" for="ck5">
+											      	<input id="ck5" class="filled" type="checkbox">
+											      	<i class="highlight"></i>
+											    </label>
+										    </span>
+										</span>
+										<i class="avatar circle blue accent-1 blue-text text-darken-4">P</i>
+										<a href="#:;" class="msg-from">support@Paypal.com</a>
+										<p class="pull-right">
+											<input id="star5" class="msg-star" type="checkbox" checked>
+											<label for="star5"></label>
+											<span class="msg-time-stamp">sept, 27</span>
+										</p>
+										<a href="#:;" class="msg-sub">
+											Account upgrade.
+										</a>							
+									</div>			
+							    </li><!-- /.msg-row -->	    
+							    <li class="list-group-item item-avatar msg-row unread">
+									<div class="msg-wrapper">
+										<span class="msg-ck">
+											<span class="checkbox">
+										      	<label class="checkbox-filled" for="ck6">
+											      	<input id="ck6" class="filled" type="checkbox">
+											      	<i class="highlight"></i>
+											    </label>
+										    </span>
+										</span>
+										<i class="avatar circle pink accent-2 pink-text text-darken-4">C</i>
+										<a href="#:;" class="msg-from">Claudia Henderson</a>
+										<p class="pull-right">
+											<input id="star6" class="msg-star" type="checkbox">
+											<label for="star6"></label>
+											<span class="msg-time-stamp">sept, 27</span>
+										</p>
+										<a href="#:;" class="msg-sub">
+											Lorem ipsum is a pseudo-Latin text used in web design.
+										</a>							
+									</div>			
+							    </li><!-- /.msg-row -->
+							    <li class="list-group-item item-avatar msg-row unread">
+									<div class="msg-wrapper">
+										<span class="msg-ck">
+											<span class="checkbox">
+										      	<label class="checkbox-filled" for="ck7">
+											      	<input id="ck7" class="filled" type="checkbox">
+											      	<i class="highlight"></i>
+											    </label>
+										    </span>
+										</span>
+										<img src="demo/images/faces/face-12.jpg" alt="" class="avatar circle">
+										<a href="#:;" class="msg-from">John Campbell</a>
+										<p class="pull-right">
+											<input id="star7" class="msg-star" type="checkbox">
+											<label for="star7"></label>
+											<span class="msg-time-stamp">sept, 26</span>
+										</p>
+										<a href="#:;" class="msg-sub">
+											Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+										</a>							
+									</div>			
+							    </li><!-- /.msg-row -->	    
+							    <li class="list-group-item item-avatar msg-row">
+									<div class="msg-wrapper">
+										<span class="msg-ck">
+											<span class="checkbox">
+										      	<label class="checkbox-filled" for="ck8">
+											      	<input id="ck8" class="filled" type="checkbox">
+											      	<i class="highlight"></i>
+											    </label>
+										    </span>
+										</span>
+										<i class="avatar circle teal lighten-2 teal-text text-darken-2">L</i>
+										<a href="#:;" class="msg-from">info@loremIpsum.com</a>
+										<p class="pull-right">
+											<input id="star8" class="msg-star" type="checkbox">
+											<label for="star8"></label>
+											<span class="msg-time-stamp">sept, 26</span>
+										</p>
+										<a href="#:;" class="msg-sub">
+											New version of Lorem ipsum.
+										</a>							
+									</div>			
+							    </li><!-- /.msg-row -->
+							    <li class="list-group-item item-avatar msg-row">
+									<div class="msg-wrapper">
+										<span class="msg-ck">
+											<span class="checkbox">
+										      	<label class="checkbox-filled" for="ck9">
+											      	<input id="ck9" class="filled" type="checkbox">
+											      	<i class="highlight"></i>
+											    </label>
+										    </span>
+										</span>
+										<i class="avatar circle blue accent-1 blue-text text-darken-4">P</i>
+										<a href="#:;" class="msg-from">support@Paypal.com</a>
+										<p class="pull-right">
+											<input id="star9" class="msg-star" type="checkbox" checked>
+											<label for="star9"></label>
+											<span class="msg-time-stamp">sept, 26</span>
+										</p>
+										<a href="#:;" class="msg-sub">
+											Payment overview.
+										</a>							
+									</div>			
+							    </li><!-- /.msg-row -->
+							    <li class="list-group-item item-avatar msg-row">
+									<div class="msg-wrapper">
+										<span class="msg-ck">
+											<span class="checkbox">
+										      	<label class="checkbox-filled" for="ck10">
+											      	<input id="ck10" class="filled" type="checkbox">
+											      	<i class="highlight"></i>
+											    </label>
+										    </span>
+										</span>
+										<i class="avatar circle amber accent-1 amber-text text-darken-4">U</i>
+										<a href="#:;" class="msg-from">UIdesigns@mda.com</a>
+										<p class="pull-right">
+											<input id="star10" class="msg-star" type="checkbox">
+											<label for="star10"></label>
+											<span class="msg-time-stamp">sept, 25</span>
+										</p>
+										<a href="#:;" class="msg-sub">
+											New UI designs.
+										</a>							
+									</div>			
+							    </li><!-- /.msg-row -->	    
+							</ul><!-- /.list-group -->
+						</div><!-- /.col- -->
+<!-- =================================================================== -->
+<!-- Message window -->
+<!-- =================================================================== -->
+						<div class="col-sm-6 hidden-xs">
+							<div class="collapsible-body msg-content">
+								<div class="toolbar sub-text">
+									<div class="pull-right">
+										<i class="icon action mdi mdi-reply" data-toggle="tooltip" title="reply" data-placement="bottom"></i>
+										<i class="icon action mdi mdi-reply-all" data-toggle="tooltip" title="reply all" data-placement="bottom"></i>
+										<i class="icon action mdi mdi-forward" data-toggle="tooltip" title="forward" data-placement="bottom"></i>
+										<i class="icon action mdi mdi-printer" data-toggle="tooltip" title="print email" data-placement="bottom"></i>
+										<i class="icon action mdi mdi-delete" data-toggle="tooltip" title="delete" data-placement="bottom"></i>
+									</div>
+								</div>
+								<div class="list-group no-border transparent mb20">
+									<div class="list-group-item item-avatar">
+										<i class="avatar circle cyan cyan-text text-darken-4">S</i>			
+										<p class="text-title">Steve Saunders</p>
+										<p class="pull-right"><i>2:14 PM</i></p>
+									</div><!-- /.msg-row -->
+								</div>
+								<h3 class="mb20">Lorem ipsum is a pseudo-Latin text used in web design.</h3>								
+								<p class="text-body sub-text mb10">Hello user,<br/><br/>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Vel, culpa, porro, similique, cupiditate commodi delectus soluta sunt odio distinctio corrupti eum ipsam recusandae totam natus incidunt nulla obcaecati tempora ea.<br />Consectetur adipisicing elit. Vel, culpa, porro, similique, cupiditate commodi delectus soluta sunt odio distinctio corrupti eum ipsam recusandae totam natus incidunt nulla obcaecati tempora ea.<br /><br />Vel, culpa, porro, similique, cupiditate commodi delectus soluta sunt odio distinctio corrupti eum ipsam recusandae totam natus incidunt nulla obcaecati tempora ea. Cupiditate commodi delectus soluta sunt odio distinctio corrupti eum ipsam recusandae totam natus incidunt nulla obcaecati tempora ea.</p>
+								<p class="sub-text mt40">Kind regards,<br />Lorem ipsum team</p>
+								<hr>
+								<div class="msg-attachments">
+									<p class="sub-text">2 attachments | <a href="#:;">Download all</a></p>
+									<ul class="msg-attachments-list">
+										<li class="msg-attachment-item">
+											<i class="mdi mdi-file"></i>
+											<h6>Lorem.zip</h6>
+											<a href="#:;">Download</a>
+										</li>
+										<li class="msg-attachment-item">
+											<img src="demo/images/demo-5.jpg" alt="">
+											<h6>Roadmap.jpg</h6>
+											<a href="#:;">Download</a>
+										</li>
+									</ul>
+								</div><!-- /.msg-attachments -->			
+							</div><!-- /.collapsible-body -->
+						</div><!-- /.col- -->
+					</div><!-- /.row -->
+					<div class="toolbar mt10">
+						<div class="pull-right">					
+							<a href="#:;" class="mdi mdi-chevron-left icon action large waves-effect waves-theme"></a>
+							<a href="#:;" class="mdi mdi-chevron-right icon action large waves-effect waves-theme"></a>	
+						</div>
+						<div class="title small">1 - 20 of 482 showing</div>
+					</div><!-- /.toolbar -->
+				</div><!-- /.messages-wrapper -->
+			</div><!-- /.email-wrapper -->
+		</div><!-- /.container-fluid -->
+	<!-- =========================================================== -->
+	<!-- End page content  -->
+	<!-- =========================================================== -->
+		<footer class="page-footer toolbar">
+        	<p class="hidden-xs pull-left pl20 pr12">Follow us</p>
+			<a href="#!"><i class="icon action mdi mdi-twitter"></i></a>
+			<a href="#!"><i class="icon action mdi mdi-facebook"></i></a>
+			<a href="#!"><i class="icon action mdi mdi-linkedin"></i></a>
+        	<p class="pull-right pr20">© 2016 YourApp</p>
+		</footer>
+	</section> <!-- /.content-wrapper -->
+</div><!-- /.main-wrapper -->
+<script src="dist/js/jquery.min.js"></script>
+<script src="dist/js/bootstrap.min.js"></script>
+<script src="dist/js/bower.min.js"></script>
+<script src="dist/js/plugins/list/list.js"></script>
+<!-- app -->
+<!--<script src="dist/js/app.min.js"></script>-->
+<script src="dist/js/email.js"></script>
+</body>
+</html>

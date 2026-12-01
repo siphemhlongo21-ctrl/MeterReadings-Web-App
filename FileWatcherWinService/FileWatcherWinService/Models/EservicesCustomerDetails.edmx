@@ -1,0 +1,423 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="eServicesModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Accounts">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AccountNumber" Type="nvarchar" MaxLength="30" />
+          <Property Name="ReferenceNumber" Type="nvarchar" MaxLength="100" />
+          <Property Name="PropertyId" Type="int" />
+          <Property Name="RateNumber" Type="nvarchar" MaxLength="100" />
+          <Property Name="StatusId" Type="int" Nullable="false" />
+          <Property Name="AccountHolder" Type="nvarchar" MaxLength="100" />
+          <Property Name="IsRMSAccount" Type="bit" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="IsDeleted" Type="bit" Nullable="false" />
+          <Property Name="IsLocked" Type="bit" />
+          <Property Name="CreatedBySystemUserId" Type="int" />
+          <Property Name="CreatedDateTime" Type="datetime" />
+          <Property Name="ModifiedBySystemUserId" Type="int" />
+          <Property Name="ModifiedDateTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="LinkedAccounts">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AccountId" Type="int" Nullable="false" />
+          <Property Name="CustomerId" Type="int" Nullable="false" />
+          <Property Name="EmailAddress" Type="nvarchar" MaxLength="100" />
+          <Property Name="RecipientTypeId" Type="int" Nullable="false" />
+          <Property Name="StatusId" Type="int" Nullable="false" />
+          <Property Name="LinkedAccountTypeId" Type="int" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="IsDeleted" Type="bit" Nullable="false" />
+          <Property Name="IsLocked" Type="bit" />
+          <Property Name="CreatedBySystemUserId" Type="int" />
+          <Property Name="CreatedDateTime" Type="datetime" />
+          <Property Name="ModifiedBySystemUserId" Type="int" />
+          <Property Name="ModifiedDateTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="LinkedEmails">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LinkedAccountId" Type="int" Nullable="false" />
+          <Property Name="RecipientTypeId" Type="int" Nullable="false" />
+          <Property Name="EmailAddress" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="StatusId" Type="int" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="IsDeleted" Type="bit" Nullable="false" />
+          <Property Name="IsLocked" Type="bit" />
+          <Property Name="CreatedBySystemUserId" Type="int" />
+          <Property Name="CreatedDateTime" Type="datetime" />
+          <Property Name="ModifiedBySystemUserId" Type="int" />
+          <Property Name="ModifiedDateTime" Type="datetime" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'eServices.dbo.CustomerDetails' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="CustomerDetails">
+          <Key>
+            <PropertyRef Name="PhysicalAddressCode" />
+            <PropertyRef Name="PostalAddressCode" />
+            <PropertyRef Name="CustomerType" />
+            <PropertyRef Name="IdentificationType" />
+            <PropertyRef Name="Status" />
+            <PropertyRef Name="TitleType" />
+          </Key>
+          <Property Name="IdentificationNumber" Type="nvarchar" MaxLength="100" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="100" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Gender" Type="nvarchar" MaxLength="25" />
+          <Property Name="IsDeceased" Type="bit" />
+          <Property Name="EmailAddress" Type="nvarchar" MaxLength="100" />
+          <Property Name="WorkPhoneNumber" Type="nvarchar" MaxLength="100" />
+          <Property Name="HomePhoneNumber" Type="nvarchar" MaxLength="100" />
+          <Property Name="CellPhoneNumber" Type="nvarchar" MaxLength="100" />
+          <Property Name="PhysicalAddress1" Type="nvarchar" MaxLength="25" />
+          <Property Name="PhysicalAddress2" Type="nvarchar" MaxLength="100" />
+          <Property Name="PhysicalAddress3" Type="nvarchar" MaxLength="100" />
+          <Property Name="PhysicalAddress4" Type="nvarchar" MaxLength="100" />
+          <Property Name="PhysicalAddress5" Type="nvarchar" MaxLength="100" />
+          <Property Name="PhysicalAddressCode" Type="int" Nullable="false" />
+          <Property Name="PostalAddress1" Type="nvarchar" MaxLength="25" />
+          <Property Name="PostalAddress2" Type="nvarchar" MaxLength="100" />
+          <Property Name="PostalAddress3" Type="nvarchar" MaxLength="100" />
+          <Property Name="PostalAddress4" Type="nvarchar" MaxLength="100" />
+          <Property Name="PostalAddress5" Type="nvarchar" MaxLength="100" />
+          <Property Name="PostalAddressCode" Type="int" Nullable="false" />
+          <Property Name="CustomerType" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="IdentificationType" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="TitleType" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_dbo_LinkedAccounts_dbo_Accounts_AccountId">
+          <End Role="Accounts" Type="Self.Accounts" Multiplicity="1" />
+          <End Role="LinkedAccounts" Type="Self.LinkedAccounts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Accounts">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="LinkedAccounts">
+              <PropertyRef Name="AccountId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_LinkedEmails_dbo_LinkedAccounts_LinkedAccountId">
+          <End Role="LinkedAccounts" Type="Self.LinkedAccounts" Multiplicity="1" />
+          <End Role="LinkedEmails" Type="Self.LinkedEmails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LinkedAccounts">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="LinkedEmails">
+              <PropertyRef Name="LinkedAccountId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="eServicesModelStoreContainer">
+          <EntitySet Name="Accounts" EntityType="Self.Accounts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LinkedAccounts" EntityType="Self.LinkedAccounts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LinkedEmails" EntityType="Self.LinkedEmails" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerDetails" EntityType="Self.CustomerDetails" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [CustomerDetails].[IdentificationNumber] AS [IdentificationNumber], 
+    [CustomerDetails].[FirstName] AS [FirstName], 
+    [CustomerDetails].[LastName] AS [LastName], 
+    [CustomerDetails].[Gender] AS [Gender], 
+    [CustomerDetails].[IsDeceased] AS [IsDeceased], 
+    [CustomerDetails].[EmailAddress] AS [EmailAddress], 
+    [CustomerDetails].[WorkPhoneNumber] AS [WorkPhoneNumber], 
+    [CustomerDetails].[HomePhoneNumber] AS [HomePhoneNumber], 
+    [CustomerDetails].[CellPhoneNumber] AS [CellPhoneNumber], 
+    [CustomerDetails].[PhysicalAddress1] AS [PhysicalAddress1], 
+    [CustomerDetails].[PhysicalAddress2] AS [PhysicalAddress2], 
+    [CustomerDetails].[PhysicalAddress3] AS [PhysicalAddress3], 
+    [CustomerDetails].[PhysicalAddress4] AS [PhysicalAddress4], 
+    [CustomerDetails].[PhysicalAddress5] AS [PhysicalAddress5], 
+    [CustomerDetails].[PhysicalAddressCode] AS [PhysicalAddressCode], 
+    [CustomerDetails].[PostalAddress1] AS [PostalAddress1], 
+    [CustomerDetails].[PostalAddress2] AS [PostalAddress2], 
+    [CustomerDetails].[PostalAddress3] AS [PostalAddress3], 
+    [CustomerDetails].[PostalAddress4] AS [PostalAddress4], 
+    [CustomerDetails].[PostalAddress5] AS [PostalAddress5], 
+    [CustomerDetails].[PostalAddressCode] AS [PostalAddressCode], 
+    [CustomerDetails].[CustomerType] AS [CustomerType], 
+    [CustomerDetails].[IdentificationType] AS [IdentificationType], 
+    [CustomerDetails].[Status] AS [Status], 
+    [CustomerDetails].[TitleType] AS [TitleType]
+    FROM [dbo].[CustomerDetails] AS [CustomerDetails]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_dbo_LinkedAccounts_dbo_Accounts_AccountId" Association="Self.FK_dbo_LinkedAccounts_dbo_Accounts_AccountId">
+            <End Role="Accounts" EntitySet="Accounts" />
+            <End Role="LinkedAccounts" EntitySet="LinkedAccounts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_LinkedEmails_dbo_LinkedAccounts_LinkedAccountId" Association="Self.FK_dbo_LinkedEmails_dbo_LinkedAccounts_LinkedAccountId">
+            <End Role="LinkedAccounts" EntitySet="LinkedAccounts" />
+            <End Role="LinkedEmails" EntitySet="LinkedEmails" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="eServicesModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="CustomerDetail">
+          <Key>
+            <PropertyRef Name="PhysicalAddressCode" />
+            <PropertyRef Name="PostalAddressCode" />
+            <PropertyRef Name="CustomerType" />
+            <PropertyRef Name="IdentificationType" />
+            <PropertyRef Name="Status" />
+            <PropertyRef Name="TitleType" />
+          </Key>
+          <Property Name="IdentificationNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="FirstName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Gender" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="IsDeceased" Type="Boolean" />
+          <Property Name="EmailAddress" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="WorkPhoneNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="HomePhoneNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CellPhoneNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PhysicalAddress1" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="PhysicalAddress2" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PhysicalAddress3" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PhysicalAddress4" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PhysicalAddress5" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PhysicalAddressCode" Type="Int32" Nullable="false" />
+          <Property Name="PostalAddress1" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="PostalAddress2" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PostalAddress3" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PostalAddress4" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PostalAddress5" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PostalAddressCode" Type="Int32" Nullable="false" />
+          <Property Name="CustomerType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IdentificationType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Status" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TitleType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="eServicesEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CustomerDetails" EntityType="Self.CustomerDetail" />
+          <EntitySet Name="Accounts" EntityType="eServicesModel.Account" />
+          <EntitySet Name="LinkedAccounts" EntityType="eServicesModel.LinkedAccount" />
+          <EntitySet Name="LinkedEmails" EntityType="eServicesModel.LinkedEmail" />
+          <AssociationSet Name="FK_dbo_LinkedAccounts_dbo_Accounts_AccountId" Association="eServicesModel.FK_dbo_LinkedAccounts_dbo_Accounts_AccountId">
+            <End Role="Account" EntitySet="Accounts" />
+            <End Role="LinkedAccount" EntitySet="LinkedAccounts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_LinkedEmails_dbo_LinkedAccounts_LinkedAccountId" Association="eServicesModel.FK_dbo_LinkedEmails_dbo_LinkedAccounts_LinkedAccountId">
+            <End Role="LinkedAccount" EntitySet="LinkedAccounts" />
+            <End Role="LinkedEmail" EntitySet="LinkedEmails" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AccountNumber" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="ReferenceNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PropertyId" Type="Int32" />
+          <Property Name="RateNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="StatusId" Type="Int32" Nullable="false" />
+          <Property Name="AccountHolder" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IsRMSAccount" Type="Boolean" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <Property Name="IsLocked" Type="Boolean" />
+          <Property Name="CreatedBySystemUserId" Type="Int32" />
+          <Property Name="CreatedDateTime" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedBySystemUserId" Type="Int32" />
+          <Property Name="ModifiedDateTime" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="LinkedAccounts" Relationship="eServicesModel.FK_dbo_LinkedAccounts_dbo_Accounts_AccountId" FromRole="Account" ToRole="LinkedAccount" />
+        </EntityType>
+        <EntityType Name="LinkedAccount">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AccountId" Type="Int32" Nullable="false" />
+          <Property Name="CustomerId" Type="Int32" Nullable="false" />
+          <Property Name="EmailAddress" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RecipientTypeId" Type="Int32" Nullable="false" />
+          <Property Name="StatusId" Type="Int32" Nullable="false" />
+          <Property Name="LinkedAccountTypeId" Type="Int32" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <Property Name="IsLocked" Type="Boolean" />
+          <Property Name="CreatedBySystemUserId" Type="Int32" />
+          <Property Name="CreatedDateTime" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedBySystemUserId" Type="Int32" />
+          <Property Name="ModifiedDateTime" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Account" Relationship="eServicesModel.FK_dbo_LinkedAccounts_dbo_Accounts_AccountId" FromRole="LinkedAccount" ToRole="Account" />
+          <NavigationProperty Name="LinkedEmails" Relationship="eServicesModel.FK_dbo_LinkedEmails_dbo_LinkedAccounts_LinkedAccountId" FromRole="LinkedAccount" ToRole="LinkedEmail" />
+        </EntityType>
+        <EntityType Name="LinkedEmail">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LinkedAccountId" Type="Int32" Nullable="false" />
+          <Property Name="RecipientTypeId" Type="Int32" Nullable="false" />
+          <Property Name="EmailAddress" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="StatusId" Type="Int32" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <Property Name="IsLocked" Type="Boolean" />
+          <Property Name="CreatedBySystemUserId" Type="Int32" />
+          <Property Name="CreatedDateTime" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedBySystemUserId" Type="Int32" />
+          <Property Name="ModifiedDateTime" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="LinkedAccount" Relationship="eServicesModel.FK_dbo_LinkedEmails_dbo_LinkedAccounts_LinkedAccountId" FromRole="LinkedEmail" ToRole="LinkedAccount" />
+        </EntityType>
+        <Association Name="FK_dbo_LinkedAccounts_dbo_Accounts_AccountId">
+          <End Type="eServicesModel.Account" Role="Account" Multiplicity="1" />
+          <End Type="eServicesModel.LinkedAccount" Role="LinkedAccount" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="LinkedAccount">
+              <PropertyRef Name="AccountId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_LinkedEmails_dbo_LinkedAccounts_LinkedAccountId">
+          <End Type="eServicesModel.LinkedAccount" Role="LinkedAccount" Multiplicity="1" />
+          <End Type="eServicesModel.LinkedEmail" Role="LinkedEmail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LinkedAccount">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="LinkedEmail">
+              <PropertyRef Name="LinkedAccountId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="eServicesModelStoreContainer" CdmEntityContainer="eServicesEntities">
+          <EntitySetMapping Name="CustomerDetails">
+            <EntityTypeMapping TypeName="eServicesModel.CustomerDetail">
+              <MappingFragment StoreEntitySet="CustomerDetails">
+                <ScalarProperty Name="IdentificationNumber" ColumnName="IdentificationNumber" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="IsDeceased" ColumnName="IsDeceased" />
+                <ScalarProperty Name="EmailAddress" ColumnName="EmailAddress" />
+                <ScalarProperty Name="WorkPhoneNumber" ColumnName="WorkPhoneNumber" />
+                <ScalarProperty Name="HomePhoneNumber" ColumnName="HomePhoneNumber" />
+                <ScalarProperty Name="CellPhoneNumber" ColumnName="CellPhoneNumber" />
+                <ScalarProperty Name="PhysicalAddress1" ColumnName="PhysicalAddress1" />
+                <ScalarProperty Name="PhysicalAddress2" ColumnName="PhysicalAddress2" />
+                <ScalarProperty Name="PhysicalAddress3" ColumnName="PhysicalAddress3" />
+                <ScalarProperty Name="PhysicalAddress4" ColumnName="PhysicalAddress4" />
+                <ScalarProperty Name="PhysicalAddress5" ColumnName="PhysicalAddress5" />
+                <ScalarProperty Name="PhysicalAddressCode" ColumnName="PhysicalAddressCode" />
+                <ScalarProperty Name="PostalAddress1" ColumnName="PostalAddress1" />
+                <ScalarProperty Name="PostalAddress2" ColumnName="PostalAddress2" />
+                <ScalarProperty Name="PostalAddress3" ColumnName="PostalAddress3" />
+                <ScalarProperty Name="PostalAddress4" ColumnName="PostalAddress4" />
+                <ScalarProperty Name="PostalAddress5" ColumnName="PostalAddress5" />
+                <ScalarProperty Name="PostalAddressCode" ColumnName="PostalAddressCode" />
+                <ScalarProperty Name="CustomerType" ColumnName="CustomerType" />
+                <ScalarProperty Name="IdentificationType" ColumnName="IdentificationType" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="TitleType" ColumnName="TitleType" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Accounts">
+            <EntityTypeMapping TypeName="eServicesModel.Account">
+              <MappingFragment StoreEntitySet="Accounts">
+                <ScalarProperty Name="ModifiedDateTime" ColumnName="ModifiedDateTime" />
+                <ScalarProperty Name="ModifiedBySystemUserId" ColumnName="ModifiedBySystemUserId" />
+                <ScalarProperty Name="CreatedDateTime" ColumnName="CreatedDateTime" />
+                <ScalarProperty Name="CreatedBySystemUserId" ColumnName="CreatedBySystemUserId" />
+                <ScalarProperty Name="IsLocked" ColumnName="IsLocked" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="IsRMSAccount" ColumnName="IsRMSAccount" />
+                <ScalarProperty Name="AccountHolder" ColumnName="AccountHolder" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="RateNumber" ColumnName="RateNumber" />
+                <ScalarProperty Name="PropertyId" ColumnName="PropertyId" />
+                <ScalarProperty Name="ReferenceNumber" ColumnName="ReferenceNumber" />
+                <ScalarProperty Name="AccountNumber" ColumnName="AccountNumber" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LinkedAccounts">
+            <EntityTypeMapping TypeName="eServicesModel.LinkedAccount">
+              <MappingFragment StoreEntitySet="LinkedAccounts">
+                <ScalarProperty Name="ModifiedDateTime" ColumnName="ModifiedDateTime" />
+                <ScalarProperty Name="ModifiedBySystemUserId" ColumnName="ModifiedBySystemUserId" />
+                <ScalarProperty Name="CreatedDateTime" ColumnName="CreatedDateTime" />
+                <ScalarProperty Name="CreatedBySystemUserId" ColumnName="CreatedBySystemUserId" />
+                <ScalarProperty Name="IsLocked" ColumnName="IsLocked" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="LinkedAccountTypeId" ColumnName="LinkedAccountTypeId" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="RecipientTypeId" ColumnName="RecipientTypeId" />
+                <ScalarProperty Name="EmailAddress" ColumnName="EmailAddress" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="AccountId" ColumnName="AccountId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LinkedEmails">
+            <EntityTypeMapping TypeName="eServicesModel.LinkedEmail">
+              <MappingFragment StoreEntitySet="LinkedEmails">
+                <ScalarProperty Name="ModifiedDateTime" ColumnName="ModifiedDateTime" />
+                <ScalarProperty Name="ModifiedBySystemUserId" ColumnName="ModifiedBySystemUserId" />
+                <ScalarProperty Name="CreatedDateTime" ColumnName="CreatedDateTime" />
+                <ScalarProperty Name="CreatedBySystemUserId" ColumnName="CreatedBySystemUserId" />
+                <ScalarProperty Name="IsLocked" ColumnName="IsLocked" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="EmailAddress" ColumnName="EmailAddress" />
+                <ScalarProperty Name="RecipientTypeId" ColumnName="RecipientTypeId" />
+                <ScalarProperty Name="LinkedAccountId" ColumnName="LinkedAccountId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

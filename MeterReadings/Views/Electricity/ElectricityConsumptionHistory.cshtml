@@ -1,0 +1,736 @@
+﻿
+@model IEnumerable<MeterReadings.Models.CustomerDetailsModel>
+@{
+    Layout = "~/Views/Shared/_NewApplicationLayout.cshtml";
+    ViewBag.Title = "CaptureElectricity";
+}
+
+<style>
+    .ticket-content thead:before {
+        width: 0% !important;
+    }
+
+    .pagination-sm a.current {
+        background: #9ad6fb;
+        border: 1px solid #72ade4;
+        color: #4879a6;
+        background: linear-gradient(top, # 9ad6fb 0 %, #77c4fc 100%);
+        background: -webkit-linear-gradient(top, # 9ad6fb 0 %, #77c4fc 100%);
+        box-shadow: inset 0 1px 4px rgba(255,255,255,0.75), 0 1px 3px rgba(79,126,167,.5);
+    }
+
+
+</style>
+
+
+<section class="content-wrapper">
+
+
+    <!-- =========================================================== -->
+    <!-- Start page content  -->
+    <!-- =========================================================== -->
+    @*<div class="aside-panel"></div>*@
+
+    <!-- =========================================================== -->
+    <!-- Start page content  -->
+    <!-- =========================================================== -->
+
+
+    <div class="containers-fluid">
+
+
+        <div class="page-content">
+            <div class="col-sm-12">
+                <br>
+
+                <div class="tabs-wrapper mt20 mb40" style="width: 105.5%;">
+
+
+                    <!-- Tab panes -->
+                    <div class="tab-content">
+
+                        <div class="tab-pane fade in active" id="buttonIndicator1">
+
+                            <div class="row">
+                                <div class="col-sm-4">
+
+                                </div><!-- ./col- -->
+                                <div class="col-sm-4">
+                                    <h3>Electricity Consumption View</h3>
+                                </div><!-- ./col- -->
+                                <div class="col-sm-4">
+
+                                </div><!-- ./col- -->
+                            </div>
+
+                            <section class="col-content col-left ticket-content pt20 pb40" style="margin-right:0px!important">
+                                <!-- page overlay when expanding-card is active -->
+                                <div class="form-overlay"></div>
+
+
+                                <div class="table-responsive table-wrapper">
+
+                                    <table id="ticketsTable" class="table-datatable dt-responsive table-striped table-hover  table-bordered pagination-sm">
+                                        <thead>
+                                            <tr>
+                                                <th></th>
+                                                <th>Account No.</th>
+                                                <th>Property Address</th>
+                                                <th>Meter No.</th>
+                                                <th>Connection No.</th>
+                                                <th>Reading Day</th>
+                                                <th>Days Allowed For capture</th>
+                                                <th data-type="date" data-format-string="yyyy/mm/dd">Submitted Date</th>
+                                                <th>Previous Meter Reading Reg 1</th>
+                                                <th>Previous Meter Reading Reg 2</th>
+                                                @*<th>Action</th>*@
+                                            </tr>
+                                        </thead>
+
+                                        <tbody class="list">
+
+                                            @if (Model != null)
+                                            {
+                                                if (Model.Count() > 0)
+                                                {
+                                                    foreach (var item in Model)
+                                                    {
+                                                        <tr>
+                                                            <td>
+                                                                <input type="button" class="btn btn-sm theme waves-effect waves-light modal-trigger captureReadiclass" value="View Consumption"
+                                                                       onclick="showWater('@item.ReadingType', '@item.AccountNo', '@item.PropertyAddress', '@item.Previous_Meter_Reading','@item.MeterNo','@item.ConnectionNo','@item.ReadingDay','@item.DIAL_DIGITS','@item.ReadingDay','@item.ReadingDay','@item.ReadingDay');" />
+
+                                                            </td>
+                                                            <td lass="priority">
+                                                                @Html.DisplayFor(modelItem => item.AccountNo)
+                                                            </td>
+                                                            <td class="id">
+                                                                @Html.DisplayFor(modelItem => item.PropertyAddress)
+                                                            </td>
+                                                            <td lass="priority">
+                                                                @Html.DisplayFor(modelItem => item.MeterNo)
+                                                            </td>
+                                                            <td lass="priority">
+                                                                @Html.DisplayFor(modelItem => item.ConnectionNo)
+
+                                                            </td>
+                                                            <td>
+                                                                @Html.DisplayFor(modelItem => item.ReadingDay)
+                                                            </td>
+
+                                                            <td>
+                                                                @Html.DisplayFor(modelItem => item.DaysAllowed)
+                                                            </td>
+                                                            <td>
+                                                                @if (item.DateReceived != null)
+                                                                {
+                                                                    @Convert.ToDateTime(item.DateReceived).ToString("dd/MM/yyyy")
+                                                                }
+                                                            </td>
+                                                            <td lass="priority">
+                                                                @Html.DisplayFor(modelItem => item.Previous_Meter_Reading)
+                                                            </td>
+                                                            <td lass="priority">
+                                                                @Html.DisplayFor(modelItem => item.Previous_Meter_Reading_Register2)
+                                                            </td>
+
+                                                            @*(ReadingType, AcctountNo, PropertyAddress, PREVIOUS_READING, MeterNo, ConnectionNo, READ_DATE, DIAL_DIGITS, datestringNew, datestring, NewDate)*@
+                                                            
+                                                        </tr>
+
+                                                    }
+
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <tr><td colspan="6">Records Not Found</td></tr>
+                                            }
+
+                                        </tbody>
+
+
+
+                                    </table>
+                                    <br />
+                                    <div id="alert-danger" class="alert alert-info mb30">
+                                        <p style="font-size:medium">
+                                            <strong>Please take note of the following:</strong> <br>
+                                            <ul style="list-style-type:none;">
+                                                <li>
+                                                    <b>1. Read day:</b> eThekwini Electricity reads its meters on or about a specific date to ensure timeous reading and billing of the reading.
+                                                </li>
+                                                <li>
+                                                    <b>2. Routine:  </b> Reads will still be done and Routine Reads will take precedence over reading submitted by customer.
+                                                </li>
+
+                                                <li>
+                                                    <b> 3. Reading of Meters:</b> Whilst customers are encouraged to submit their own meter reading, eThekwini Electricity is compelled, by law, to obtain an official meter reading. Official meter readings taken either on a monthly or three monthly cycle.
+                                                    eThekwini Electricity looks forward to your cooperation in allowing its meter readers access to read the meter.
+                                                    It should be noted that refusal to allow officials access to the meter/equipment during reasonable hours is a breach of eThekwini Electricity supply Bylaws.
+                                                </li>
+                                                <li>
+                                                    <b> 4. Reading: </b> be ideally sent to your Reading Day.
+
+                                                </li>
+                                                <li>
+                                                    <b> 5. Reading:</b> may not necessarily be reflected on your next bill (dependant on the cut off date for billing).
+                                                </li>
+                                                <li>
+                                                    <b> 6. Identification of Meter Readers:</b>eThekwini Electricity Meter readers and Meter reading Contractors  can be identified by their uniforms: Light blue shirts and navy pants.
+                                                    eThekwini Electricity employees and contractors are required to display their eThekwini Electricity Identity cards on their person at all times.
+                                                    Contractor Identity cards bare the contractor details and an expiry date.
+                                                    Any person not able to produce a valid Identity card, or produces an expired card may be refused entry.
+
+                                                </li>
+
+
+                                            </ul>
+
+
+                                        </p>
+                                    </div>
+
+
+                                    <ul class="pagination no-arrows pull-right mr20 mt20"></ul>
+                                </div>
+
+                            </section>
+                        </div>
+
+
+                        @using (Html.BeginForm("CaptureElectricity", "Electricity", FormMethod.Post, FormMethod.Post, new { id = "myform" }))
+                        {
+                            @Html.AntiForgeryToken()
+
+                            <div class="tab-pane fade" id="buttonIndicator2" style="display:none">
+
+                                <section class="col-content col-left ticket-content" style="margin-right:0px!important">
+                                    <div class="table-responsive table-wrapper">
+                                        <div class="col-sm-10 col-sm-offset-1">
+                                            <h3>Electricity Meter Reading</h3>
+
+
+                                            <HR WIDTH="100%" COLOR="#FF0000" SIZE="10">
+                                      
+                                            <br>
+
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Account No:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input placeholder="Account No:" style="background:#CCCCCC" name="AccountNo" type="text" id="txtElectricityAccountNo" readonly>
+                                                    <div class="input-highlight"></div>
+                                        
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Property Address:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" type="text" style="background:#CCCCCC" name="PropertAddress" placeholder="Property Address" id="txtElectricityPropertyAddress" readonly>
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Reading Day:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" placeholder="Reading Day" style="background:#CCCCCC" type="text" name="ReadDay" id="txtElectricityReadingDay" readonly>
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                            </div>
+                                            <br />
+
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Meter No:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input placeholder="Meter No:" style="background:#CCCCCC" type="text" name="MeterNo" id="txtElectricityMeterNo" readonly>
+                                                    <div class="input-highlight"></div>
+                                       
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-4">
+                                                    <label style="color:#00897b !important;">Connection No:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" type="text" style="background:#CCCCCC" placeholder="Connection No" name="ConnectionNo" id="txtElectricityMeterConnectionNo" readonly>
+                                                    <div class="input-highlight"></div>
+                                                </div><!-- ./col- -->
+                                                <div class="col-sm-4" style="display:none">
+                                                    <label style="color:#00897b !important;">Customer Name:</label>
+                                                    <br />
+                                                    <br />
+                                                    <input value="" type="text" placeholder="CustomerName" style="background:#CCCCCC" name="CustomerName" id="txtElectricityCustomerName">
+                                                    <div class="input-highlight"></div>
+                                                </div>
+                                                <!-- ./col- -->
+                                            </div><!-- /.row -->
+
+
+                                       
+                                            <br />
+                                            <div class="row">
+                                                <div class="form-group input-field label-float">
+                                                    <div class="col-sm-4">
+                                                        <label style="color:#00897b !important;">Date From:</label>
+                                                        <br />
+                                                        <br />
+                                                        <input placeholder="Date From:" readonly name="txtDateFrom" type="text" id="txtDateFrom">
+                                                        <div class="input-highlight"></div>
+                                                    </div>
+                                                    <div class="col-sm-4">
+                                                    </div>
+                                                    <div class="col-sm-4">
+                                                        <label style="color:#00897b !important;">Date To:</label>
+                                                        <br />
+                                                        <br />
+                                                        <input placeholder="Date To:" name="txtDateTo" type="text" id="txtDateTo" readonly>
+                                                        <div class="input-highlight"></div>
+                                                    </div>
+                                                </div>
+
+                                            </div><!-- /.row -->
+
+                                            <br />
+
+                                            <div class="row">
+                                                <div class="tabs-wrapper mt20 mb40" style="width: 105.5%;">
+                                                    <div id="chartContainer" style="height: 370px; width: 100%;"></div>
+
+                                                    <script src="~/Content/dist/js/canvasjs.min.js"></script>
+                                                </div>
+
+                                            </div><!-- /.row -->
+
+                                       
+
+                                     
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <div class="row">
+                                    
+                                </div>
+
+                        
+                            </div>
+                        }
+
+
+
+
+                    </div><!-- /.tab-content -->
+                </div><!-- /.tabs-wrapper -->
+            </div>
+
+        </div><!-- /.page-content -->
+
+
+    </div><!-- /.container-fluid -->
+
+</section>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+
+        $("#ticketsTable").fancyTable({
+            sortColumn: 0,
+            sortable: true,
+            pagination: true, // default: false
+            paginationClass: "btn btn-primary",
+            paginationClassActive: "activeTBC",
+            searchable: true,
+            globalSearch: true
+        });
+
+        HoldOn.close();
+
+    });
+
+</script>
+
+
+
+<style type="text/css">
+    input[type='file'] {
+        width: 400px;
+        height: 25px;
+        opacity: 0;
+    }
+</style>
+
+
+<script type="text/javascript">
+
+ 
+
+    function showElectricity() {
+
+        $('#buttonIndicator1').hide();
+        $('#buttonIndicator2').show();
+        $('#buttonIndicator2').show;
+
+        document.getElementById("buttonIndicator2").className = "tab-pane fade in active";
+        //$('#buttonIndicator3').hide();
+    }
+
+    function showWater(ReadingType, AcctountNo, PropertyAddress, PREVIOUS_READING, MeterNo, ConnectionNo, ReadingDay) {
+
+        debugger
+
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+        ReadingDay = ReadingDay;
+
+        var textJson = JSON.stringify({ 'ReadingDay': ReadingDay, 'MeterNo': MeterNo });
+        var result = null;
+        grecaptcha.ready(function () {
+            grecaptcha.execute('6LdlqjooAAAAAKXwNJ71MgA32ZCYrv79NdmDeZQO', { action: 'yourFunction' }).then(function (tk) {
+                $('.g-recaptcha-response').val(tk);
+            });
+        });
+        var token = $('.g-recaptcha-response').val();
+        $.ajax({
+            type: "POST",
+            url: "GetReading",
+            data: { 'ReadingDay': ReadingDay, 'MeterNo': MeterNo, 'Token': token },
+
+            success: function (response, textStatus, jqXHR) {
+
+                var jsonData = response;
+                // console.log(jsonData);
+
+                debugger
+
+                ReadingDay = ReadingDay;
+                //alert(ReadingType);
+
+                var ReadingDays = ReadingDay - 5;
+
+                var today = new Date();
+                var dd = String(today.getDate()).padStart(2, '0');
+                var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+                var yyyy = today.getFullYear();
+
+                today = mm + '/' + dd + '/' + yyyy;
+
+                console.log(ReadingDay)
+                let current_datetime = new Date(ReadingDay);
+                console.log(current_datetime)
+                let newMonth = (current_datetime.getMonth() + 1);
+
+                if (parseInt(newMonth) <= 9) {
+                    newMonth = "0" + newMonth;
+                }
+
+                let newDay = (current_datetime.getDate());
+
+                if (parseInt(newDay) <= 9) {
+                    newDay = "0" + newDay;
+                }
+
+                formatted_date = newDay + "/" + newMonth + "/" + current_datetime.getFullYear()
+
+
+                    if (ReadingType == "Water") {
+                        document.getElementById('txtWaterAccountNo').value = AcctountNo;
+                        document.getElementById('txtWaterPropertyAddress').value = PropertyAddress;
+                        document.getElementById('txtWaterReadingDay').value = formatted_date;
+                        document.getElementById('txtWaterMeterNo').value = MeterNo;
+                        document.getElementById('txtWaterMeterConnectionNo').value = ConnectionNo;
+
+           
+                        $('#buttonIndicator1').hide();
+                        $('#buttonIndicator2').hide();
+                        document.getElementById("buttonIndicator2").className = "tab-pane fade";
+        
+                    }
+                    else {
+                        document.getElementById('txtElectricityAccountNo').value = AcctountNo;
+                        document.getElementById('txtElectricityPropertyAddress').value = PropertyAddress;
+                        document.getElementById('txtElectricityReadingDay').value = formatted_date;
+                        document.getElementById('txtElectricityMeterNo').value = MeterNo;
+                        document.getElementById('txtElectricityMeterConnectionNo').value = ConnectionNo;
+
+
+                        $('#buttonIndicator2').show();
+                        document.getElementById("buttonIndicator2").className = "tab-pane fade in active";
+                        $('#buttonIndicator1').hide();
+                        document.getElementById("buttonIndicator1").className = "tab-pane fade";
+      
+
+                    }
+                    ConsumptionHistory(ConnectionNo, MeterNo)
+
+                    HoldOn.close();
+                //}
+
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+            }
+        });
+
+
+    }
+    //}
+
+    function showDashboard() {
+
+        $('#buttonIndicator1').show();
+        document.getElementById("buttonIndicator1").className = "tab-pane fade in active";
+        $('#buttonIndicator2').hide();
+        document.getElementById("buttonIndicator2").className = "tab-pane fade";
+  
+    }
+
+
+
+
+</script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+     var d = new Date();
+     var curr_year = d.getFullYear();
+     $("#txtDateFrom").datepicker(
+       { yearRange: '2018:' + curr_year, changeMonth: true, changeYear: true, maxDate: '-1d' });
+     $("#txtDateTo").datepicker(
+     { yearRange: '2018:' + curr_year, changeMonth: true, changeYear: true, maxDate: '-1d' });
+   });
+
+</script>
+<!--DATE Validation-->
+<script type="text/javascript">
+    $(document).ready(function () {
+
+           $.datepicker.setDefaults({
+               //dateFormat: 'dd-mm-yy'
+               dateFormat: 'yy-mm-dd'
+           });
+           $(function(){
+               $("#txtDateFrom").datepicker({
+                   minDate: new Date(2015, 1 - 1, 1), maxDate: "0"
+               });
+               $("#txtDateTo").datepicker({
+                   minDate: new Date(2015, 1 - 1, 1), maxDate: "0"
+               });
+           });
+           $('#txtDateTo').change(function () {
+               debugger
+		     var startDate = document.getElementById("txtDateFrom").value;
+		     var endDate = document.getElementById("txtDateTo").value;
+		  
+
+               if ((Date.parse(startDate) >= Date.parse(endDate))) {
+                   //alert("End date should be greater than Start date");
+                   document.getElementById("txtDateTo").value = "";
+                   document.getElementById("txtDateFrom").value = "";
+               }
+			   else{
+
+            
+               var from_date = $('#txtDateFrom').val();
+               var to_date = $('#txtDateTo').val();
+               var dt = new Date(to_date);
+               dt.setMonth( dt.getMonth() + 1 );
+              // document.write( dt );
+               //Variables for range
+               var dateFirst = new Date(from_date);
+               var dateSecond = new Date(dt);
+            
+               // time difference
+               var timeDiff = Math.abs(dateSecond.getTime() - dateFirst.getTime());
+
+               // days difference
+               var diffDays = Math.ceil(timeDiff / (1000 * 3600 * 24));
+               //alert("My days " + diffDays);
+               var validPeriod = diffDays;
+
+               if (from_date != '' && to_date != '') {
+
+
+                   if (validPeriod <= 730)
+                   {
+                       $("#ticketsTables").empty();
+
+
+    
+
+                
+                       var PODNO = document.getElementById("txtElectricityMeterConnectionNo").value;
+                       var MeterNo = document.getElementById("txtElectricityMeterNo").value;
+                       
+                       // alert("Date From: " + DateFrom + " Date TO: " + DateTo);
+                       yourFunction(from_date, to_date, PODNO, MeterNo);
+
+                   }
+                   else
+                   {
+                   
+                   }
+
+               }
+               else {
+                //   alert("Please Select Date");
+               }
+
+			   }
+           });
+    });
+
+
+</script>
+
+<script type="text/javascript">
+
+
+    function ConsumptionHistory(PODNO, MeterNo) {
+
+        function appendLeadingZeroes(n) {
+            if (n <= 9) {
+                return "0" + n;
+            }
+            return n
+        }
+
+
+        let current_datetime = new Date()
+
+        let formatted_date = current_datetime.getFullYear() + "-"
+            + appendLeadingZeroes(current_datetime.getMonth() + 1) + "-"
+            + appendLeadingZeroes(current_datetime.getDate());
+
+        current_datetime.setMonth(current_datetime.getMonth() - 6);
+
+        let formatted_dateFrom = current_datetime.getFullYear() + "-"
+            + appendLeadingZeroes(current_datetime.getMonth() + 1) + "-"
+            + appendLeadingZeroes(current_datetime.getDate());
+
+        console.log(formatted_dateFrom);
+        console.log(formatted_date);
+
+        var DateFrom = formatted_dateFrom;
+
+        var DateTo = formatted_date;
+
+        yourFunction(DateFrom, DateTo, PODNO, MeterNo)
+        // alert("here!!");
+        debugger
+    }
+    function yourFunction(DateFrom, DateTo, PODNO,MeterNo) {
+        //alert("here!!");
+        var arrayData = [];
+        var arrayData2 = [];        
+        grecaptcha.ready(function () {
+            grecaptcha.execute('6LdlqjooAAAAAKXwNJ71MgA32ZCYrv79NdmDeZQO', { action: 'yourFunction' }).then(function (tk) {
+                $('.g-recaptcha-response').val(tk);
+
+
+
+            });
+        });
+        var token = $('.g-recaptcha-response').val();
+        debugger
+        $.ajax({
+            type: 'POST',
+            contentType: "application/json; charset=utf-8",
+            dataType: 'json',
+            url: "GetConsumption?",
+            data: '{"DateFrom":"' + DateFrom + '","DateTo":"' + DateTo + '","PODNO":"' + PODNO + '","MeterNo":"' + MeterNo + '","token":"' + token + '"}',
+
+            success: function (data) {
+                debugger;
+
+               // console.log(data);
+                var Register1 = data["reg1"];
+                var Register2 = data["reg2"];
+                var RegisterName1 = "";
+                var RegisterName2 = "";
+                if (Register1 != null) {
+                    
+
+                    var rs = JSON.parse(Register1);
+                    var rs2 = JSON.parse(Register2);
+                    //console.log(rs[0]);
+
+                    var count = rs.length
+                    for (var i = count - 1; i >= 0; i--) {
+
+                        var innerJson = JSON.parse(rs[i]);
+                        //console.log(innerJson.name);
+                        var v = innerJson.value;
+                        var xA = innerJson.name;
+                        RegisterName1 = "Register No: " + innerJson.register_no;
+                        arrayData.push({ label: xA, y: v });
+
+                    }
+                    var rs2 = JSON.parse(Register2);
+                    //console.log(rs[0]);
+
+                    var count2 = rs2.length
+                    for (var i = count2 - 1; i >= 0; i--) {
+
+                        var innerJson = JSON.parse(rs2[i]);
+                        //console.log(innerJson.name);
+                        var v = innerJson.value;
+                        var xA = innerJson.name;
+                        RegisterName2  ="Register No: "+ innerJson.register_no;
+                        arrayData2.push({ label: xA, y: v });
+
+
+                    }
+                }
+                else
+                {
+                    swal("Results is not found");
+                }
+
+                //alert();
+                var chart = new CanvasJS.Chart("chartContainer", {
+            
+                        
+                        title: {
+                            text: "Electricity Consumption History"
+                        },
+                        axisY: {
+                            title: "Consumption Level"
+                        },   
+                            data: [{        
+                                type: "column",
+                                name: RegisterName1,
+                                showInLegend: true,
+                                dataPoints: arrayData
+                            },
+                            {        
+                                type: "column",
+                                name: RegisterName2,
+                                showInLegend: true,
+                                dataPoints: arrayData2
+                            }        
+                            ]
+                        });
+                chart.render();
+            },
+            error: function (a, jqXHR, exception) {
+                swal("Results is not found");
+            }
+        });
+    }
+</script>
+
+
+
+
+
+
